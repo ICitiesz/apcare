@@ -4,6 +4,7 @@ import java.io.File;
 
 public enum PersistenceFile {
     /* This enum is to store persistence file entry */
+    USER(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "user.txt"))
     ;
 
     private final File persistenceFile;

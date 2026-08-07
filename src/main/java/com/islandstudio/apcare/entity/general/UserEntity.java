@@ -1,0 +1,150 @@
+package com.islandstudio.apcare.entity.general;
+
+import com.islandstudio.apcare.constant.Gender;
+import com.islandstudio.apcare.constant.Role;
+import com.islandstudio.apcare.entity.BaseEntityConfiguration;
+
+import java.util.Optional;
+
+public final class UserEntity {
+    private int userId;
+    private String fullName;
+    private String nationalId; // TODO: May need to decide the formating
+    private Gender gender; // TODO: Need to do validation with the enum
+    private String contactNum;
+    private String email; // Nullable for patient
+    private String password;
+    private Role role; // TODO: Need to do validation with the enum
+    private boolean isDefault; // May need to know how is this work???
+
+    public UserEntity(int userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isDefault) {
+        this.userId = userId;
+        this.fullName = fullName;
+        this.nationalId = nationalId;
+        this.gender = gender;
+        this.contactNum = contactNum;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+        this.isDefault = isDefault;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getNationalId() {
+        return nationalId;
+    }
+
+    public void setNationalId(String nationalId) {
+        this.nationalId = nationalId;
+    }
+
+    public Gender getGender() {
+        return gender;
+    }
+
+    public void setGender(Gender gender) {
+        this.gender = gender;
+    }
+
+    public String getContactNum() {
+        return contactNum;
+    }
+
+    public void setContactNum(String contactNum) {
+        this.contactNum = contactNum;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+
+    public boolean isDefault() {
+        return isDefault;
+    }
+
+    public void setDefault(boolean isDefault) {
+        this.isDefault = isDefault;
+    }
+
+    public static class EntityConfig extends BaseEntityConfiguration<UserEntity> {
+        @Override
+        public Optional<UserEntity> toEntity(String[] dataRow) {
+            Optional<UserEntity> result = Optional.empty();
+
+            if (dataRow.length != getDataColumnLength()) return result;
+
+            UserEntity userEntity = new UserEntity(
+                    getValueFromString(dataRow[0], 0, Integer::parseInt), // userId
+                    getValueFromString(dataRow[1]), // fullName
+                    getValueFromString(dataRow[2]), // nationalId
+                    getValueFromString(dataRow[3], null, Gender::valueOf), // gender
+                    getValueFromString(dataRow[4]), // contactNum
+                    getValueFromString(dataRow[5]), // email
+                    getValueFromString(dataRow[6]), // password
+                    getValueFromString(dataRow[7], null, Role::valueOf), // role
+                    getValueFromString(dataRow[8], false, Boolean::parseBoolean) // isDefault
+            );
+
+            result = Optional.of(userEntity);
+
+            return result;
+        }
+
+        @Override
+        public String toDataRow(UserEntity entity) {
+            return constructDataRow(
+                    getValueAsString(entity.userId),
+                    getValueAsString(entity.fullName),
+                    getValueAsString(entity.nationalId),
+                    getValueAsString(entity.gender),
+                    getValueAsString(entity.contactNum),
+                    getValueAsString(entity.email),
+                    getValueAsString(entity.password),
+                    getValueAsString(entity.role),
+                    getValueAsString(entity.isDefault)
+            );
+        }
+
+        @Override
+        public int getDataColumnLength() {
+            return 9;
+        }
+    }
+
+
+}
