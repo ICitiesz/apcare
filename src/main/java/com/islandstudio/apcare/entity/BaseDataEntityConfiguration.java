@@ -10,9 +10,9 @@ import java.util.function.Function;
  * raw data row to entity object or entity object to raw data row
  * @param <T> The general entity
  */
-public abstract class BaseEntityConfiguration<T> {
-    public abstract Optional<T> toEntity(String[] dataRow);
-    public abstract String toDataRow(T entity);
+public abstract class BaseDataEntityConfiguration<T> {
+    public abstract Optional<T> toDataEntity(String[] dataRow);
+    public abstract String toDataRow(T dataEntity);
     public abstract int getDataColumnLength();
 
     protected final String constructDataRow(String... values) {

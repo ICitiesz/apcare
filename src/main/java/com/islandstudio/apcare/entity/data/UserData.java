@@ -1,13 +1,13 @@
-package com.islandstudio.apcare.entity.general;
+package com.islandstudio.apcare.entity.data;
 
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
-import com.islandstudio.apcare.entity.BaseEntityConfiguration;
+import com.islandstudio.apcare.entity.BaseDataEntityConfiguration;
 
 import java.util.Optional;
 
-public final class UserEntity {
-    private int userId;
+public final class UserData {
+    private String userId; // UUID
     private String fullName;
     private String nationalId; // TODO: May need to decide the formating
     private Gender gender; // TODO: Need to do validation with the enum
@@ -17,7 +17,7 @@ public final class UserEntity {
     private Role role; // TODO: Need to do validation with the enum
     private boolean isDefault; // May need to know how is this work???
 
-    public UserEntity(int userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isDefault) {
+    public UserData(String userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isDefault) {
         this.userId = userId;
         this.fullName = fullName;
         this.nationalId = nationalId;
@@ -29,11 +29,11 @@ public final class UserEntity {
         this.isDefault = isDefault;
     }
 
-    public int getUserId() {
+    public String getUserId() {
         return userId;
     }
 
-    public void setUserId(int userId) {
+    public void setUserId(String userId) {
         this.userId = userId;
     }
 
@@ -101,15 +101,15 @@ public final class UserEntity {
         this.isDefault = isDefault;
     }
 
-    public static class EntityConfig extends BaseEntityConfiguration<UserEntity> {
+    public static class DataEntityConfig extends BaseDataEntityConfiguration<UserData> {
         @Override
-        public Optional<UserEntity> toEntity(String[] dataRow) {
-            Optional<UserEntity> result = Optional.empty();
+        public Optional<UserData> toDataEntity(String[] dataRow) {
+            Optional<UserData> result = Optional.empty();
 
             if (dataRow.length != getDataColumnLength()) return result;
 
-            UserEntity userEntity = new UserEntity(
-                    getValueFromString(dataRow[0], 0, Integer::parseInt), // userId
+            UserData userData = new UserData(
+                    getValueFromString(dataRow[0]), // userId
                     getValueFromString(dataRow[1]), // fullName
                     getValueFromString(dataRow[2]), // nationalId
                     getValueFromString(dataRow[3], null, Gender::valueOf), // gender
@@ -120,23 +120,23 @@ public final class UserEntity {
                     getValueFromString(dataRow[8], false, Boolean::parseBoolean) // isDefault
             );
 
-            result = Optional.of(userEntity);
+            result = Optional.of(userData);
 
             return result;
         }
 
         @Override
-        public String toDataRow(UserEntity entity) {
+        public String toDataRow(UserData dataEntity) {
             return constructDataRow(
-                    getValueAsString(entity.userId),
-                    getValueAsString(entity.fullName),
-                    getValueAsString(entity.nationalId),
-                    getValueAsString(entity.gender),
-                    getValueAsString(entity.contactNum),
-                    getValueAsString(entity.email),
-                    getValueAsString(entity.password),
-                    getValueAsString(entity.role),
-                    getValueAsString(entity.isDefault)
+                    getValueAsString(dataEntity.userId),
+                    getValueAsString(dataEntity.fullName),
+                    getValueAsString(dataEntity.nationalId),
+                    getValueAsString(dataEntity.gender),
+                    getValueAsString(dataEntity.contactNum),
+                    getValueAsString(dataEntity.email),
+                    getValueAsString(dataEntity.password),
+                    getValueAsString(dataEntity.role),
+                    getValueAsString(dataEntity.isDefault)
             );
         }
 
