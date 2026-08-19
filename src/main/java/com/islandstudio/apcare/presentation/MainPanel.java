@@ -6,10 +6,10 @@ package com.islandstudio.apcare.presentation;
 
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.islandstudio.apcare.constant.Role;
+import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
-import com.islandstudio.apcare.presentation.component.navigation.MainPanelComponent;
-import com.islandstudio.apcare.presentation.controller.NavigationController;
-import com.islandstudio.apcare.presentation.view.admin.UserManagementView;
+import com.islandstudio.apcare.presentation.component.navigation.ContentDisplayComponent;
+import com.islandstudio.apcare.presentation.component.navigation.NavigationComponent;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,6 +21,8 @@ import java.awt.event.ComponentEvent;
  * @author Aaron
  */
 public class MainPanel extends javax.swing.JPanel implements ComponentConfiguration {
+    private final NavigationComponent navigationComponent;
+    private final ContentDisplayComponent contentDisplayComponent;
 
     /**
      * Creates new form MainPanel
@@ -28,61 +30,31 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
     public MainPanel() {
         FlatMacDarkLaf.setup();
         initComponents();
+
+        this.navigationComponent = new NavigationComponent(this, Role.ADMIN); // Temporary
+        this.contentDisplayComponent = new ContentDisplayComponent(this);
+
         configureCustomComponent();
     }
-
-    private NavigationController navigationController;
-    private MainPanelComponent mainPanelComponent;
 
     @Override
     public void configureCustomComponent() {
         setBackground(new Color(255, 159, 4));
 
-        mainPanelComponent = new MainPanelComponent(
-                navMenuOptionBar,
-                mainLayeredPane,
-                navDrawerPanel,
-                navContentPanel,
-                navShadePanel,
-                mainContentPanel
-        );
-
-        navigationController = new NavigationController(mainPanelComponent);
-        navigationController.initializeNavDrawerButton(Role.ADMIN); // Temporary
-
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentResized(ComponentEvent e) {
-                mainPanelComponent.updateAllBoundary(navigationController.isNavDrawerToggle());
+                contentDisplayComponent.updateBoundary();
             }
 
             @Override
             public void componentShown(ComponentEvent e) {
-                JFrame jFrame = (JFrame) getTopLevelAncestor();
-
-                jFrame.setJMenuBar(navMenuOptionBar);
-
-                UIManager.put("TitlePane.noIconLeftGap", 0);
-                UIManager.put("TitlePane.menuBarTitleGap", 10);
-
-                FlatMacDarkLaf.updateUI();
-
-                jFrame.revalidate();
-                jFrame.repaint();
+                navigationComponent.toggleNavMenuOptionBar((MainFrame) getTopLevelAncestor());
             }
         });
 
-
-
-        UserManagementView userAccountManagementView = new UserManagementView();
-
-        mainContentPanel.add(userAccountManagementView, "UserAccountManagementView");
-        //mainContentPanel.add(debugBtnHamburger, "debugBtn");
-
-        if (mainContentPanel.getLayout() instanceof CardLayout cardLayout) {
-            cardLayout.show(mainContentPanel, "UserAccountManagementView");
-            //cardLayout.show(mainContentPanel, "debugBtn");
-        }
+        contentDisplayComponent.registerContentView(Role.ADMIN); // Temporary
+        contentDisplayComponent.switchContentView(PanelView.USER_ACCOUNT_MANAGEMENT_VIEW);
     }
 
     /**
@@ -151,6 +123,36 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
     private javax.swing.JPanel navShadePanel;
     // End of variables declaration//GEN-END:variables
 
-    /* Custom declare component */
-    private JButton hamburgerMenuBtn;
+    /* Self-define getter */
+    public NavigationComponent getNavigationComponent() {
+        return navigationComponent;
+    }
+
+    public ContentDisplayComponent getContentDisplayComponent() {
+        return contentDisplayComponent;
+    }
+
+    public JLayeredPane getMainLayeredPane() {
+        return mainLayeredPane;
+    }
+
+    public JMenuBar getNavMenuOptionBar() {
+        return navMenuOptionBar;
+    }
+
+    public JPanel getNavDrawerPanel() {
+        return navDrawerPanel;
+    }
+
+    public JPanel getNavContentPanel() {
+        return navContentPanel;
+    }
+
+    public JPanel getNavShadePanel() {
+        return navShadePanel;
+    }
+
+    public JPanel getMainContentPanel() {
+        return mainContentPanel;
+    }
 }

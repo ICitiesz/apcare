@@ -6,10 +6,9 @@ import com.islandstudio.apcare.constant.view.ComponentProperty;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.function.Consumer;
 
-public class NavDrawerToggleButton extends JButton {
-    public NavDrawerToggleButton() {
+public class NavigationDrawerToggleButton extends JButton {
+    public NavigationDrawerToggleButton() {
         super(null, new FlatSVGIcon("resources/icons/menu-outline.svg", 20, 20));
 
         Dimension maxSize = new Dimension(45, 45);
@@ -23,19 +22,17 @@ public class NavDrawerToggleButton extends JButton {
         setBackground(new Color(0x2D2D2D));
     }
 
-    public NavDrawerToggleButton onToggleMenu(Consumer<NavDrawerToggleButton> buttonConsumer) {
+    public void onToggle(Runnable executionFuc) {
         addActionListener((e) -> {
             if (!e.getSource().equals(this)) return;
 
             if (!Action.validateAction(getActionCommand(), Action.TOGGLE_NAV_DRAWER)) return;
 
-            buttonConsumer.accept(this);
+            executionFuc.run();
         });
-
-        return this;
     }
 
-    public void attachPropertyChangeListener(NavDrawerButton navDrawerButton) {
+    public void attachPropertyChangeListener(NavigationDrawerButton navDrawerButton) {
         addPropertyChangeListener(ComponentProperty.NAV_DRAWER_TOGGLE_STATUS, navDrawerButton);
     }
 }

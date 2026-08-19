@@ -9,10 +9,10 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.function.Consumer;
 
-public class NavDrawerButton extends JButton implements PropertyChangeListener {
+public class NavigationDrawerButton extends JButton implements PropertyChangeListener {
     private final JLabel navTitleLabel;
 
-    public NavDrawerButton(String navTitle, String iconResourcePath) {
+    public NavigationDrawerButton(String navTitle, String iconResourcePath) {
         FlatSVGIcon icon = new FlatSVGIcon(iconResourcePath, 20, 20);
         JLabel iconLabel = new JLabel(icon);
         navTitleLabel = new JLabel(navTitle);
@@ -32,7 +32,7 @@ public class NavDrawerButton extends JButton implements PropertyChangeListener {
         setHorizontalAlignment(SwingConstants.LEADING);
     }
 
-    public NavDrawerButton onNavContentButtonPressed(String action, Consumer<NavDrawerButton> buttonPressedConsumer) {
+    public NavigationDrawerButton onNavContentButtonPressed(String action, Consumer<NavigationDrawerButton> buttonPressedConsumer) {
         setActionCommand(action);
         addActionListener(e -> {
             if (!e.getSource().equals(this)) return;
