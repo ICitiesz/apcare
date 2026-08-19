@@ -1,0 +1,82 @@
+package com.islandstudio.apcare.entity.data;
+
+import com.islandstudio.apcare.entity.BaseDataEntityConfiguration;
+import com.islandstudio.apcare.utils.DataUtil;
+
+import java.util.Optional;
+
+public class PatientData {
+    private String patientId;
+    private String emergencyContact;
+    private String userId;
+
+    /* Foreign object */
+    private UserData userData;
+
+    public PatientData(String patientId, String emergencyContact, String userId) {
+        this.patientId = patientId;
+        this.emergencyContact = emergencyContact;
+        this.userId = userId;
+    }
+
+    public String getPatientId() {
+        return patientId;
+    }
+
+    public void setPatientId(String patientId) {
+        this.patientId = patientId;
+    }
+
+    public String getEmergencyContact() {
+        return emergencyContact;
+    }
+
+    public void setEmergencyContact(String emergencyContact) {
+        this.emergencyContact = emergencyContact;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public UserData getUserData() {
+        return userData;
+    }
+
+    public void setUserData(UserData userData) {
+        this.userData = userData;
+    }
+
+    public static final class DataEntityConfig extends BaseDataEntityConfiguration<PatientData> {
+        @Override
+        public Optional<PatientData> toDataEntity(String[] dataRow) {
+            if (!DataUtil.isValidDataColumnLength(dataRow, getDataColumnLength())) return Optional.empty();
+
+            PatientData patientData = new PatientData(
+                    getValueFromString(dataRow[0]),
+                    getValueFromString(dataRow[1]),
+                    getValueFromString(dataRow[2])
+            );
+
+            return Optional.of(patientData);
+        }
+
+        @Override
+        public String toDataRow(PatientData dataEntity) {
+            return constructDataRow(
+                    getValueAsString(dataEntity.patientId),
+                    getValueAsString(dataEntity.emergencyContact),
+                    getValueAsString(dataEntity.userId)
+            );
+        }
+
+        @Override
+        public int getDataColumnLength() {
+            return 3;
+        }
+    }
+}

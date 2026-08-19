@@ -1,6 +1,6 @@
 # Ignored directory
-.gradle
-build
-.kotlin
-.idea
-APCare
+/.gradle
+/build
+/.kotlin
+/.idea
+/APCare/
