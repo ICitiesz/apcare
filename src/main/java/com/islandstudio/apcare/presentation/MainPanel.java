@@ -9,7 +9,7 @@ import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.ContentDisplayComponent;
-import com.islandstudio.apcare.presentation.component.navigation.NavigationComponent;
+import com.islandstudio.apcare.presentation.component.navigation.NavigationDrawerComponent;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,7 +21,7 @@ import java.awt.event.ComponentEvent;
  * @author Aaron
  */
 public class MainPanel extends javax.swing.JPanel implements ComponentConfiguration {
-    private final NavigationComponent navigationComponent;
+    private final NavigationDrawerComponent navigationDrawerComponent;
     private final ContentDisplayComponent contentDisplayComponent;
 
     /**
@@ -31,7 +31,7 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
         FlatMacDarkLaf.setup();
         initComponents();
 
-        this.navigationComponent = new NavigationComponent(this, Role.ADMIN); // Temporary
+        this.navigationDrawerComponent = new NavigationDrawerComponent(this, Role.ADMIN); // Temporary
         this.contentDisplayComponent = new ContentDisplayComponent(this);
 
         configureCustomComponent();
@@ -49,12 +49,12 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
 
             @Override
             public void componentShown(ComponentEvent e) {
-                navigationComponent.toggleNavMenuOptionBar((MainFrame) getTopLevelAncestor());
+                navigationDrawerComponent.toggleNavMenuOptionBar((MainFrame) getTopLevelAncestor());
             }
         });
 
         contentDisplayComponent.registerContentView(Role.ADMIN); // Temporary
-        contentDisplayComponent.switchContentView(PanelView.USER_ACCOUNT_MANAGEMENT_VIEW);
+        contentDisplayComponent.switchContentView(PanelView.ADMIN_HOME_VIEW);
     }
 
     /**
@@ -81,10 +81,10 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
         navDrawerPanel.setPreferredSize(new java.awt.Dimension(45, 0));
         navDrawerPanel.setLayout(new java.awt.BorderLayout());
 
-        navContentPanel.setMinimumSize(new java.awt.Dimension(45, 0));
-        navContentPanel.setPreferredSize(new java.awt.Dimension(45, 32767));
+        navContentPanel.setMinimumSize(new java.awt.Dimension(50, 0));
+        navContentPanel.setPreferredSize(new java.awt.Dimension(50, 32767));
         navContentPanel.setLayout(new javax.swing.BoxLayout(navContentPanel, javax.swing.BoxLayout.PAGE_AXIS));
-        navDrawerPanel.add(navContentPanel, java.awt.BorderLayout.PAGE_START);
+        navDrawerPanel.add(navContentPanel, java.awt.BorderLayout.LINE_START);
 
         javax.swing.GroupLayout navShadePanelLayout = new javax.swing.GroupLayout(navShadePanel);
         navShadePanel.setLayout(navShadePanelLayout);
@@ -97,7 +97,7 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
             .addGap(0, 0, Short.MAX_VALUE)
         );
 
-        navDrawerPanel.add(navShadePanel, java.awt.BorderLayout.PAGE_START);
+        navDrawerPanel.add(navShadePanel, java.awt.BorderLayout.CENTER);
 
         mainLayeredPane.setLayer(navDrawerPanel, javax.swing.JLayeredPane.PALETTE_LAYER);
         mainLayeredPane.add(navDrawerPanel);
@@ -124,8 +124,8 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
     // End of variables declaration//GEN-END:variables
 
     /* Self-define getter */
-    public NavigationComponent getNavigationComponent() {
-        return navigationComponent;
+    public NavigationDrawerComponent getNavigationComponent() {
+        return navigationDrawerComponent;
     }
 
     public ContentDisplayComponent getContentDisplayComponent() {

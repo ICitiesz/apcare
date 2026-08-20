@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.presentation.component.navigation;
 
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.Action;
@@ -15,8 +16,8 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
-public class NavigationComponent {
-    public static final int COLLAPSED_WIDTH = 45;
+public class NavigationDrawerComponent {
+    public static final int COLLAPSED_WIDTH = 50;
     public static final int EXPANDED_WIDTH = 300;
 
     private boolean isNavDrawerToggle = false;
@@ -29,7 +30,7 @@ public class NavigationComponent {
     private final JPanel navContentPanel;
     private final JPanel navShadedPanel;
 
-    public NavigationComponent(MainPanel mainPanel, Role role) {
+    public NavigationDrawerComponent(MainPanel mainPanel, Role role) {
         this.mainPanelView = mainPanel;
         this.navDrawerToggleBtn = new NavigationDrawerToggleButton();
         this.navDrawerButtons = getNavigationByRole(role);
@@ -37,6 +38,28 @@ public class NavigationComponent {
         this.navDrawerPanel = mainPanel.getNavDrawerPanel();
         this.navContentPanel = mainPanel.getNavContentPanel();
         this.navShadedPanel = mainPanel.getNavShadePanel();
+
+        /* TEST BLOCK START */
+        FlatSVGIcon brandIcon = new FlatSVGIcon("resources/icons/hospital.svg", 38, 38);
+        JPanel brandPanel = new JPanel();
+        JLabel brandLabel = new JLabel("APCare", brandIcon, SwingConstants.LEFT);
+
+        brandLabel.setIconTextGap(20);
+
+        String currentFontName = brandLabel.getFont().getFontName();
+
+        brandLabel.setBorder(BorderFactory.createEmptyBorder(20, 5, 0, 30));
+
+        brandLabel.setFont(new Font(currentFontName, Font.BOLD, 30));
+        brandPanel.add(brandLabel);
+
+        this.navContentPanel.add(brandLabel);
+        this.navContentPanel.add(Box.createVerticalStrut(15));
+        this.navContentPanel.add(new JSeparator());
+        this.navContentPanel.add(Box.createVerticalStrut(15));
+
+
+        /* TEST BLOCK END */
 
         /* Navigation content button registration */
         for (NavigationDrawerButton contentButton : navDrawerButtons) {
@@ -54,7 +77,7 @@ public class NavigationComponent {
         this.mainPanelView.getNavMenuOptionBar().add(navDrawerToggleBtn);
 
         /* Configure nav content panel properties */
-        this.navContentPanel.setBackground(ColorPalette.LIGHT_NAVY_BLUE);
+        this.navContentPanel.setBackground(ColorPalette.FOREST_GRAPHITE);
         this.navContentPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, Color.BLACK));
 
         /* Configure nav shade properties */
@@ -83,15 +106,14 @@ public class NavigationComponent {
             navDrawerToggleBtn.firePropertyChange(ComponentProperty.NAV_DRAWER_TOGGLE_STATUS, true, false);
 
             navDrawerPanel.setBounds(0, 0, COLLAPSED_WIDTH,  mainLayeredPaneHeight);
-            navContentPanel.setBounds(0, 0, COLLAPSED_WIDTH, mainLayeredPaneHeight);
+            navContentPanel.setPreferredSize(new Dimension(COLLAPSED_WIDTH, mainLayeredPaneHeight));
             navShadedPanel.setVisible(false);
         } else {
-            //navDrawerToggleBtn.firePropertyChange(ComponentProperty.NAV_DRAWER_TOGGLE_STATUS, !isNavDrawerToggle, isNavDrawerToggle);
             isNavDrawerToggle = true;
             navDrawerToggleBtn.firePropertyChange(ComponentProperty.NAV_DRAWER_TOGGLE_STATUS, false, true);
 
             navDrawerPanel.setBounds(0, 0, mainLayeredPaneWidth, mainLayeredPaneHeight);
-            navContentPanel.setBounds(0, 0, EXPANDED_WIDTH, mainLayeredPaneHeight);
+            navContentPanel.setPreferredSize(new Dimension(EXPANDED_WIDTH, mainLayeredPaneHeight));
             navShadedPanel.setVisible(true);
         }
 
@@ -104,11 +126,14 @@ public class NavigationComponent {
 
         switch (role) {
             case ADMIN -> {
+                navDrawerButtons.add(new NavigationDrawerButton("Home", "resources/icons/home6-outline.svg")
+                        .onNavContentButtonPressed(Action.RENDER_ADMIN_HOME_VIEW, (_)
+                                -> mainPanelView.getContentDisplayComponent().switchContentView(PanelView.ADMIN_HOME_VIEW))
+                );
 
-                navDrawerButtons.add(new NavigationDrawerButton("User & Account Management", "resources/icons/users3-outline.svg")
-                        .onNavContentButtonPressed(Action.RENDER_USER_MANAGEMENT_VIEW, (_) -> {
-                            mainPanelView.getContentDisplayComponent().switchContentView(PanelView.USER_ACCOUNT_MANAGEMENT_VIEW);
-                        })
+                navDrawerButtons.add(new NavigationDrawerButton("Users", "resources/icons/users3-outline.svg")
+                        .onNavContentButtonPressed(Action.RENDER_USER_MANAGEMENT_VIEW, (_)
+                                -> mainPanelView.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW))
                 );
 
                 break;

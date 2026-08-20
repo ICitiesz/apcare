@@ -12,10 +12,12 @@ public final class PatientRepositoryImpl extends BaseRepositoryImpl<PatientData>
         super(persistenceFile, dataEntityConfiguration);
     }
 
+    @Override
     public Optional<PatientData> createPatient() {
         return Optional.empty();
     }
 
+    @Override
     public Optional<PatientData> findOneByPatientId(String patientId) {
         return this.findBy(patientData -> patientData.getPatientId().equals(patientId));
     }

@@ -33,6 +33,7 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         return dataEntityConfiguration;
     }
 
+    @Override
     public final Optional<T> findBy(Predicate<T> findPredicate) {
         Optional<T> result = Optional.empty();
 
@@ -47,6 +48,7 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         return result;
     }
 
+    @Override
     public final List<T> findListBy(Predicate<T> findPredicate) {
         List<T> result = new ArrayList<>();
 
@@ -61,6 +63,7 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         return result;
     }
 
+    @Override
     public final List<T> findAll() {
         List<T> result = new ArrayList<>();
 
@@ -73,10 +76,12 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         return result;
     }
 
+    @Override
     public final boolean isExistBy(Predicate<T> existPredicate) {
         return this.findAll().stream().anyMatch(existPredicate);
     }
 
+    @Override
     public final void insert(T dataEntity) {
         try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(persistenceFile, true))) {
             String dataRow = dataEntityConfiguration.toDataRow(dataEntity);
@@ -88,6 +93,7 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         }
     }
 
+    @Override
     public final Optional<T> insertAndReturn(T dataEntity) {
         Optional<T> result = Optional.empty();
 
@@ -105,6 +111,7 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         return result;
     }
 
+    @Override
     public final int deleteBy(Predicate<T> findPredicate) {
         int toBeDeletedCount = this.findListBy(findPredicate).size();
 

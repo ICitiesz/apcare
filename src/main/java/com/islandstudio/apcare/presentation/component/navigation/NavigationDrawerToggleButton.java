@@ -11,7 +11,7 @@ public class NavigationDrawerToggleButton extends JButton {
     public NavigationDrawerToggleButton() {
         super(null, new FlatSVGIcon("resources/icons/menu-outline.svg", 20, 20));
 
-        Dimension maxSize = new Dimension(45, 45);
+        Dimension maxSize = new Dimension(50, 45);
 
         setActionCommand(Action.TOGGLE_NAV_DRAWER);
         setMargin(new Insets(0, 0, 0, 0));

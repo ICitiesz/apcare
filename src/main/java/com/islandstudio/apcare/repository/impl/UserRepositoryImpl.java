@@ -12,14 +12,17 @@ public final class UserRepositoryImpl extends BaseRepositoryImpl<UserData> imple
         super(persistenceFile, dataEntityConfiguration);
     }
 
+    @Override
     public Optional<UserData> createUser(UserData userData) {
         return this.insertAndReturn(userData);
     }
 
+    @Override
     public int deleteByUserId(String userId) {
         return this.deleteBy(userData -> userData.getUserId().equals(userId));
     }
 
+    @Override
     public boolean isUserExistById(String uuid) {
         return this.isExistBy(userData -> userData.getUserId().toLowerCase().equals(uuid));
     }

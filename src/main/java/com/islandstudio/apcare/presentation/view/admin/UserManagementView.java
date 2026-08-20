@@ -7,6 +7,7 @@ package com.islandstudio.apcare.presentation.view.admin;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionPanel;
 
 import java.awt.*;
 
@@ -15,6 +16,7 @@ import java.awt.*;
  * @author Aaron
  */
 public class UserManagementView extends javax.swing.JPanel implements ComponentConfiguration {
+    private NavigationSectionPanel navigationSectionPanel;
     /**
      * Creates new form UserAccountManagementView
      */
@@ -26,6 +28,9 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
     @Override
     public void configureCustomComponent() {
         FlatSVGIcon userAddBtnIcon = new FlatSVGIcon("resources/icons/user-add4-outline.svg", 20, 20);
+
+        navigationSectionPanel = new NavigationSectionPanel("Users");
+        navSectionDisplayPanel.add(navigationSectionPanel);
 
         userAddBtn.setIcon(userAddBtnIcon);
         setBackground(ColorPalette.DARK_NAVY_BLUE);
@@ -46,6 +51,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
     private void initComponents() {
 
         userTabTitlePanel = new javax.swing.JPanel();
+        navSectionDisplayPanel = new javax.swing.JPanel();
         userTabHeading = new javax.swing.JLabel();
         userTabDesc = new javax.swing.JLabel();
         userStatisticPanel = new javax.swing.JPanel();
@@ -54,6 +60,10 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         searchUserPanel = new javax.swing.JPanel();
         userSearchField = new javax.swing.JTextField();
         userAddBtn = new javax.swing.JButton();
+
+        navSectionDisplayPanel.setOpaque(false);
+        navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
+        navSectionDisplayPanel.setLayout(new java.awt.BorderLayout());
 
         userTabHeading.setFont(new java.awt.Font("Segoe UI", 0, 28)); // NOI18N
         userTabHeading.setText("Users");
@@ -70,16 +80,22 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
                 .addGroup(userTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userTabDesc)
                     .addComponent(userTabHeading, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(566, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, userTabTitlePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 872, Short.MAX_VALUE)
+                .addContainerGap())
         );
         userTabTitlePanelLayout.setVerticalGroup(
             userTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userTabTitlePanelLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addContainerGap()
+                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(userTabHeading)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(userTabDesc)
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(14, Short.MAX_VALUE))
         );
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
@@ -90,16 +106,16 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userStatisticPanelLayout.setHorizontalGroup(
             userStatisticPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userStatisticPanelLayout.createSequentialGroup()
-                .addGap(243, 243, 243)
+                .addGap(232, 232, 232)
                 .addComponent(jLabel1)
-                .addContainerGap(241, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         userStatisticPanelLayout.setVerticalGroup(
             userStatisticPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userStatisticPanelLayout.createSequentialGroup()
-                .addGap(42, 42, 42)
+                .addGap(21, 21, 21)
                 .addComponent(jLabel1)
-                .addContainerGap(59, Short.MAX_VALUE))
+                .addContainerGap(21, Short.MAX_VALUE))
         );
 
         userSearchField.setToolTipText("Search");
@@ -116,7 +132,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
             .addGroup(searchUserPanelLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(userSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 492, Short.MAX_VALUE)
                 .addComponent(userAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -140,7 +156,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
             userListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userListContentPanelLayout.createSequentialGroup()
                 .addComponent(searchUserPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 239, Short.MAX_VALUE))
+                .addGap(0, 185, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -159,11 +175,11 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(userTabTitlePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(userStatisticPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(userListContentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(userListContentPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(90, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -174,6 +190,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel navSectionDisplayPanel;
     private javax.swing.JPanel searchUserPanel;
     private javax.swing.JButton userAddBtn;
     private javax.swing.JPanel userListContentPanel;

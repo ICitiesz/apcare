@@ -1,8 +1,9 @@
 package com.islandstudio.apcare;
 
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
-import com.islandstudio.apcare.presentation.MainFrame;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
+import com.islandstudio.apcare.presentation.MainFrame;
 
 import javax.swing.*;
 import java.awt.*;
@@ -26,6 +27,10 @@ public class APCare {
 //        config.toEntity(new String[]{});
 //
 //        System.out.println(new APCare().getGreeting());
+
+        /* Initialize app context */
+        //AppContext.getContext();
+        FontManager.initialize();
         JFrame.setDefaultLookAndFeelDecorated(true);
         FlatMacDarkLaf.setup();
 
