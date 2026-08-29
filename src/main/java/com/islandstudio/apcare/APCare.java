@@ -1,11 +1,53 @@
 package com.islandstudio.apcare;
 
+import com.formdev.flatlaf.themes.FlatMacDarkLaf;
+import com.islandstudio.apcare.presentation.MainFrame;
+import com.islandstudio.apcare.constant.view.PanelView;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.logging.LogManager;
+import java.util.logging.Logger;
+
 public class APCare {
-    public String getGreeting() {
-        return "Hello World!";
-    }
+    public static final String APP_TITLE = "APCare";
+
+    private static MainFrame mainFrame;
+    private static LogManager logManager;
+    private static Logger logger;
 
     public static void main(String[] args) {
-        System.out.println(new APCare().getGreeting());
+//        org.apache.logging.log4j.Logger logger1 = org.apache.logging.log4j.LogManager.getLogger(APCare.class);
+//
+//        logger1.warn("Test debugging...");
+//
+//        UserEntity.EntityConfig config = new UserEntity.EntityConfig();
+//
+//        config.toEntity(new String[]{});
+//
+//        System.out.println(new APCare().getGreeting());
+        JFrame.setDefaultLookAndFeelDecorated(true);
+        FlatMacDarkLaf.setup();
+
+        mainFrame = new MainFrame();
+        mainFrame.setVisible(true);
+
+        if (mainFrame.getContentPane().getLayout() instanceof CardLayout cardLayout) {
+            cardLayout.show(mainFrame.getContentPane(), PanelView.LOGIN_VIEW);
+        } else {
+            throw new RuntimeException("Invalid layout type!!");
+        }
+    }
+
+    public MainFrame getMainFrame() {
+        return mainFrame;
+    }
+
+    public Container getMainFrameContentPane() {
+        return mainFrame.getContentPane();
+    }
+
+    public static Logger getMainLogger() {
+        return logger;
     }
 }
