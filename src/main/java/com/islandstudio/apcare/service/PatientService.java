@@ -34,7 +34,9 @@ public final class PatientService {
         PatientData newPatientData = new PatientData(
                 idCounterService.getNextSequencePatientId(),
                 emergencyContactNum,
-                userId
+                userId,
+                insuranceCompany,
+                bloodType
         );
 
         Optional<PatientData> result = patientRepository.insertAndReturn(newPatientData);

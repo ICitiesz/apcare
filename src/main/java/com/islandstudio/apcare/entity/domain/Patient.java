@@ -49,7 +49,9 @@ public class Patient extends User {
             return new Patient(
                     dataEntity.getPatientId(),
                     dataEntity.getEmergencyContact(),
-                    dataEntity.getUserData()
+                    dataEntity.getUserData(),
+                    dataEntity.getBloodType(),
+                    dataEntity.getInsuranceCompany()
             );
         }
     }
