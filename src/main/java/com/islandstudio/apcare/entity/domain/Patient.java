@@ -7,14 +7,15 @@ import com.islandstudio.apcare.entity.data.UserData;
 public class Patient extends User {
     private final String patientId;
     private String emergencyContact;
-    private String bloodType, insuranceCompany;
+    private String bloodType;
+    private String insuranceCompany;
 
-    public Patient(String patientId, String emergencyContact, String bloodType, UserData userData, String insuranceCompany) {
+    public Patient(String patientId, String emergencyContact, String bloodType, String insuranceCompany, UserData userData) {
         super(userData);
-        
-        this.bloodType = bloodType;
+
         this.patientId = patientId;
         this.emergencyContact = emergencyContact;
+        this.bloodType = bloodType;
         this.insuranceCompany = insuranceCompany;
     }
     
@@ -49,9 +50,9 @@ public class Patient extends User {
             return new Patient(
                     dataEntity.getPatientId(),
                     dataEntity.getEmergencyContact(),
-                    dataEntity.getUserData(),
                     dataEntity.getBloodType(),
-                    dataEntity.getInsuranceCompany()
+                    dataEntity.getInsuranceCompany(),
+                    dataEntity.getUserData()
             );
         }
     }

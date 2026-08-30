@@ -9,7 +9,8 @@ public class PatientData {
     private String patientId;
     private String emergencyContact;
     private String userId;
-    private String bloodType, insuranceCompany;
+    private String bloodType;
+    private String insuranceCompany;
 
     /* Foreign object */
     private UserData userData;
@@ -26,23 +27,36 @@ public class PatientData {
     public String getPatientId() {
         return patientId;
     }
+
     public void setPatientId(String patientId) {
         this.patientId = patientId;
     }
+
     public String getEmergencyContact() {
         return emergencyContact;
     }
+
     public void setEmergencyContact(String emergencyContact) {
         this.emergencyContact = emergencyContact;
     }
     public String getUserId() {
         return userId;
     }
-    public String getBloodType(){
+
+    public String getBloodType() {
         return bloodType;
     }
-    public String getInsuranceCompany(){
+
+    public void setBloodType(String bloodType) {
+        this.bloodType = bloodType;
+    }
+
+    public String getInsuranceCompany() {
         return insuranceCompany;
+    }
+
+    public void setInsuranceCompany(String insuranceCompany) {
+        this.insuranceCompany = insuranceCompany;
     }
 
     public void setUserId(String userId) {
@@ -78,9 +92,9 @@ public class PatientData {
             return constructDataRow(
                     getValueAsString(dataEntity.patientId),
                     getValueAsString(dataEntity.emergencyContact),
-                    getValueAsString(dataEntity.userId),
                     getValueAsString(dataEntity.bloodType),
-                    getValueAsString(dataEntity.insuranceCompany)
+                    getValueAsString(dataEntity.insuranceCompany),
+                    getValueAsString(dataEntity.userId)
             );
         }
 
