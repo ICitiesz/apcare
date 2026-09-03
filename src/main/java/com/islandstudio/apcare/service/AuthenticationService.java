@@ -3,11 +3,9 @@ package com.islandstudio.apcare.service;
 import com.islandstudio.apcare.common.UserContext;
 import com.islandstudio.apcare.constant.AuthIdentifier;
 import com.islandstudio.apcare.constant.Role;
-import com.islandstudio.apcare.entity.data.PatientData;
 import com.islandstudio.apcare.entity.data.UserData;
 import com.islandstudio.apcare.entity.domain.Admin;
 import com.islandstudio.apcare.entity.domain.Patient;
-import com.islandstudio.apcare.repository.PatientRepository;
 import com.islandstudio.apcare.repository.UserRepository;
 import com.islandstudio.apcare.result.AuthenticationResult;
 
@@ -16,11 +14,13 @@ import java.util.Optional;
 public final class AuthenticationService {
     /* Repositories */
     private final UserRepository userRepository;
-    private final PatientRepository patientRepository;
 
-    public AuthenticationService(UserRepository userRepository, PatientRepository patientRepository) {
+    /* Services */
+    private final PatientService patientService;
+
+    public AuthenticationService(UserRepository userRepository, PatientService patientService) {
         this.userRepository = userRepository;
-        this.patientRepository = patientRepository;
+        this.patientService = patientService;
     }
 
     public AuthenticationResult authenticate(AuthIdentifier authIdentifier, String authKey, String password) {
@@ -62,11 +62,13 @@ public final class AuthenticationService {
             case PATIENT -> {
                 if (userData.getRole() != Role.PATIENT) yield new AuthenticationResult.InvalidCredentials();
 
-                Optional<PatientData> patientDataOptional = patientRepository.findOneByUserId(userData.getUserId());
+                Optional<Patient> patientOptional = patientService.getPatientByUserId(userData.getUserId());
 
-                if (patientDataOptional.isEmpty()) yield new AuthenticationResult.InvalidCredentials();
+                if (password.isEmpty()) yield new AuthenticationResult.InvalidCredentials();
 
-                UserContext.getInstance().createContext(new Patient.DomainEntityConfig().toDomainEntity(patientDataOptional.get()));
+                if (patientOptional.isEmpty()) yield new AuthenticationResult.InvalidCredentials();
+
+                UserContext.getInstance().createContext(patientOptional.get());
 
                 yield new AuthenticationResult.Success(Role.PATIENT);
             }

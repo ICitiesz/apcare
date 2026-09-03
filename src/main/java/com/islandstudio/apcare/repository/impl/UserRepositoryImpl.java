@@ -19,7 +19,7 @@ public final class UserRepositoryImpl extends BaseRepositoryImpl<UserData> imple
 
     @Override
     public Optional<UserData> findOneByNationalId(String nationalId) {
-        return this.findBy(x -> x.getNationalId().equals(nationalId));
+        return this.findBy(userData -> userData.getNationalId() != null && userData.getNationalId().equals(nationalId));
     }
 
     @Override

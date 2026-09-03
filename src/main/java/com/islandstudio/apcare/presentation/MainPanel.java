@@ -48,11 +48,6 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
             public void componentResized(ComponentEvent e) {
                 contentDisplayComponent.updateBoundary();
             }
-
-            @Override
-            public void componentShown(ComponentEvent e) {
-                //mainFrame.toggleNavMenuOptionBar(true, MainPanel.this);
-            }
         });
     }
 

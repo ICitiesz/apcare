@@ -14,7 +14,7 @@ public class User {
     protected String email; // Nullable for patient
     protected String password;
     protected Role role; // TODO: Need to do validation with the enum
-    protected boolean isDefault; // May need to know how is this work???
+    protected boolean isActive; // May need to know how is this work???
 
     public User(UserData userData) {
         this.userId = userData.getUserId();
@@ -25,7 +25,7 @@ public class User {
         this.email = userData.getEmail();
         this.password = userData.getPassword();
         this.role = userData.getRole();
-        this.isDefault = userData.isDefault();
+        this.isActive = userData.isActive();
     }
 
     public User() {
@@ -64,11 +64,23 @@ public class User {
         return password;
     }
 
-    public boolean isDefault() {
-        return isDefault;
+    public boolean isActive() {
+        return isActive;
     }
 
     public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<User, UserData> {
+        private static DomainEntityConfig INSTANCE;
+
+        private DomainEntityConfig(){
+        }
+
+        public static DomainEntityConfig getInstance() {
+            if (INSTANCE == null) {
+                INSTANCE = new DomainEntityConfig();
+            }
+
+            return INSTANCE;
+        }
 
         @Override
         public User toDomainEntity(UserData dataEntity) {

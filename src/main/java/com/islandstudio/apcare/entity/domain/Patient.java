@@ -33,6 +33,19 @@ public class Patient extends User {
     }
 
     public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<Patient, PatientData> {
+        private static DomainEntityConfig INSTANCE;
+
+        private DomainEntityConfig() {
+        }
+
+        public static DomainEntityConfig getInstance() {
+            if (INSTANCE == null) {
+                INSTANCE = new DomainEntityConfig();
+            }
+
+            return INSTANCE;
+        }
+
         @Override
         public Patient toDomainEntity(PatientData dataEntity) {
             return new Patient(

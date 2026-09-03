@@ -23,6 +23,9 @@ public class NavigationDrawerButton extends JButton implements PropertyChangeLis
         navTitleLabel = new JLabel(navTitle);
         navTitleLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(20f));
         navTitleLabel.setForeground(ColorPalette.ACID_MINT);
+        navTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 0));
+
+        iconLabel.setHorizontalTextPosition(SwingConstants.LEFT);
         iconLabel.setForeground(ColorPalette.ACID_MINT);
 
         setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
@@ -31,9 +34,6 @@ public class NavigationDrawerButton extends JButton implements PropertyChangeLis
         setLayout(new BorderLayout());
 
         setMargin(new Insets(currentMargin.top, 10, currentMargin.bottom, currentMargin.right));
-
-        iconLabel.setHorizontalTextPosition(SwingConstants.LEFT);
-        navTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 0));
 
         add(iconLabel, BorderLayout.LINE_START);
         setHorizontalAlignment(SwingConstants.LEADING);

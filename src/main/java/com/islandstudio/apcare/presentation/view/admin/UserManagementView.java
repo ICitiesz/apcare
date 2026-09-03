@@ -5,11 +5,15 @@
 package com.islandstudio.apcare.presentation.view.admin;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.islandstudio.apcare.common.AppContext;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionPanel;
 
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.util.Vector;
 
 /**
  *
@@ -39,6 +43,24 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         searchUserPanel.setBackground(new Color(255, 0, 242));
         userStatisticPanel.setBackground(new Color(29, 17, 73));
         userListContentPanel.setBackground(new Color(253, 253, 253));
+
+        if (userListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
+            Vector<?>[] rows = AppContext.getContext().getUserService().getAllUser().stream().map(user -> {
+                Vector<Object> vector = new Vector<>();
+
+                vector.add(user.getFullName());
+                vector.add(user.getRole());
+                vector.add(user.getEmail());
+                vector.add(user.isActive());
+                vector.add(new JButton("Test"));
+
+                return vector;
+            }).toList().toArray(new Vector[0]);
+
+            for (Vector<?> row : rows) {
+                defaultTableModel.addRow(row);
+            }
+        }
     }
 
     /**
@@ -60,6 +82,8 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         searchUserPanel = new javax.swing.JPanel();
         userSearchField = new javax.swing.JTextField();
         userAddBtn = new javax.swing.JButton();
+        userListScrollPane = new javax.swing.JScrollPane();
+        userListTable = new javax.swing.JTable();
 
         navSectionDisplayPanel.setOpaque(false);
         navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
@@ -80,10 +104,10 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
                 .addGroup(userTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userTabDesc)
                     .addComponent(userTabHeading, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(566, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, userTabTitlePanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 872, Short.MAX_VALUE)
+                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         userTabTitlePanelLayout.setVerticalGroup(
@@ -118,6 +142,8 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
                 .addContainerGap(21, Short.MAX_VALUE))
         );
 
+        userListContentPanel.setLayout(new javax.swing.BoxLayout(userListContentPanel, javax.swing.BoxLayout.PAGE_AXIS));
+
         userSearchField.setToolTipText("Search");
         userSearchField.addActionListener(this::userSearchFieldActionPerformed);
 
@@ -139,25 +165,47 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         searchUserPanelLayout.setVerticalGroup(
             searchUserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(searchUserPanelLayout.createSequentialGroup()
-                .addContainerGap(14, Short.MAX_VALUE)
+                .addContainerGap()
                 .addGroup(searchUserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(userAddBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
-                    .addComponent(userSearchField))
-                .addContainerGap(13, Short.MAX_VALUE))
+                    .addComponent(userAddBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(userSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        javax.swing.GroupLayout userListContentPanelLayout = new javax.swing.GroupLayout(userListContentPanel);
-        userListContentPanel.setLayout(userListContentPanelLayout);
-        userListContentPanelLayout.setHorizontalGroup(
-            userListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(searchUserPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        userListContentPanelLayout.setVerticalGroup(
-            userListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(userListContentPanelLayout.createSequentialGroup()
-                .addComponent(searchUserPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 185, Short.MAX_VALUE))
-        );
+        userListContentPanel.add(searchUserPanel);
+
+        userListTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Full Name", "Role", "Email", "Is Active", ""
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class, java.lang.Object.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        userListTable.setColumnSelectionAllowed(true);
+        userListScrollPane.setViewportView(userListTable);
+        userListTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
+        if (userListTable.getColumnModel().getColumnCount() > 0) {
+            userListTable.getColumnModel().getColumn(3).setResizable(false);
+            userListTable.getColumnModel().getColumn(4).setResizable(false);
+        }
+
+        userListContentPanel.add(userListScrollPane);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -179,7 +227,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
                 .addComponent(userStatisticPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(userListContentPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(90, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -194,6 +242,8 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
     private javax.swing.JPanel searchUserPanel;
     private javax.swing.JButton userAddBtn;
     private javax.swing.JPanel userListContentPanel;
+    private javax.swing.JScrollPane userListScrollPane;
+    private javax.swing.JTable userListTable;
     private javax.swing.JTextField userSearchField;
     private javax.swing.JPanel userStatisticPanel;
     private javax.swing.JLabel userTabDesc;

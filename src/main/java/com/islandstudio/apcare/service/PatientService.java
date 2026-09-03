@@ -40,7 +40,7 @@ public final class PatientService {
         Optional<PatientData> result = patientRepository.insertAndReturn(newPatientData);
 
         if (result.isPresent()) {
-            return new PatientResult.CreatePatientResult.Success(new Patient.DomainEntityConfig().toDomainEntity(result.get()));
+            return new PatientResult.CreatePatientResult.Success(Patient.DomainEntityConfig.getInstance().toDomainEntity(result.get()));
         }
 
         return new PatientResult.CreatePatientResult.Error("Could not create new patient!");
@@ -56,7 +56,21 @@ public final class PatientService {
         return patientDataJoiner
                 .join(PatientData::getUserId, UserData::getUserId, userRepository.findAll(), PatientData::setUserData)
                 .toResultStream()
-                .map(new Patient.DomainEntityConfig()::toDomainEntity)
+                .map(Patient.DomainEntityConfig.getInstance()::toDomainEntity)
+                .findFirst();
+    }
+
+    public Optional<Patient> getPatientByUserId(String userId) {
+        Optional<PatientData> patientData = patientRepository.findOneByUserId(userId);
+
+        if (patientData.isEmpty()) return Optional.empty();
+
+        DataEntityJoiner<PatientData> patientDataJoiner = new DataEntityJoiner<>(patientData.get());
+
+        return patientDataJoiner
+                .join(PatientData::getUserId, UserData::getUserId, userRepository.findAll(), PatientData::setUserData)
+                .toResultStream()
+                .map(Patient.DomainEntityConfig.getInstance()::toDomainEntity)
                 .findFirst();
     }
 }

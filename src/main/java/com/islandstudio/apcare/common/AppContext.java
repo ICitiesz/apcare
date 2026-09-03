@@ -33,7 +33,7 @@ public final class AppContext {
         this.idCounterService = new IdCounterService(patientRepository);
         this.userService = new UserService(userRepository);
         this.patientService = new PatientService(patientRepository, userRepository, this.idCounterService);
-        this.authenticationService = new AuthenticationService(userRepository, patientRepository);
+        this.authenticationService = new AuthenticationService(userRepository, patientService);
     }
 
     /* Force to use synchronize as to ensure thread safe singleton instantiation */

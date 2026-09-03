@@ -87,7 +87,24 @@ public class LoginButton extends JButton {
 
 
         if (ActionCommand.validateAction(e.getActionCommand(), ActionCommand.LOGIN_AS_PATIENT)) {
-            // TODO: Implementation
+            switch (AppContext.getContext().getAuthenticationService().authenticate(AuthIdentifier.PATIENT, authKey, password)) {
+                case AuthenticationResult.Success result -> {
+                    List<Component> components = Arrays.stream(mainFrame.getContentPane().getComponents()).toList();
+
+                    Optional<MainPanel> mainPanel = components.stream()
+                            .filter(x -> x.getName() != null && x.getName().equals(PanelView.MAIN_PANEL))
+                            .map(x -> (MainPanel) x)
+                            .findAny();
+
+                    mainPanel.ifPresent(panel -> {
+                        panel.getContentDisplayComponent().registerContentView(result.role());
+                        mainFrame.switchView(PanelView.MAIN_PANEL);
+                        mainFrame.toggleNavMenuOptionBar(true, panel);
+                    });
+                }
+                case AuthenticationResult.InvalidCredentials _ -> JOptionPane.showMessageDialog(mainFrame, "Invalid credentials!", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
+                case AuthenticationResult.Error _ -> JOptionPane.showMessageDialog(mainFrame, "There was an error while trying to authenticate, please try again later.", "Error", JOptionPane.ERROR_MESSAGE);
+            }
             return;
         }
     }
