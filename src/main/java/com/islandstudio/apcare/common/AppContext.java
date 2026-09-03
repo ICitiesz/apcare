@@ -7,6 +7,7 @@ import com.islandstudio.apcare.repository.PatientRepository;
 import com.islandstudio.apcare.repository.UserRepository;
 import com.islandstudio.apcare.repository.impl.PatientRepositoryImpl;
 import com.islandstudio.apcare.repository.impl.UserRepositoryImpl;
+import com.islandstudio.apcare.service.AuthenticationService;
 import com.islandstudio.apcare.service.IdCounterService;
 import com.islandstudio.apcare.service.PatientService;
 import com.islandstudio.apcare.service.UserService;
@@ -21,6 +22,7 @@ public final class AppContext {
     private final IdCounterService idCounterService;
     private final UserService userService;
     private final PatientService patientService;
+    private final AuthenticationService authenticationService;
 
     private AppContext() {
         /* Repositories */
@@ -31,6 +33,7 @@ public final class AppContext {
         this.idCounterService = new IdCounterService(patientRepository);
         this.userService = new UserService(userRepository);
         this.patientService = new PatientService(patientRepository, userRepository, this.idCounterService);
+        this.authenticationService = new AuthenticationService(userRepository, patientRepository);
     }
 
     /* Force to use synchronize as to ensure thread safe singleton instantiation */
@@ -52,5 +55,9 @@ public final class AppContext {
 
     public PatientService getPatientService() {
         return patientService;
+    }
+
+    public AuthenticationService getAuthenticationService() {
+        return authenticationService;
     }
 }

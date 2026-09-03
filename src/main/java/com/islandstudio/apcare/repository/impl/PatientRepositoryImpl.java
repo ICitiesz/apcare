@@ -21,4 +21,9 @@ public final class PatientRepositoryImpl extends BaseRepositoryImpl<PatientData>
     public Optional<PatientData> findOneByPatientId(String patientId) {
         return this.findBy(patientData -> patientData.getPatientId().equals(patientId));
     }
+
+    @Override
+    public Optional<PatientData> findOneByUserId(String userId) {
+        return this.findBy(patientData -> patientData.getUserId().equals(userId));
+    }
 }

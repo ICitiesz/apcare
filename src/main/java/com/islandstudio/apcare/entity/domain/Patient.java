@@ -15,6 +15,11 @@ public class Patient extends User {
         this.emergencyContact = emergencyContact;
     }
 
+    public Patient() {
+        super();
+        this.patientId = null;
+    }
+
     public String getPatientId() {
         return patientId;
     }

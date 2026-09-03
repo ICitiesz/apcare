@@ -14,13 +14,13 @@ public class ContentDisplayComponent {
 
     private final JPanel mainContentPanel;
     private final JLayeredPane mainLayeredPane;
-    private final JPanel navDrawerPanel;
+    private final NavigationDrawerComponent navigationDrawerComponent;
 
     public ContentDisplayComponent(MainPanel mainPanel) {
         this.mainPanelView = mainPanel;
         this.mainContentPanel = mainPanel.getMainContentPanel();
         this.mainLayeredPane = mainPanel.getMainLayeredPane();
-        this.navDrawerPanel = mainPanel.getNavDrawerPanel();
+        this.navigationDrawerComponent = mainPanel.getNavigationDrawerNewComponent();
     }
 
     public void switchContentView(String contentViewName) {
@@ -38,7 +38,7 @@ public class ContentDisplayComponent {
         int mainLayeredPaneHeight = mainPanelView.getMainLayeredPane().getHeight();
 
         mainContentPanel.setBounds(NavigationDrawerComponent.COLLAPSED_WIDTH, 0, mainLayeredPaneWidth - NavigationDrawerComponent.COLLAPSED_WIDTH, mainLayeredPaneHeight);
-        navDrawerPanel.setBounds(0,0, mainLayeredPaneWidth, mainLayeredPaneHeight);
+        navigationDrawerComponent.setBounds(0,0, mainLayeredPaneWidth, mainLayeredPaneHeight);
 
         mainLayeredPane.revalidate();
         mainLayeredPane.repaint();
@@ -49,6 +49,9 @@ public class ContentDisplayComponent {
             case ADMIN -> {
                 mainContentPanel.add(new UserManagementView(), PanelView.USER_MANAGEMENT_VIEW);
                 mainContentPanel.add(new AdminHomeView(), PanelView.ADMIN_HOME_VIEW);
+
+                navigationDrawerComponent.updateProfileSectionName();
+                switchContentView(PanelView.ADMIN_HOME_VIEW);
                 break;
             }
         }

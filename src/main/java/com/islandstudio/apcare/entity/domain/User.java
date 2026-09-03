@@ -28,6 +28,46 @@ public class User {
         this.isDefault = userData.isDefault();
     }
 
+    public User() {
+
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public String getNationalId() {
+        return nationalId;
+    }
+
+    public Gender getGender() {
+        return gender;
+    }
+
+    public String getContactNum() {
+        return contactNum;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public boolean isDefault() {
+        return isDefault;
+    }
+
     public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<User, UserData> {
 
         @Override

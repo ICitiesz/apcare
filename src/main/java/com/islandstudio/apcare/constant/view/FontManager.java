@@ -3,19 +3,18 @@ package com.islandstudio.apcare.constant.view;
 import java.awt.*;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Objects;
 
 public final class FontManager {
+    private static final Font FALL_BACK_FONT = new Font("Segoe UI", Font.PLAIN, 12);
     private static Font googleSansRegular;
     private static Font googleSansMedium;
     private static Font googleSansSemiBold;
-
-    private static Font tempFont;
 
     public static synchronized void initialize() {
         registerGoogleSansRegular();
         registerGoogleSansMedium();
         registerGoogleSansSemiBold();
-        registerTemp();
     }
     private static void registerGoogleSansRegular() {
         try (InputStream inputStream = FontManager.class.getClassLoader().getResourceAsStream("resources/fonts/GoogleSans-Regular.ttf")) {
@@ -47,29 +46,15 @@ public final class FontManager {
         }
     }
 
-    private static void registerTemp() {
-        try (InputStream inputStream = FontManager.class.getClassLoader().getResourceAsStream("resources/fonts/Elsie-Regular.ttf")) {
-            if (inputStream == null) return;
-
-            tempFont = Font.createFont(Font.TRUETYPE_FONT, inputStream);
-        } catch (IOException | FontFormatException e) {
-            e.printStackTrace();
-        }
-    }
-
     public static Font getGoogleSansRegular() {
-        return googleSansRegular;
+        return Objects.requireNonNullElse(googleSansRegular, FALL_BACK_FONT);
     }
 
     public static Font getGoogleSansMedium() {
-        return googleSansMedium;
+        return Objects.requireNonNullElse(googleSansMedium, FALL_BACK_FONT);
     }
 
     public static Font getGoogleSansSemiBold() {
-        return googleSansSemiBold;
-    }
-
-    public static Font getTempFont() {
-        return tempFont;
+        return Objects.requireNonNullElse(googleSansSemiBold, FALL_BACK_FONT);
     }
 }

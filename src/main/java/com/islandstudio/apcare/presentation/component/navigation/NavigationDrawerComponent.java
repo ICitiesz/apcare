@@ -1,14 +1,16 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+ */
 package com.islandstudio.apcare.presentation.component.navigation;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.formdev.flatlaf.themes.FlatMacDarkLaf;
+import com.islandstudio.apcare.common.UserContext;
 import com.islandstudio.apcare.constant.Role;
-import com.islandstudio.apcare.constant.view.Action;
-import com.islandstudio.apcare.constant.view.ColorPalette;
-import com.islandstudio.apcare.constant.view.ComponentProperty;
-import com.islandstudio.apcare.constant.view.PanelView;
+import com.islandstudio.apcare.constant.view.*;
 import com.islandstudio.apcare.presentation.MainFrame;
 import com.islandstudio.apcare.presentation.MainPanel;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.*;
 import java.awt.*;
@@ -16,109 +18,115 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
-public class NavigationDrawerComponent {
-    public static final int COLLAPSED_WIDTH = 50;
+/**
+ *
+ * @author Aaron
+ */
+public class NavigationDrawerComponent extends javax.swing.JPanel implements ComponentConfiguration {
+    public static final int COLLAPSED_WIDTH = 55;
     public static final int EXPANDED_WIDTH = 300;
+
+    private final MainFrame mainFrame;
+    private final MainPanel mainPanel;
+    private final NavigationDrawerToggleButton navDrawerToggleBtn;
+    private final NavigationDrawerButton[] navDrawerBtns;
 
     private boolean isNavDrawerToggle = false;
 
-    private final MainPanel mainPanelView;
-    private final NavigationDrawerToggleButton navDrawerToggleBtn;
-    private final NavigationDrawerButton[] navDrawerButtons;
+    /**
+     * Creates new form NavigationDrawerNewComponent
+     */
+    public NavigationDrawerComponent() {
+        this.mainFrame = null;
+        this.mainPanel = null;
+        this.navDrawerToggleBtn = null;
+        this.navDrawerBtns = null;
+        initComponents();
+    }
 
-    private final JPanel navDrawerPanel;
-    private final JPanel navContentPanel;
-    private final JPanel navShadedPanel;
-
-    public NavigationDrawerComponent(MainPanel mainPanel, Role role) {
-        this.mainPanelView = mainPanel;
+    public NavigationDrawerComponent(MainFrame mainFrame, MainPanel mainPanel) {
+        this.mainFrame = mainFrame;
+        this.mainPanel = mainPanel;
         this.navDrawerToggleBtn = new NavigationDrawerToggleButton();
-        this.navDrawerButtons = getNavigationByRole(role);
+        this.navDrawerBtns = getNavigationByRole(Role.ADMIN); // Temporary
 
-        this.navDrawerPanel = mainPanel.getNavDrawerPanel();
-        this.navContentPanel = mainPanel.getNavContentPanel();
-        this.navShadedPanel = mainPanel.getNavShadePanel();
+        initComponents();
+        configureCustomComponent();
+    }
 
-        /* TEST BLOCK START */
-        FlatSVGIcon brandIcon = new FlatSVGIcon("resources/icons/hospital.svg", 38, 38);
-        JPanel brandPanel = new JPanel();
-        JLabel brandLabel = new JLabel("APCare", brandIcon, SwingConstants.LEFT);
+    @Override
+    public void configureCustomComponent() {
+        setBorder(BorderFactory.createMatteBorder(0, 0, 0, 0, Color.BLACK));
 
-        brandLabel.setIconTextGap(20);
-
-        String currentFontName = brandLabel.getFont().getFontName();
-
-        brandLabel.setBorder(BorderFactory.createEmptyBorder(20, 5, 0, 30));
-
-        brandLabel.setFont(new Font(currentFontName, Font.BOLD, 30));
-        brandPanel.add(brandLabel);
-
-        this.navContentPanel.add(brandLabel);
-        this.navContentPanel.add(Box.createVerticalStrut(15));
-        this.navContentPanel.add(new JSeparator());
-        this.navContentPanel.add(Box.createVerticalStrut(15));
-
-
-        /* TEST BLOCK END */
-
-        /* Navigation content button registration */
-        for (NavigationDrawerButton contentButton : navDrawerButtons) {
-            this.navContentPanel.add(contentButton);
-            this.navDrawerToggleBtn.attachPropertyChangeListener(contentButton);
-        }
+        navBrandPanel.setBackground(Color.RED);
+        navDrawerPanel.setBackground(ColorPalette.FOREST_GRAPHITE);
+        navContentScrollPane.getViewport().setOpaque(false);
+        userFullNameField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
 
         /*
          * Navigation drawer
-         * Collapsed max width: 45 (Preferred size)
+         * Collapsed max width: 50 (Preferred size)
          * Expanded max width: 300 (Preferred size)
          *  */
-        this.navDrawerToggleBtn.onToggle(this::toggleNavDrawerPanel);
-        this.mainPanelView.getNavMenuOptionBar().setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        this.mainPanelView.getNavMenuOptionBar().add(navDrawerToggleBtn);
+        navDrawerToggleBtn.onToggle(this::toggleNavDrawer);
+        mainPanel.getNavMenuOptionBar().setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        mainPanel.getNavMenuOptionBar().add(navDrawerToggleBtn);
+        navContentPanel.setPreferredSize(new Dimension(COLLAPSED_WIDTH - 6, mainPanel.getMainLayeredPane().getHeight()));
 
-        /* Configure nav content panel properties */
-        this.navContentPanel.setBackground(ColorPalette.FOREST_GRAPHITE);
-        this.navContentPanel.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, Color.BLACK));
+        /* Configure brand label */
+        navBrandLabel.setIcon(new FlatSVGIcon("resources/icons/hospital.svg", 38, 38));
+        navBrandLabel.setBorder(BorderFactory.createEmptyBorder(10, 5, 0, 30));
+        navBrandLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(30f));
+        navBrandLabel.setHorizontalAlignment(SwingConstants.LEFT);
+        navBrandLabel.setIconTextGap(20);
+
+        /* Configure navigation content button registration */
+        for (NavigationDrawerButton navDrawerBtn : navDrawerBtns) {
+            navContentPanel.add(navDrawerBtn);
+            navDrawerToggleBtn.attachPropertyChangeListener(navDrawerBtn);
+        }
 
         /* Configure nav shade properties */
-        this.navShadedPanel.setBackground(new Color(0, 0, 0, 128));
-        this.navShadedPanel.setVisible(false);
-        this.navShadedPanel.setPreferredSize(new Dimension(Short.MAX_VALUE, Short.MAX_VALUE));
-        this.navShadedPanel.setMinimumSize(new Dimension(Short.MAX_VALUE, Short.MAX_VALUE));
-        this.navShadedPanel.addMouseListener(new MouseAdapter() {
+        navShadedPanel.setBackground(new Color(0, 0, 0, 128));
+        navShadedPanel.setVisible(false);
+        navShadedPanel.setPreferredSize(new Dimension(Short.MAX_VALUE, Short.MAX_VALUE));
+        navShadedPanel.setMinimumSize(new Dimension(Short.MAX_VALUE, Short.MAX_VALUE));
+        navShadedPanel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                toggleNavDrawerPanel();
+                toggleNavDrawer();
             }
         });
     }
 
-    /**
-     * Toggle the navigation drawer panel
-     *
-     */
-    private void toggleNavDrawerPanel() {
-        int mainLayeredPaneWidth =  mainPanelView.getMainLayeredPane().getWidth();
-        int mainLayeredPaneHeight = mainPanelView.getMainLayeredPane().getHeight();
+    private void toggleNavDrawer() {
+        int mainLayeredPaneWidth =  mainPanel.getMainLayeredPane().getWidth();
+        int mainLayeredPaneHeight = mainPanel.getMainLayeredPane().getHeight();
 
         if (isNavDrawerToggle) {
             isNavDrawerToggle = false;
             navDrawerToggleBtn.firePropertyChange(ComponentProperty.NAV_DRAWER_TOGGLE_STATUS, true, false);
 
             navDrawerPanel.setBounds(0, 0, COLLAPSED_WIDTH,  mainLayeredPaneHeight);
-            navContentPanel.setPreferredSize(new Dimension(COLLAPSED_WIDTH, mainLayeredPaneHeight));
+            navDrawerPanel.setPreferredSize(new Dimension(COLLAPSED_WIDTH, mainLayeredPaneHeight));
+            navContentPanel.setPreferredSize(new Dimension(COLLAPSED_WIDTH - 6, navContentPanel.getHeight()));
             navShadedPanel.setVisible(false);
         } else {
             isNavDrawerToggle = true;
             navDrawerToggleBtn.firePropertyChange(ComponentProperty.NAV_DRAWER_TOGGLE_STATUS, false, true);
 
             navDrawerPanel.setBounds(0, 0, mainLayeredPaneWidth, mainLayeredPaneHeight);
-            navContentPanel.setPreferredSize(new Dimension(EXPANDED_WIDTH, mainLayeredPaneHeight));
+            navDrawerPanel.setPreferredSize(new Dimension(EXPANDED_WIDTH, mainLayeredPaneHeight));
+            navContentPanel.setPreferredSize(new Dimension(EXPANDED_WIDTH - 6, navContentPanel.getHeight()));
             navShadedPanel.setVisible(true);
         }
 
-        navDrawerPanel.revalidate();
-        navDrawerPanel.repaint();
+        revalidate();
+        repaint();
+    }
+
+    public void updateProfileSectionName() {
+        userFullNameField.setText(UserContext.getInstance().getCurrentActiveUser().getFullName());
     }
 
     private NavigationDrawerButton[] getNavigationByRole(Role role) {
@@ -127,13 +135,13 @@ public class NavigationDrawerComponent {
         switch (role) {
             case ADMIN -> {
                 navDrawerButtons.add(new NavigationDrawerButton("Home", "resources/icons/home6-outline.svg")
-                        .onNavContentButtonPressed(Action.RENDER_ADMIN_HOME_VIEW, (_)
-                                -> mainPanelView.getContentDisplayComponent().switchContentView(PanelView.ADMIN_HOME_VIEW))
+                        .onNavContentButtonPressed(ActionCommand.RENDER_ADMIN_HOME_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.ADMIN_HOME_VIEW))
                 );
 
                 navDrawerButtons.add(new NavigationDrawerButton("Users", "resources/icons/users3-outline.svg")
-                        .onNavContentButtonPressed(Action.RENDER_USER_MANAGEMENT_VIEW, (_)
-                                -> mainPanelView.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW))
+                        .onNavContentButtonPressed(ActionCommand.RENDER_USER_MANAGEMENT_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW))
                 );
 
                 break;
@@ -143,23 +151,110 @@ public class NavigationDrawerComponent {
         return navDrawerButtons.toArray(new NavigationDrawerButton[0]);
     }
 
-    public void toggleNavMenuOptionBar(MainFrame mainFrame) {
-        mainFrame.setJMenuBar(mainPanelView.getNavMenuOptionBar());
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
 
-        UIManager.put("TitlePane.noIconLeftGap", 0);
-        UIManager.put("TitlePane.menuBarTitleGap", 10);
+        navDrawerPanel = new javax.swing.JPanel();
+        navBrandPanel = new javax.swing.JPanel();
+        navBrandLabel = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        navContentScrollPane = new javax.swing.JScrollPane();
+        navContentPanel = new javax.swing.JPanel();
+        userProfilePanel = new javax.swing.JPanel();
+        userFullNameField = new javax.swing.JLabel();
+        filler2 = new javax.swing.Box.Filler(new java.awt.Dimension(20, 0), new java.awt.Dimension(20, 0), new java.awt.Dimension(20, 0));
+        logoutButton = new com.islandstudio.apcare.presentation.component.auth.LogoutButton(mainFrame);
+        navShadedPanel = new javax.swing.JPanel();
 
-        FlatMacDarkLaf.updateUI();
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        setOpaque(false);
+        setLayout(new java.awt.BorderLayout());
 
-        mainFrame.revalidate();
-        mainFrame.repaint();
-    }
+        navDrawerPanel.setPreferredSize(new java.awt.Dimension(55, 35));
+        navDrawerPanel.setLayout(new javax.swing.BoxLayout(navDrawerPanel, javax.swing.BoxLayout.PAGE_AXIS));
 
-    public NavigationDrawerToggleButton getNavDrawerToggleBtn() {
-        return navDrawerToggleBtn;
-    }
+        navBrandPanel.setMaximumSize(new java.awt.Dimension(32767, 60));
+        navBrandPanel.setMinimumSize(new java.awt.Dimension(0, 60));
+        navBrandPanel.setPreferredSize(new java.awt.Dimension(50, 60));
 
-    public boolean isNavDrawerToggle() {
-        return isNavDrawerToggle;
-    }
+        navBrandLabel.setText("APCare");
+
+        javax.swing.GroupLayout navBrandPanelLayout = new javax.swing.GroupLayout(navBrandPanel);
+        navBrandPanel.setLayout(navBrandPanelLayout);
+        navBrandPanelLayout.setHorizontalGroup(
+            navBrandPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, navBrandPanelLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(navBrandLabel)
+                .addGap(285, 285, 285))
+        );
+        navBrandPanelLayout.setVerticalGroup(
+            navBrandPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(navBrandPanelLayout.createSequentialGroup()
+                .addComponent(navBrandLabel)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+
+        navDrawerPanel.add(navBrandPanel);
+
+        jSeparator1.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        navDrawerPanel.add(jSeparator1);
+
+        navContentScrollPane.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        navContentScrollPane.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
+        navContentScrollPane.setViewportView(navContentPanel);
+
+        navContentPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
+        navContentPanel.setOpaque(false);
+        navContentPanel.setLayout(new javax.swing.BoxLayout(navContentPanel, javax.swing.BoxLayout.PAGE_AXIS));
+        navContentScrollPane.setViewportView(navContentPanel);
+
+        navDrawerPanel.add(navContentScrollPane);
+
+        userProfilePanel.setOpaque(false);
+        userProfilePanel.setLayout(new javax.swing.BoxLayout(userProfilePanel, javax.swing.BoxLayout.LINE_AXIS));
+
+        userFullNameField.setText("John Doe");
+        userProfilePanel.add(userFullNameField);
+        userProfilePanel.add(filler2);
+        userProfilePanel.add(logoutButton);
+
+        navDrawerPanel.add(userProfilePanel);
+
+        add(navDrawerPanel, java.awt.BorderLayout.LINE_START);
+
+        javax.swing.GroupLayout navShadedPanelLayout = new javax.swing.GroupLayout(navShadedPanel);
+        navShadedPanel.setLayout(navShadedPanelLayout);
+        navShadedPanelLayout.setHorizontalGroup(
+            navShadedPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 569, Short.MAX_VALUE)
+        );
+        navShadedPanelLayout.setVerticalGroup(
+            navShadedPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 300, Short.MAX_VALUE)
+        );
+
+        add(navShadedPanel, java.awt.BorderLayout.CENTER);
+    }// </editor-fold>//GEN-END:initComponents
+
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.Box.Filler filler2;
+    private javax.swing.JSeparator jSeparator1;
+    private com.islandstudio.apcare.presentation.component.auth.LogoutButton logoutButton;
+    private javax.swing.JLabel navBrandLabel;
+    private javax.swing.JPanel navBrandPanel;
+    private javax.swing.JPanel navContentPanel;
+    private javax.swing.JScrollPane navContentScrollPane;
+    private javax.swing.JPanel navDrawerPanel;
+    private javax.swing.JPanel navShadedPanel;
+    private javax.swing.JLabel userFullNameField;
+    private javax.swing.JPanel userProfilePanel;
+    // End of variables declaration//GEN-END:variables
 }

@@ -1,7 +1,7 @@
 package com.islandstudio.apcare.presentation.component.navigation;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.islandstudio.apcare.constant.view.Action;
+import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.constant.view.ComponentProperty;
 
 import javax.swing.*;
@@ -11,9 +11,9 @@ public class NavigationDrawerToggleButton extends JButton {
     public NavigationDrawerToggleButton() {
         super(null, new FlatSVGIcon("resources/icons/menu-outline.svg", 20, 20));
 
-        Dimension maxSize = new Dimension(50, 45);
+        Dimension maxSize = new Dimension(55, 45);
 
-        setActionCommand(Action.TOGGLE_NAV_DRAWER);
+        setActionCommand(ActionCommand.TOGGLE_NAV_DRAWER);
         setMargin(new Insets(0, 0, 0, 0));
         setBorderPainted(false);
         setFocusPainted(false);
@@ -26,7 +26,7 @@ public class NavigationDrawerToggleButton extends JButton {
         addActionListener((e) -> {
             if (!e.getSource().equals(this)) return;
 
-            if (!Action.validateAction(getActionCommand(), Action.TOGGLE_NAV_DRAWER)) return;
+            if (!ActionCommand.validateAction(getActionCommand(), ActionCommand.TOGGLE_NAV_DRAWER)) return;
 
             executionFuc.run();
         });
