@@ -1,0 +1,131 @@
+package com.islandstudio.apcare.presentation.component.shared;
+
+import com.islandstudio.apcare.constant.view.ValidationHintType;
+import com.islandstudio.apcare.utils.DataUtil;
+
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import javax.swing.text.AbstractDocument;
+import javax.swing.text.AttributeSet;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.DocumentFilter;
+import java.util.regex.Pattern;
+
+public class PasswordFieldComponent extends ValidatableFieldComponent<String> {
+    public static final int MIN_CHAR_SIZE = 8;
+    public static final int MAX_CHAR_SIZE = 64;
+
+    private final JPasswordField passwordField;
+
+    public PasswordFieldComponent() {
+        this.passwordField = createPasswordField("Password", 280, 40);
+
+        AbstractDocument abstractDocument = (AbstractDocument) passwordField.getDocument();
+
+        abstractDocument.setDocumentFilter(new DocumentFilter() {
+            @Override
+            public void insertString(FilterBypass fb, int offset, String incomingString, AttributeSet attr) throws BadLocationException {
+                if (incomingString.isBlank()) return;
+
+                int currentStringLength = fb.getDocument().getLength();
+
+                /* Allow exceed 1 char to trigger the validation error */
+                if ((currentStringLength + incomingString.length()) <= MAX_CHAR_SIZE + 1) {
+                    super.insertString(fb, offset, incomingString, attr);
+                }
+            }
+
+            @Override
+            public void replace(FilterBypass fb, int offset, int length, String incomingString, AttributeSet attrs) throws BadLocationException {
+                if (incomingString.isBlank()) return;
+
+                int currentStringLength = fb.getDocument().getLength();
+                int totalCalculatedLength = currentStringLength - length + incomingString.length();
+
+                /* Allow exceed 1 char to trigger the validation error */
+                if (totalCalculatedLength <= MAX_CHAR_SIZE + 1) {
+                    super.replace(fb, offset, length, incomingString, attrs);
+                }
+            }
+        });
+
+        passwordField.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                validatePasswordLength();
+                validatePasswordChar();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                validatePasswordLength();
+                validatePasswordChar();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+
+            }
+        });
+    }
+
+    private void validatePasswordLength() {
+        int passwordLength = passwordField.getPassword().length;
+
+        if (passwordLength < MIN_CHAR_SIZE) {
+            addHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH, "Should be minimum 8 characters");
+        } else {
+            removeHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH);
+        }
+
+        if (passwordLength > MAX_CHAR_SIZE) {
+            addHint(ValidationHintType.INVALID_MAX_VALUE_LENGTH, "Maximum password length reached!");
+        } else {
+            removeHint(ValidationHintType.INVALID_MAX_VALUE_LENGTH);
+        }
+    }
+
+    private void validatePasswordChar() {
+        String password = new String(passwordField.getPassword());
+
+        Pattern specialCharacterPattern = Pattern.compile("^[a-zA-Z0-9 ]+$");
+        Pattern digitPattern = Pattern.compile("[0-9]+");
+        Pattern alphabeticalPattern = Pattern.compile("(?=.*[a-z])(?=.*[A-Z])");
+        Pattern dataDelimiterPattern = Pattern.compile(DataUtil.DATA_DELIMITER + "+");
+
+        if (!password.isBlank() && specialCharacterPattern.matcher(password).find()) {
+            addHint(ValidationHintType.PASSWORD_MISSING_SPECIAL_CHARACTER, "Should contains 1 special character");
+        } else {
+            removeHint(ValidationHintType.PASSWORD_MISSING_SPECIAL_CHARACTER);
+        }
+
+        if (!password.isBlank() &&!digitPattern.matcher(password).find()) {
+            addHint(ValidationHintType.PASSWORD_MISSING_DIGIT, "Should contains 1 digit");
+        } else {
+            removeHint(ValidationHintType.PASSWORD_MISSING_DIGIT);
+        }
+
+        if (!password.isBlank() && !alphabeticalPattern.matcher(password).find()) {
+            addHint(ValidationHintType.PASSWORD_MISSING_UPPERCASE_LOWERCASE_CHARACTER, "Should contains 1 uppercase & lowercase character");
+        } else {
+            removeHint(ValidationHintType.PASSWORD_MISSING_UPPERCASE_LOWERCASE_CHARACTER);
+        }
+
+        if (!password.isBlank() && dataDelimiterPattern.matcher(password).find()) {
+            addHint(ValidationHintType.INVALID_USAGE_OF_DATA_DELIMITER, "Should not contains invalid character");
+        } else {
+            removeHint(ValidationHintType.INVALID_USAGE_OF_DATA_DELIMITER);
+        }
+    }
+
+    @Override
+    public String getFieldValue() {
+        return new String(passwordField.getPassword());
+    }
+
+    @Override
+    public boolean isFieldValid() {
+        return !getFieldValue().isBlank() && isHintEmpty();
+    }
+}

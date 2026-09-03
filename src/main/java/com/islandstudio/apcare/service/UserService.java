@@ -7,6 +7,7 @@ import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.repository.UserRepository;
 import com.islandstudio.apcare.result.UserResult;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -48,10 +49,14 @@ public final class UserService {
         Optional<UserData> result = userRepository.createUser(newUserData);
 
         if (result.isPresent()) {
-            return new UserResult.CreateUserResult.Success(new User.DomainEntityConfig().toDomainEntity(result.get()));
+            return new UserResult.CreateUserResult.Success(User.DomainEntityConfig.getInstance().toDomainEntity(result.get()));
         }
 
 
         return new UserResult.CreateUserResult.Error("Could not create user!");
+    }
+
+    public List<User> getAllUser() {
+        return userRepository.findAll().stream().map(userData -> User.DomainEntityConfig.getInstance().toDomainEntity(userData)).toList();
     }
 }

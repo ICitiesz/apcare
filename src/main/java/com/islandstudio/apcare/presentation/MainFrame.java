@@ -8,8 +8,9 @@ import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.islandstudio.apcare.APCare;
 import com.islandstudio.apcare.constant.view.PanelView;
-import com.islandstudio.apcare.presentation.view.shared.LoginView;
+import com.islandstudio.apcare.presentation.view.shared.LandingView;
 
+import javax.swing.*;
 import java.awt.*;
 
 /**
@@ -17,8 +18,8 @@ import java.awt.*;
  * @author Aaron
  */
 public class MainFrame extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame.class.getName());
+    private LandingView landingView;
+    private MainPanel mainPanel;
 
     /**
      * Creates new form MainFrame
@@ -30,8 +31,63 @@ public class MainFrame extends javax.swing.JFrame {
         getRootPane().putClientProperty(FlatClientProperties.TITLE_BAR_HEIGHT, 45);
         getRootPane().putClientProperty(FlatClientProperties.TITLE_BAR_SHOW_ICON, false);
 
-        getContentPane().add(PanelView.LOGIN_VIEW, new LoginView());
-        getContentPane().add(PanelView.MAIN_PANEL, new MainPanel());
+        this.landingView = new LandingView(this);
+        this.mainPanel = new MainPanel(this);
+
+        getContentPane().add(PanelView.LANDING_VIEW, landingView);
+        getContentPane().add(PanelView.MAIN_PANEL, mainPanel);
+    }
+
+    public CardLayout getMainFrameLayout() {
+        if (!(getContentPane().getLayout() instanceof CardLayout cardLayout)) throw new RuntimeException("Invalid layout type!");
+
+        return cardLayout;
+    }
+
+    /* NOTE: This function only use when user logout */
+    public void resetUISession() {
+        getContentPane().remove(landingView);
+        getContentPane().remove(mainPanel);
+
+        landingView = new LandingView(this);
+        mainPanel = new MainPanel(this);
+
+        getContentPane().add(PanelView.LANDING_VIEW, landingView);
+        getContentPane().add(PanelView.MAIN_PANEL, mainPanel);
+
+        switchView(PanelView.LANDING_VIEW);
+        toggleNavMenuOptionBar(false, null);
+
+        revalidate();
+        repaint();
+    }
+
+    public void toggleNavMenuOptionBar(boolean toggle, MainPanel mainPanel) {
+        if (toggle && getJMenuBar() == null) {
+            setJMenuBar(mainPanel.getNavMenuOptionBar());
+
+            UIManager.put("TitlePane.noIconLeftGap", 0);
+            UIManager.put("TitlePane.menuBarTitleGap", 10);
+
+            FlatMacDarkLaf.updateUI();
+            revalidate();
+            repaint();
+        }
+
+        if (!toggle && getJMenuBar() != null) {
+            setJMenuBar(null);
+
+            UIManager.put("TitlePane.noIconLeftGap", 8);
+            UIManager.put("TitlePane.menuBarTitleGap", 40);
+
+            FlatMacDarkLaf.updateUI();
+            revalidate();
+            repaint();
+        }
+    }
+
+    public void switchView(String panelView) {
+        getMainFrameLayout().show(getContentPane(), panelView);
     }
 
     /**

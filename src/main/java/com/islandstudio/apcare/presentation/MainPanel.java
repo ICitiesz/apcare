@@ -5,11 +5,10 @@
 package com.islandstudio.apcare.presentation;
 
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
-import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.ContentDisplayComponent;
-import com.islandstudio.apcare.presentation.component.navigation.NavigationComponent;
+import com.islandstudio.apcare.presentation.component.navigation.NavigationDrawerComponent;
 
 import javax.swing.*;
 import java.awt.*;
@@ -21,17 +20,19 @@ import java.awt.event.ComponentEvent;
  * @author Aaron
  */
 public class MainPanel extends javax.swing.JPanel implements ComponentConfiguration {
-    private final NavigationComponent navigationComponent;
+    private final MainFrame mainFrame;
     private final ContentDisplayComponent contentDisplayComponent;
 
     /**
      * Creates new form MainPanel
      */
-    public MainPanel() {
+    public MainPanel(MainFrame mainFrame) {
         FlatMacDarkLaf.setup();
+
+        this.mainFrame = mainFrame;
+
         initComponents();
 
-        this.navigationComponent = new NavigationComponent(this, Role.ADMIN); // Temporary
         this.contentDisplayComponent = new ContentDisplayComponent(this);
 
         configureCustomComponent();
@@ -40,21 +41,14 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
     @Override
     public void configureCustomComponent() {
         setBackground(new Color(255, 159, 4));
+        setName(PanelView.MAIN_PANEL);
 
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentResized(ComponentEvent e) {
                 contentDisplayComponent.updateBoundary();
             }
-
-            @Override
-            public void componentShown(ComponentEvent e) {
-                navigationComponent.toggleNavMenuOptionBar((MainFrame) getTopLevelAncestor());
-            }
         });
-
-        contentDisplayComponent.registerContentView(Role.ADMIN); // Temporary
-        contentDisplayComponent.switchContentView(PanelView.USER_ACCOUNT_MANAGEMENT_VIEW);
     }
 
     /**
@@ -68,47 +62,25 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
 
         navMenuOptionBar = new javax.swing.JMenuBar();
         mainLayeredPane = new javax.swing.JLayeredPane();
-        navDrawerPanel = new javax.swing.JPanel();
-        navContentPanel = new javax.swing.JPanel();
-        navShadePanel = new javax.swing.JPanel();
+        navigationDrawerComponent = new NavigationDrawerComponent(mainFrame, this);
         mainContentPanel = new javax.swing.JPanel();
 
         setLayout(new java.awt.BorderLayout());
 
         mainLayeredPane.setOpaque(true);
 
-        navDrawerPanel.setOpaque(false);
-        navDrawerPanel.setPreferredSize(new java.awt.Dimension(45, 0));
-        navDrawerPanel.setLayout(new java.awt.BorderLayout());
-
-        navContentPanel.setMinimumSize(new java.awt.Dimension(45, 0));
-        navContentPanel.setPreferredSize(new java.awt.Dimension(45, 32767));
-        navContentPanel.setLayout(new javax.swing.BoxLayout(navContentPanel, javax.swing.BoxLayout.PAGE_AXIS));
-        navDrawerPanel.add(navContentPanel, java.awt.BorderLayout.PAGE_START);
-
-        javax.swing.GroupLayout navShadePanelLayout = new javax.swing.GroupLayout(navShadePanel);
-        navShadePanel.setLayout(navShadePanelLayout);
-        navShadePanelLayout.setHorizontalGroup(
-            navShadePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-        navShadePanelLayout.setVerticalGroup(
-            navShadePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-
-        navDrawerPanel.add(navShadePanel, java.awt.BorderLayout.PAGE_START);
-
-        mainLayeredPane.setLayer(navDrawerPanel, javax.swing.JLayeredPane.PALETTE_LAYER);
-        mainLayeredPane.add(navDrawerPanel);
-        navDrawerPanel.setBounds(0, 208, 45, 0);
+        navigationDrawerComponent.setMinimumSize(new java.awt.Dimension(45, 0));
+        navigationDrawerComponent.setPreferredSize(new java.awt.Dimension(45, 0));
+        mainLayeredPane.setLayer(navigationDrawerComponent, javax.swing.JLayeredPane.PALETTE_LAYER);
+        mainLayeredPane.add(navigationDrawerComponent);
+        navigationDrawerComponent.setBounds(0, 0, 3, 0);
 
         mainContentPanel.setAlignmentX(0.0F);
         mainContentPanel.setAlignmentY(0.0F);
         mainContentPanel.setPreferredSize(new java.awt.Dimension(0, 208));
         mainContentPanel.setLayout(new java.awt.CardLayout());
         mainLayeredPane.add(mainContentPanel);
-        mainContentPanel.setBounds(0, 0, 489, 208);
+        mainContentPanel.setBounds(0, 208, 0, 208);
 
         add(mainLayeredPane, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
@@ -117,17 +89,11 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel mainContentPanel;
     private javax.swing.JLayeredPane mainLayeredPane;
-    private javax.swing.JPanel navContentPanel;
-    private javax.swing.JPanel navDrawerPanel;
     private javax.swing.JMenuBar navMenuOptionBar;
-    private javax.swing.JPanel navShadePanel;
+    private NavigationDrawerComponent navigationDrawerComponent;
     // End of variables declaration//GEN-END:variables
 
     /* Self-define getter */
-    public NavigationComponent getNavigationComponent() {
-        return navigationComponent;
-    }
-
     public ContentDisplayComponent getContentDisplayComponent() {
         return contentDisplayComponent;
     }
@@ -140,19 +106,11 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
         return navMenuOptionBar;
     }
 
-    public JPanel getNavDrawerPanel() {
-        return navDrawerPanel;
-    }
-
-    public JPanel getNavContentPanel() {
-        return navContentPanel;
-    }
-
-    public JPanel getNavShadePanel() {
-        return navShadePanel;
-    }
-
     public JPanel getMainContentPanel() {
         return mainContentPanel;
+    }
+
+    public NavigationDrawerComponent getNavigationDrawerNewComponent() {
+        return navigationDrawerComponent;
     }
 }

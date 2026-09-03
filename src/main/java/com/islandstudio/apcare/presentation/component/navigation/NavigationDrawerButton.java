@@ -1,7 +1,9 @@
 package com.islandstudio.apcare.presentation.component.navigation;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.ComponentProperty;
+import com.islandstudio.apcare.constant.view.FontManager;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,20 +15,25 @@ public class NavigationDrawerButton extends JButton implements PropertyChangeLis
     private final JLabel navTitleLabel;
 
     public NavigationDrawerButton(String navTitle, String iconResourcePath) {
-        FlatSVGIcon icon = new FlatSVGIcon(iconResourcePath, 20, 20);
+        FlatSVGIcon icon = new FlatSVGIcon(iconResourcePath, 22, 22);
         JLabel iconLabel = new JLabel(icon);
-        navTitleLabel = new JLabel(navTitle);
-        Dimension maxDimension = new Dimension(Short.MAX_VALUE, 50);
+        Dimension maxDimension = new Dimension(NavigationDrawerComponent.EXPANDED_WIDTH, 50);
+        Insets currentMargin = getMargin();
 
+        navTitleLabel = new JLabel(navTitle);
+        navTitleLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(20f));
+        navTitleLabel.setForeground(ColorPalette.ACID_MINT);
+        navTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 0));
+
+        iconLabel.setHorizontalTextPosition(SwingConstants.LEFT);
+        iconLabel.setForeground(ColorPalette.ACID_MINT);
+
+        setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
         setMinimumSize(maxDimension);
         setMaximumSize(maxDimension);
         setLayout(new BorderLayout());
 
-        Insets currentMargin = getMargin();
         setMargin(new Insets(currentMargin.top, 10, currentMargin.bottom, currentMargin.right));
-
-        iconLabel.setHorizontalTextPosition(SwingConstants.LEFT);
-        navTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 15, 0, 0));
 
         add(iconLabel, BorderLayout.LINE_START);
         setHorizontalAlignment(SwingConstants.LEADING);

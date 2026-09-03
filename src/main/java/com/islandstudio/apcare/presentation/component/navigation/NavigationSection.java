@@ -1,0 +1,94 @@
+package com.islandstudio.apcare.presentation.component.navigation;
+
+import com.formdev.flatlaf.FlatClientProperties;
+import com.formdev.flatlaf.FlatLaf;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.formdev.flatlaf.ui.FlatLabelUI;
+import com.islandstudio.apcare.constant.view.FontManager;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
+
+public class NavigationSection extends JPanel {
+    private final JLabel arrowIconLabel;
+    private final JLabel sectionLabel;
+
+    private boolean isArrowToggle = false;
+
+    public NavigationSection(String sectionName) {
+        FlatSVGIcon arrowIcon = new FlatSVGIcon("resources/icons/arrow-right2-outline.svg", NavigationSectionPanel.FONT_SIZE, NavigationSectionPanel.FONT_SIZE);
+
+        this.arrowIconLabel = new JLabel(arrowIcon);
+        this.sectionLabel = new JLabel(sectionName);
+
+        this.sectionLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(Integer.valueOf(NavigationSectionPanel.FONT_SIZE).floatValue()));
+        this.sectionLabel.setOpaque(false);
+        this.sectionLabel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        this.arrowIconLabel.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
+
+        BoxLayout boxLayout = new BoxLayout(this, BoxLayout.LINE_AXIS);
+        setLayout(boxLayout);
+        setOpaque(false);
+
+        add(sectionLabel);
+    }
+
+    public void toggleArrow() {
+        if (isArrowToggle) {
+            isArrowToggle = false;
+
+            remove(arrowIconLabel);
+        } else {
+            isArrowToggle = true;
+            add(arrowIconLabel);
+        }
+    }
+
+    public void onMouseEvent(BiConsumer<NavigationSection, MouseEvent> mouseEventBiConsumer) {
+        sectionLabel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (!isArrowToggle) return;
+
+                mouseEventBiConsumer.accept(NavigationSection.this, e);
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                if (!isArrowToggle) return;
+
+                mouseEventBiConsumer.accept(NavigationSection.this, e);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                if (!isArrowToggle) return;
+
+                mouseEventBiConsumer.accept(NavigationSection.this, e);
+            }
+        });
+    }
+
+    public void toggleSectionHighlight(boolean toggle) {
+        if (!isArrowToggle) return;
+
+        Map<String, Object> sectionLabelStyleMap = new HashMap<>(Map.ofEntries(
+                Map.entry("background", new Color(255, 255, 255, 128)),
+                Map.entry("arc", 15)
+        ));
+
+        if (!toggle) {
+            sectionLabelStyleMap.remove("background");
+        }
+
+        sectionLabel.putClientProperty(FlatClientProperties.STYLE, sectionLabelStyleMap);
+
+        sectionLabel.revalidate();
+        sectionLabel.repaint();
+    }
+}
