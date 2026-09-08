@@ -5,7 +5,7 @@ import com.islandstudio.apcare.utils.DataUtil;
 
 import java.util.Optional;
 
-public class PatientData {
+public final class PatientData {
     private String patientId;
     private String emergencyContact;
     private String userId;

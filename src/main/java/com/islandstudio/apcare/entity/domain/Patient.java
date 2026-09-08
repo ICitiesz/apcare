@@ -18,17 +18,20 @@ public class Patient extends User {
         this.bloodType = bloodType;
         this.insuranceCompany = insuranceCompany;
     }
-    
+
     //get
     public String getBloodType(){
         return bloodType;
     }
+
     public String getPatientId() {
         return patientId;
     }
+
     public String getEmergencyContact() {
         return emergencyContact;
     }
+
     public String getInsuranceCompany(){
         return insuranceCompany;
     }
@@ -37,14 +40,29 @@ public class Patient extends User {
     public void setEmergencyContact(String emergencyContact) {
         this.emergencyContact = emergencyContact;
     }
+
     public void setBloodType(String bloodType){
         this.bloodType = bloodType;
     }
+
     public void setInsuranceCompany(String insuranceCompany){
         this.insuranceCompany = insuranceCompany;
     }
-    
+
     public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<Patient, PatientData> {
+        private static DomainEntityConfig INSTANCE;
+
+        private DomainEntityConfig() {
+        }
+
+        public static DomainEntityConfig getInstance() {
+            if (INSTANCE == null) {
+                INSTANCE = new DomainEntityConfig();
+            }
+
+            return INSTANCE;
+        }
+
         @Override
         public Patient toDomainEntity(PatientData dataEntity) {
             return new Patient(

@@ -8,6 +8,8 @@ import com.islandstudio.apcare.repository.PatientRepository;
 import com.islandstudio.apcare.repository.UserRepository;
 import com.islandstudio.apcare.result.PatientResult;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 public final class PatientService {
@@ -42,7 +44,7 @@ public final class PatientService {
         Optional<PatientData> result = patientRepository.insertAndReturn(newPatientData);
 
         if (result.isPresent()) {
-            return new PatientResult.CreatePatientResult.Success(new Patient.DomainEntityConfig().toDomainEntity(result.get()));
+            return new PatientResult.CreatePatientResult.Success(Patient.DomainEntityConfig.getInstance().toDomainEntity(result.get()));
         }
 
         return new PatientResult.CreatePatientResult.Error("Could not create new patient!");
@@ -58,7 +60,35 @@ public final class PatientService {
         return patientDataJoiner
                 .join(PatientData::getUserId, UserData::getUserId, userRepository.findAll(), PatientData::setUserData)
                 .toResultStream()
-                .map(new Patient.DomainEntityConfig()::toDomainEntity)
+                .map(Patient.DomainEntityConfig.getInstance()::toDomainEntity)
                 .findFirst();
+    }
+
+    public Optional<Patient> getPatientByUserId(String userId) {
+        Optional<PatientData> patientData = patientRepository.findOneByUserId(userId);
+
+        if (patientData.isEmpty()) return Optional.empty();
+
+        DataEntityJoiner<PatientData> patientDataJoiner = new DataEntityJoiner<>(patientData.get());
+
+        return patientDataJoiner
+                .join(PatientData::getUserId, UserData::getUserId, userRepository.findAll(), PatientData::setUserData)
+                .toResultStream()
+                .map(Patient.DomainEntityConfig.getInstance()::toDomainEntity)
+                .findFirst();
+    }
+
+    public List<Patient> getAllPatient() {
+        List<PatientData> patientDataList = patientRepository.findAll();
+
+        if (patientDataList.isEmpty()) return Collections.emptyList();
+
+        DataEntityJoiner<PatientData> patientDataJoiner = new DataEntityJoiner<>(patientDataList);
+
+        return patientDataJoiner
+                .join(PatientData::getUserId, UserData::getUserId, userRepository.findAll(), PatientData::setUserData)
+                .toResultStream()
+                .map(Patient.DomainEntityConfig.getInstance()::toDomainEntity)
+                .toList();
     }
 }

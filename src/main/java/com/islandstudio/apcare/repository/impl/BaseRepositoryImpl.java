@@ -33,6 +33,13 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         return dataEntityConfiguration;
     }
 
+    /**
+     * Get single data entity by find predicate
+     *
+     * @param findPredicate Find predicate
+     * @return Data entity
+     */
+    @Override
     public final Optional<T> findBy(Predicate<T> findPredicate) {
         Optional<T> result = Optional.empty();
 
@@ -47,6 +54,13 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         return result;
     }
 
+    /**
+     * Get a list of data entity by find predicate
+     *
+     * @param findPredicate The find predicate. E.g.: userData -> userData.userId
+     * @return A list of data entity
+     */
+    @Override
     public final List<T> findListBy(Predicate<T> findPredicate) {
         List<T> result = new ArrayList<>();
 
@@ -61,6 +75,12 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         return result;
     }
 
+    /**
+     * Get all data entity
+     *
+     * @return A list of data entity
+     */
+    @Override
     public final List<T> findAll() {
         List<T> result = new ArrayList<>();
 
@@ -73,10 +93,24 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         return result;
     }
 
+    /**
+     * Check if the entity is existed by the defined predicate.
+     *
+     * @param existPredicate Exist predicate. E.g.:
+     *                       isExistBy(userData -> userData.getUserId().toLowerCase().equals("ID"))
+     * @return True if existed, otherwise false
+     */
+    @Override
     public final boolean isExistBy(Predicate<T> existPredicate) {
         return this.findAll().stream().anyMatch(existPredicate);
     }
 
+    /**
+     * Insert data entity
+     *
+     * @param dataEntity The data entity
+     */
+    @Override
     public final void insert(T dataEntity) {
         try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(persistenceFile, true))) {
             String dataRow = dataEntityConfiguration.toDataRow(dataEntity);
@@ -88,6 +122,13 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         }
     }
 
+    /**
+     * Insert and return data entity
+     *
+     * @param dataEntity The data entity
+     * @return Inserted data entity
+     */
+    @Override
     public final Optional<T> insertAndReturn(T dataEntity) {
         Optional<T> result = Optional.empty();
 
@@ -105,6 +146,13 @@ public abstract class BaseRepositoryImpl<T> implements BaseRepository<T> {
         return result;
     }
 
+    /**
+     * Delete data entity by predicate
+     *
+     * @param findPredicate Find predicate
+     * @return Deleted record count
+     */
+    @Override
     public final int deleteBy(Predicate<T> findPredicate) {
         int toBeDeletedCount = this.findListBy(findPredicate).size();
 
