@@ -1,5 +1,8 @@
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar.Companion.shadowJar
+
 plugins {
     application
+    alias(libs.plugins.gradle.shadow) apply true
 }
 
 application {
@@ -13,7 +16,10 @@ repositories {
 }
 
 dependencies {
-    //implementation(libs.guava)
+    implementation(libs.log4j.api)
+    implementation(libs.log4j.core)
+    implementation(libs.flatlaf)
+    implementation(libs.flatlaf.extras)
 }
 
 java {
@@ -33,9 +39,12 @@ sourceSets {
 }
 
 tasks.jar {
+    dependsOn(tasks.shadowJar)
+
     manifest {
         attributes(
-            "Main-Class" to application.mainClass
+            "Main-Class" to application.mainClass,
+            "Class-Path" to "libs/"
         )
     }
 }
@@ -43,6 +52,10 @@ tasks.jar {
 tasks.processResources {
     from("src/main/resources") {
         into("resources/")
+
+        exclude("resources/log4j2.xml")
     }
+
+    from("src/main/resources/log4j2.xml")
 }
 
