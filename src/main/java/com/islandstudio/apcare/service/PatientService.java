@@ -8,6 +8,8 @@ import com.islandstudio.apcare.repository.PatientRepository;
 import com.islandstudio.apcare.repository.UserRepository;
 import com.islandstudio.apcare.result.PatientResult;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 public final class PatientService {
@@ -72,5 +74,19 @@ public final class PatientService {
                 .toResultStream()
                 .map(Patient.DomainEntityConfig.getInstance()::toDomainEntity)
                 .findFirst();
+    }
+
+    public List<Patient> getAllPatient() {
+        List<PatientData> patientDataList = patientRepository.findAll();
+
+        if (patientDataList.isEmpty()) return Collections.emptyList();
+
+        DataEntityJoiner<PatientData> patientDataJoiner = new DataEntityJoiner<>(patientDataList);
+
+        return patientDataJoiner
+                .join(PatientData::getUserId, UserData::getUserId, userRepository.findAll(), PatientData::setUserData)
+                .toResultStream()
+                .map(Patient.DomainEntityConfig.getInstance()::toDomainEntity)
+                .toList();
     }
 }
