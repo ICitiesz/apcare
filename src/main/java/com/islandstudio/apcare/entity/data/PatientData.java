@@ -72,6 +72,19 @@ public final class PatientData {
     }
 
     public static final class DataEntityConfig extends BaseDataEntityConfiguration<PatientData> {
+        private static DataEntityConfig INSTANCE;
+
+        private DataEntityConfig() {
+        }
+
+        public static DataEntityConfig getInstance() {
+            if (INSTANCE == null) {
+                INSTANCE = new DataEntityConfig();
+            }
+
+            return INSTANCE;
+        }
+
         @Override
         public Optional<PatientData> toDataEntity(String[] dataRow) {
             if (!DataUtil.isValidDataColumnLength(dataRow, getDataColumnLength())) return Optional.empty();

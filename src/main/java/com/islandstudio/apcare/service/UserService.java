@@ -26,7 +26,8 @@ public final class UserService {
             String contactNum,
             String email,
             String password,
-            Role role
+            Role role,
+            boolean activate
     ) {
         String newUserId = UUID.randomUUID().toString().toLowerCase();
 
@@ -43,7 +44,7 @@ public final class UserService {
                 email,
                 password,
                 role,
-                true
+                activate
         );
 
         Optional<UserData> result = userRepository.createUser(newUserData);
@@ -51,7 +52,6 @@ public final class UserService {
         if (result.isPresent()) {
             return new UserResult.CreateUserResult.Success(User.DomainEntityConfig.getInstance().toDomainEntity(result.get()));
         }
-
 
         return new UserResult.CreateUserResult.Error("Could not create user!");
     }
