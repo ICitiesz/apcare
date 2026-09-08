@@ -7,17 +7,21 @@ import com.islandstudio.apcare.entity.data.UserData;
 public class Patient extends User {
     private final String patientId;
     private String emergencyContact;
+    private String bloodType;
+    private String insuranceCompany;
 
-    public Patient(String patientId, String emergencyContact, UserData userData) {
+    public Patient(String patientId, String emergencyContact, String bloodType, String insuranceCompany, UserData userData) {
         super(userData);
 
         this.patientId = patientId;
         this.emergencyContact = emergencyContact;
+        this.bloodType = bloodType;
+        this.insuranceCompany = insuranceCompany;
     }
 
-    public Patient() {
-        super();
-        this.patientId = null;
+    //get
+    public String getBloodType(){
+        return bloodType;
     }
 
     public String getPatientId() {
@@ -28,8 +32,21 @@ public class Patient extends User {
         return emergencyContact;
     }
 
+    public String getInsuranceCompany(){
+        return insuranceCompany;
+    }
+
+    //set
     public void setEmergencyContact(String emergencyContact) {
         this.emergencyContact = emergencyContact;
+    }
+
+    public void setBloodType(String bloodType){
+        this.bloodType = bloodType;
+    }
+
+    public void setInsuranceCompany(String insuranceCompany){
+        this.insuranceCompany = insuranceCompany;
     }
 
     public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<Patient, PatientData> {
@@ -51,6 +68,8 @@ public class Patient extends User {
             return new Patient(
                     dataEntity.getPatientId(),
                     dataEntity.getEmergencyContact(),
+                    dataEntity.getBloodType(),
+                    dataEntity.getInsuranceCompany(),
                     dataEntity.getUserData()
             );
         }

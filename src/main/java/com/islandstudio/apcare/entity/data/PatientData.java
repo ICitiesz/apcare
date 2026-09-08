@@ -9,16 +9,21 @@ public final class PatientData {
     private String patientId;
     private String emergencyContact;
     private String userId;
+    private String bloodType;
+    private String insuranceCompany;
 
     /* Foreign object */
     private UserData userData;
 
-    public PatientData(String patientId, String emergencyContact, String userId) {
+    public PatientData(String patientId, String emergencyContact, String userId, String insuranceCompany, String bloodType) {
         this.patientId = patientId;
         this.emergencyContact = emergencyContact;
         this.userId = userId;
+        this.insuranceCompany = insuranceCompany;
+        this.bloodType = bloodType;
     }
 
+    //get
     public String getPatientId() {
         return patientId;
     }
@@ -34,9 +39,24 @@ public final class PatientData {
     public void setEmergencyContact(String emergencyContact) {
         this.emergencyContact = emergencyContact;
     }
-
     public String getUserId() {
         return userId;
+    }
+
+    public String getBloodType() {
+        return bloodType;
+    }
+
+    public void setBloodType(String bloodType) {
+        this.bloodType = bloodType;
+    }
+
+    public String getInsuranceCompany() {
+        return insuranceCompany;
+    }
+
+    public void setInsuranceCompany(String insuranceCompany) {
+        this.insuranceCompany = insuranceCompany;
     }
 
     public void setUserId(String userId) {
@@ -59,7 +79,9 @@ public final class PatientData {
             PatientData patientData = new PatientData(
                     getValueFromString(dataRow[0]),
                     getValueFromString(dataRow[1]),
-                    getValueFromString(dataRow[2])
+                    getValueFromString(dataRow[2]),
+                    getValueFromString(dataRow[3]),
+                    getValueFromString(dataRow[4])
             );
 
             return Optional.of(patientData);
@@ -70,13 +92,15 @@ public final class PatientData {
             return constructDataRow(
                     getValueAsString(dataEntity.patientId),
                     getValueAsString(dataEntity.emergencyContact),
+                    getValueAsString(dataEntity.bloodType),
+                    getValueAsString(dataEntity.insuranceCompany),
                     getValueAsString(dataEntity.userId)
             );
         }
 
         @Override
         public int getDataColumnLength() {
-            return 3;
+            return 5;
         }
     }
 }
