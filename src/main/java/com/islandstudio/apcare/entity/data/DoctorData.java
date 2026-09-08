@@ -93,6 +93,18 @@ public final class DoctorData {
     }
 
     public static final class DataEntityConfig extends BaseDataEntityConfiguration<DoctorData> {
+        private static DataEntityConfig INSTANCE;
+
+        private DataEntityConfig() {
+        }
+
+        public static DataEntityConfig getInstance() {
+            if (INSTANCE == null) {
+                INSTANCE = new DataEntityConfig();
+            }
+
+            return INSTANCE;
+        }
 
         @Override
         public Optional<DoctorData> toDataEntity(String[] dataRow) {

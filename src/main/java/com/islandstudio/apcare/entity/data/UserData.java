@@ -97,11 +97,24 @@ public final class UserData {
         return isActive;
     }
 
-    public void setActive(boolean isDefault) {
-        this.isActive = isDefault;
+    public void setActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
     public static class DataEntityConfig extends BaseDataEntityConfiguration<UserData> {
+        private static DataEntityConfig INSTANCE;
+
+        private DataEntityConfig() {
+        }
+
+        public static DataEntityConfig getInstance() {
+            if (INSTANCE == null) {
+                INSTANCE = new DataEntityConfig();
+            }
+
+            return INSTANCE;
+        }
+
         @Override
         public Optional<UserData> toDataEntity(String[] dataRow) {
             Optional<UserData> result = Optional.empty();
