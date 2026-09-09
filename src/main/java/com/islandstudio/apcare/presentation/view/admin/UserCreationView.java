@@ -26,19 +26,67 @@ public class UserCreationView extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        userCreationTabTitlePanel = new javax.swing.JPanel();
+        navSectionDisplayPanel = new javax.swing.JPanel();
+        userCreationTabHeading = new javax.swing.JLabel();
+        userCreationTabDesc = new javax.swing.JLabel();
+
+        navSectionDisplayPanel.setOpaque(false);
+        navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
+        navSectionDisplayPanel.setLayout(new java.awt.BorderLayout());
+
+        userCreationTabHeading.setFont(new java.awt.Font("Segoe UI", 0, 28)); // NOI18N
+        userCreationTabHeading.setText("Add User");
+
+        userCreationTabDesc.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        userCreationTabDesc.setText("Add new user to the system");
+
+        javax.swing.GroupLayout userCreationTabTitlePanelLayout = new javax.swing.GroupLayout(userCreationTabTitlePanel);
+        userCreationTabTitlePanel.setLayout(userCreationTabTitlePanelLayout);
+        userCreationTabTitlePanelLayout.setHorizontalGroup(
+            userCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(userCreationTabTitlePanelLayout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(userCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(userCreationTabDesc)
+                    .addComponent(userCreationTabHeading))
+                .addContainerGap(417, Short.MAX_VALUE))
+            .addGroup(userCreationTabTitlePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        userCreationTabTitlePanelLayout.setVerticalGroup(
+            userCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(userCreationTabTitlePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(userCreationTabHeading)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(userCreationTabDesc)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(userCreationTabTitlePanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(userCreationTabTitlePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 250, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel navSectionDisplayPanel;
+    private javax.swing.JLabel userCreationTabDesc;
+    private javax.swing.JLabel userCreationTabHeading;
+    private javax.swing.JPanel userCreationTabTitlePanel;
     // End of variables declaration//GEN-END:variables
 }
