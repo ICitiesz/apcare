@@ -44,32 +44,4 @@ public class Feedback {
         this.rate = rate;
     }
 
-    public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<Feedback, FeedbackData> {
-        private static DomainEntityConfig INSTANCE;
-
-        private DomainEntityConfig() {
-        }
-
-        public static DomainEntityConfig getInstance() {
-            if (INSTANCE == null) {
-                INSTANCE = new DomainEntityConfig();
-            }
-
-            return INSTANCE;
-        }
-
-        @Override
-        public Feedback toDomainEntity(FeedbackData dataEntity) {
-            if (dataEntity == null) {
-                return null;
-            }
-
-            return new Feedback(
-                    dataEntity.getFeedbackID(),
-                    dataEntity.getComment(),
-                    dataEntity.getPaymentID(),
-                    dataEntity.getRate()
-            );
-        }
-    }
 }

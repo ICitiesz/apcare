@@ -39,21 +39,4 @@ public class Appointment {
     public void setDate(LocalDateTime date) { this.date = date; }
     public void setStatus(AppointmentStatus status) { this.status = status; }
 
-    public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<Appointment, AppointmentData> {
-
-        @Override
-        public Appointment toDomainEntity(AppointmentData dataEntity) {
-            if (dataEntity == null) {
-                return null;
-            }
-
-            return new Appointment(
-                    dataEntity.getAppointmentId(),
-                    dataEntity.getPatientId(),
-                    dataEntity.getDoctorId(),
-                    dataEntity.getDate(),
-                    dataEntity.getStatus()
-            );
-        }
-    }
 }
