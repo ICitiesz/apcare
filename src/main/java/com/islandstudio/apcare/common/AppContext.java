@@ -1,16 +1,11 @@
 package com.islandstudio.apcare.common;
 
 import com.islandstudio.apcare.constant.io.PersistenceFile;
-import com.islandstudio.apcare.entity.data.DoctorData;
-import com.islandstudio.apcare.entity.data.PatientData;
-import com.islandstudio.apcare.entity.data.UserData;
-import com.islandstudio.apcare.repository.DoctorRepository;
-import com.islandstudio.apcare.repository.PatientRepository;
-import com.islandstudio.apcare.repository.UserRepository;
-import com.islandstudio.apcare.repository.impl.DoctorRepositoryImpl;
-import com.islandstudio.apcare.repository.impl.PatientRepositoryImpl;
-import com.islandstudio.apcare.repository.impl.UserRepositoryImpl;
-import com.islandstudio.apcare.service.*;
+import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
+import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
+import com.islandstudio.apcare.persistence.UserPersistenceHandler;
+import com.islandstudio.apcare.service.AuthenticationHandler;
+import com.islandstudio.apcare.service.IdCounterManager;
 
 /***
  * This is an App Context which contains all singleton services
@@ -18,26 +13,21 @@ import com.islandstudio.apcare.service.*;
 public final class AppContext {
     private static AppContext context;
 
-    /* Services */
-    private final IdCounterService idCounterService;
-    private final UserService userService;
-    private final PatientService patientService;
-    private final DoctorService doctorService;
-    private final AuthenticationService authenticationService;
+    /* Persistence Handlers */
+    private final UserPersistenceHandler userPersistenceHandler;
+    private final PatientPersistenceHandler patientPersistenceHandler;
+    private final DoctorPersistenceHandler doctorPersistenceHandler;
 
+    private final AuthenticationHandler authenticationHandler;
+    private final IdCounterManager idCounterManager;
 
     private AppContext() {
-        /* Repositories */
-        UserRepository userRepository = new UserRepositoryImpl(PersistenceFile.USER.getPersistenceFile(), UserData.DataEntityConfig.getInstance());
-        PatientRepository patientRepository = new PatientRepositoryImpl(PersistenceFile.PATIENT.getPersistenceFile(), PatientData.DataEntityConfig.getInstance());
-        DoctorRepository doctorRepository = new DoctorRepositoryImpl(PersistenceFile.DOCTOR.getPersistenceFile(), DoctorData.DataEntityConfig.getInstance());
+        this.userPersistenceHandler = new UserPersistenceHandler(PersistenceFile.USER.getPersistenceFile());
+        this.patientPersistenceHandler = new PatientPersistenceHandler(PersistenceFile.PATIENT.getPersistenceFile());
+        this.doctorPersistenceHandler = new DoctorPersistenceHandler(PersistenceFile.DOCTOR.getPersistenceFile());
 
-        /* Service initialization */
-        this.idCounterService = new IdCounterService(patientRepository, doctorRepository);
-        this.userService = new UserService(userRepository);
-        this.patientService = new PatientService(patientRepository, userRepository,idCounterService);
-        this.doctorService = new DoctorService(doctorRepository, userRepository, idCounterService);
-        this.authenticationService = new AuthenticationService(userRepository, patientService);
+        this.idCounterManager = new IdCounterManager(userPersistenceHandler);
+        this.authenticationHandler = new AuthenticationHandler(userPersistenceHandler, patientPersistenceHandler);
     }
 
     /* Force to use synchronize as to ensure thread safe singleton instantiation */
@@ -49,23 +39,23 @@ public final class AppContext {
         return context;
     }
 
-    public IdCounterService getIdCounterService() {
-        return idCounterService;
+    public IdCounterManager getIdCounterManager() {
+        return idCounterManager;
     }
 
-    public UserService getUserService() {
-        return userService;
+    public AuthenticationHandler getAuthenticationHandler() {
+        return authenticationHandler;
     }
 
-    public PatientService getPatientService() {
-        return patientService;
+    public UserPersistenceHandler getUserPersistenceHandler() {
+        return userPersistenceHandler;
     }
 
-    public DoctorService getDoctorService() {
-        return doctorService;
+    public PatientPersistenceHandler getPatientPersistenceHandler() {
+        return patientPersistenceHandler;
     }
 
-    public AuthenticationService getAuthenticationService() {
-        return authenticationService;
+    public DoctorPersistenceHandler getDoctorPersistenceHandler() {
+        return doctorPersistenceHandler;
     }
 }

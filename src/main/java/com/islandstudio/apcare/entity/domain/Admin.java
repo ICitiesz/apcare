@@ -4,8 +4,8 @@ import com.islandstudio.apcare.entity.BaseDomainEntityConfiguration;
 import com.islandstudio.apcare.entity.data.UserData;
 
 public class Admin extends User {
-    public Admin(UserData userData) {
-        super(userData);
+    public Admin(User user) {
+        super(user);
     }
 
     public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<Admin, UserData> {
