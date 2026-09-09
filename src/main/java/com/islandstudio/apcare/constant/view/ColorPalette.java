@@ -9,5 +9,6 @@ public final class ColorPalette {
     public static final Color SEA_BLUE = new Color(165, 215, 232);
     public static final Color FOREST_GRAPHITE = Color.decode("#18251D");
     public static final Color LIGHT_FOREST_GRAPHITE = Color.decode("#2b3c30");
+    public static final Color LIGHTER_FOREST_GRAPHITE = Color.decode("#caf8d2");
     public static final Color ACID_MINT = Color.decode("#B7FF72");
 }

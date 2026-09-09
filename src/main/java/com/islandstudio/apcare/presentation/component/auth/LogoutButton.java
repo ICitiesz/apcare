@@ -1,7 +1,7 @@
 package com.islandstudio.apcare.presentation.component.auth;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.islandstudio.apcare.common.UserContext;
+import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.presentation.MainFrame;
 

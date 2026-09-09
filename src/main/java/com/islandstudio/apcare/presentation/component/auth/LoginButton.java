@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.presentation.component.auth;
 
-import com.islandstudio.apcare.common.AppContext;
+import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.constant.AuthIdentifier;
 import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.constant.view.FontManager;

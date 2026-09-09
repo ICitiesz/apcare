@@ -81,6 +81,7 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
         sectionSeprator.setForeground(new Color(100, 100, 100, 128));
         authKeyField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "National ID (IC)"); // Default
         passwordField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Password");
+        passwordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true");
 
         if (authKeyField.getBorder() instanceof FlatTextBorder flatTextBorder) {
             flatTextBorder.applyStyleProperty(ArcPalette.ARC_PROPERTY_TEXT, ArcPalette.ARC_12);

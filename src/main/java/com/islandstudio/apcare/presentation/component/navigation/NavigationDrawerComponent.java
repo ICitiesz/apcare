@@ -5,7 +5,7 @@
 package com.islandstudio.apcare.presentation.component.navigation;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.islandstudio.apcare.common.UserContext;
+import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.*;
 import com.islandstudio.apcare.presentation.MainFrame;
