@@ -1,11 +1,9 @@
-package com.islandstudio.apcare.common;
+package com.islandstudio.apcare.core;
 
 import com.islandstudio.apcare.constant.io.PersistenceFile;
 import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
-import com.islandstudio.apcare.service.AuthenticationHandler;
-import com.islandstudio.apcare.service.IdCounterManager;
 
 /***
  * This is an App Context which contains all singleton services

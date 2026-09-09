@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.persistence;
 
-import com.islandstudio.apcare.common.AppContext;
+import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.entity.domain.User;

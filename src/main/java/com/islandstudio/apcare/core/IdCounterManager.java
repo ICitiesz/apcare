@@ -1,4 +1,4 @@
-package com.islandstudio.apcare.service;
+package com.islandstudio.apcare.core;
 
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
 

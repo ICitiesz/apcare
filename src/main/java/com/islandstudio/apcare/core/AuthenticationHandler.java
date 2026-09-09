@@ -1,6 +1,5 @@
-package com.islandstudio.apcare.service;
+package com.islandstudio.apcare.core;
 
-import com.islandstudio.apcare.common.UserContext;
 import com.islandstudio.apcare.constant.AuthIdentifier;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.entity.domain.Admin;
