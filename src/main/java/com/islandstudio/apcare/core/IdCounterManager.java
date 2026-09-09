@@ -1,0 +1,91 @@
+package com.islandstudio.apcare.core;
+
+import com.islandstudio.apcare.persistence.UserPersistenceHandler;
+
+import java.util.Comparator;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public final class IdCounterManager {
+    private static final int MAX_SEQUENCE_DIGIT = 5; // 00001 ~ 99999
+
+    private static final String USER_ID_PREFIX = "USR";
+    private static final String PATIENT_ID_PREFIX = "PAT";
+    private static final String DOCTOR_ID_PREFIX = "D";
+    private static final String MEDICAL_MANAGER_ID_PREFIX = "MM";
+    private static final String APPOINTMENT_ID_PREFIX = "AP";
+    private static final String FEEDBACK_ID_PREFIX = "FB";
+    private static final String PAYMENT_ID_PREFIX = "PYM";
+
+    private final AtomicInteger userIdCounter = new AtomicInteger(1);
+    private final AtomicInteger medicalManagerIdCounter = new AtomicInteger(1);
+    private final AtomicInteger doctorIdCounter = new AtomicInteger(1);
+    private final AtomicInteger patientIdCounter = new AtomicInteger(1);
+    private final AtomicInteger appointmentIdCounter = new AtomicInteger(1);
+    private final AtomicInteger feedbackIdCounter = new AtomicInteger(1);
+    private final AtomicInteger paymentIdCounter = new AtomicInteger(1);
+
+    /* Persistence Handlers */
+    private final UserPersistenceHandler userPersistenceHandler;
+
+    public IdCounterManager(
+        UserPersistenceHandler userPersistenceHandler
+    ) {
+        this.userPersistenceHandler = userPersistenceHandler;
+
+        initializeCounter();
+    }
+
+    private synchronized void initializeCounter() {
+        /* Get all latest numeric ids */
+        int latestUserNumericId = userPersistenceHandler.getAll().stream()
+                .filter(user -> user.getUserId().startsWith(USER_ID_PREFIX))
+                .map(user -> extractNumericId(user.getUserId(), USER_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
+
+//        int latestPatientNumericId = patientRepository.findAll().stream()
+//                .filter(patientData -> patientData.getPatientId().startsWith(PATIENT_ID_PREFIX))
+//                .map(patientData -> extractNumericId(patientData.getPatientId(), PATIENT_ID_PREFIX))
+//                .max(Comparator.naturalOrder())
+//                .orElse(0) + 1;
+//
+//        int latestDoctorNumericId = doctorRepository.findAll().stream()
+//                .filter(doctorData -> doctorData.getDoctorId().startsWith(DOCTOR_ID_PREFIX))
+//                .map(doctorData -> extractNumericId(doctorData.getDoctorId(), DOCTOR_ID_PREFIX))
+//                .max(Comparator.naturalOrder())
+//                .orElse(0) + 1;
+
+        /* Assign the numeric id based on the latest value */
+        userIdCounter.set(latestUserNumericId);
+//        patientIdCounter.set(latestPatientNumericId);
+//        doctorIdCounter.set(latestDoctorNumericId);
+    }
+
+    public String getNextSequenceUserId() {
+        int nextSequence = userIdCounter.getAndIncrement();
+
+        return formatIdSequence(USER_ID_PREFIX, nextSequence);
+    }
+
+    public String getNextSequencePatientId() {
+        int nextSequence = patientIdCounter.getAndIncrement();
+
+        return formatIdSequence(PATIENT_ID_PREFIX, nextSequence);
+    }
+
+    public String getNextSequenceDoctorId() {
+        int nextSequence = doctorIdCounter.getAndIncrement();
+
+        return formatIdSequence(DOCTOR_ID_PREFIX, nextSequence);
+    }
+
+    private String formatIdSequence(String prefix, int nextSequence) {
+        String formattedIdSequence = prefix + "%0" + MAX_SEQUENCE_DIGIT + "d";
+
+        return formattedIdSequence.formatted(nextSequence);
+    }
+
+    private int extractNumericId(String idValue, String prefix) {
+        return Integer.parseInt(idValue.substring(prefix.length()));
+    }
+}

@@ -1,4 +1,4 @@
-package com.islandstudio.apcare.common;
+package com.islandstudio.apcare.core;
 
 import com.islandstudio.apcare.entity.domain.User;
 

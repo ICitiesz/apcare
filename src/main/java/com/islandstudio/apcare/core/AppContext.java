@@ -1,0 +1,59 @@
+package com.islandstudio.apcare.core;
+
+import com.islandstudio.apcare.constant.io.PersistenceFile;
+import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
+import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
+import com.islandstudio.apcare.persistence.UserPersistenceHandler;
+
+/***
+ * This is an App Context which contains all singleton services
+ */
+public final class AppContext {
+    private static AppContext context;
+
+    /* Persistence Handlers */
+    private final UserPersistenceHandler userPersistenceHandler;
+    private final PatientPersistenceHandler patientPersistenceHandler;
+    private final DoctorPersistenceHandler doctorPersistenceHandler;
+
+    private final AuthenticationHandler authenticationHandler;
+    private final IdCounterManager idCounterManager;
+
+    private AppContext() {
+        this.userPersistenceHandler = new UserPersistenceHandler(PersistenceFile.USER.getPersistenceFile());
+        this.patientPersistenceHandler = new PatientPersistenceHandler(PersistenceFile.PATIENT.getPersistenceFile());
+        this.doctorPersistenceHandler = new DoctorPersistenceHandler(PersistenceFile.DOCTOR.getPersistenceFile());
+
+        this.idCounterManager = new IdCounterManager(userPersistenceHandler);
+        this.authenticationHandler = new AuthenticationHandler(userPersistenceHandler, patientPersistenceHandler);
+    }
+
+    /* Force to use synchronize as to ensure thread safe singleton instantiation */
+    public static synchronized AppContext getContext() {
+        if (context == null) {
+            context = new AppContext();
+        }
+
+        return context;
+    }
+
+    public IdCounterManager getIdCounterManager() {
+        return idCounterManager;
+    }
+
+    public AuthenticationHandler getAuthenticationHandler() {
+        return authenticationHandler;
+    }
+
+    public UserPersistenceHandler getUserPersistenceHandler() {
+        return userPersistenceHandler;
+    }
+
+    public PatientPersistenceHandler getPatientPersistenceHandler() {
+        return patientPersistenceHandler;
+    }
+
+    public DoctorPersistenceHandler getDoctorPersistenceHandler() {
+        return doctorPersistenceHandler;
+    }
+}
