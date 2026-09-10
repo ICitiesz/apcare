@@ -1,8 +1,5 @@
 package com.islandstudio.apcare.entity.domain;
 
-import com.islandstudio.apcare.entity.BaseDomainEntityConfiguration;
-import com.islandstudio.apcare.entity.data.DoctorData;
-import com.islandstudio.apcare.entity.data.UserData;
 import com.islandstudio.apcare.persistence.SoftDeletable;
 
 public class Doctor extends User implements SoftDeletable {
@@ -62,31 +59,5 @@ public class Doctor extends User implements SoftDeletable {
 
     public void setQualification(String qualification) {
         this.qualification = qualification;
-    }
-
-    public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<Doctor, DoctorData> {
-        private static DomainEntityConfig INSTANCE;
-
-        private DomainEntityConfig() {
-        }
-
-        public static DomainEntityConfig getInstance() {
-            if (INSTANCE == null) {
-                INSTANCE = new DomainEntityConfig();
-            }
-
-            return INSTANCE;
-        }
-
-        @Override
-        public Doctor toDomainEntity(DoctorData dataEntity) {
-            return new Doctor(
-                    dataEntity.getDoctorId(),
-                    dataEntity.getSpecialization(),
-                    dataEntity.getBaseConsultationRate(),
-                    dataEntity.getQualification(),
-                    dataEntity.getUserData()
-            );
-        }
     }
 }
