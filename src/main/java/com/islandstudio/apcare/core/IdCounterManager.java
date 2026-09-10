@@ -1,5 +1,7 @@
 package com.islandstudio.apcare.core;
 
+import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
+import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
 
 import java.util.Comparator;
@@ -26,11 +28,17 @@ public final class IdCounterManager {
 
     /* Persistence Handlers */
     private final UserPersistenceHandler userPersistenceHandler;
+    private final PatientPersistenceHandler patientPersistenceHandler;
+    private final DoctorPersistenceHandler doctorPersistenceHandler;
 
     public IdCounterManager(
-        UserPersistenceHandler userPersistenceHandler
+        UserPersistenceHandler userPersistenceHandler,
+        PatientPersistenceHandler patientPersistenceHandler,
+        DoctorPersistenceHandler doctorPersistenceHandler
     ) {
         this.userPersistenceHandler = userPersistenceHandler;
+        this.patientPersistenceHandler = patientPersistenceHandler;
+        this.doctorPersistenceHandler = doctorPersistenceHandler;
 
         initializeCounter();
     }
@@ -43,22 +51,22 @@ public final class IdCounterManager {
                 .max(Comparator.naturalOrder())
                 .orElse(0) + 1;
 
-//        int latestPatientNumericId = patientRepository.findAll().stream()
-//                .filter(patientData -> patientData.getPatientId().startsWith(PATIENT_ID_PREFIX))
-//                .map(patientData -> extractNumericId(patientData.getPatientId(), PATIENT_ID_PREFIX))
-//                .max(Comparator.naturalOrder())
-//                .orElse(0) + 1;
-//
-//        int latestDoctorNumericId = doctorRepository.findAll().stream()
-//                .filter(doctorData -> doctorData.getDoctorId().startsWith(DOCTOR_ID_PREFIX))
-//                .map(doctorData -> extractNumericId(doctorData.getDoctorId(), DOCTOR_ID_PREFIX))
-//                .max(Comparator.naturalOrder())
-//                .orElse(0) + 1;
+        int latestPatientNumericId = patientPersistenceHandler.getAll().stream()
+                .filter(patientData -> patientData.getPatientId().startsWith(PATIENT_ID_PREFIX))
+                .map(patientData -> extractNumericId(patientData.getPatientId(), PATIENT_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
+
+        int latestDoctorNumericId = doctorPersistenceHandler.getAll().stream()
+                .filter(doctorData -> doctorData.getDoctorId().startsWith(DOCTOR_ID_PREFIX))
+                .map(doctorData -> extractNumericId(doctorData.getDoctorId(), DOCTOR_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
 
         /* Assign the numeric id based on the latest value */
         userIdCounter.set(latestUserNumericId);
-//        patientIdCounter.set(latestPatientNumericId);
-//        doctorIdCounter.set(latestDoctorNumericId);
+        patientIdCounter.set(latestPatientNumericId);
+        doctorIdCounter.set(latestDoctorNumericId);
     }
 
     public String getNextSequenceUserId() {

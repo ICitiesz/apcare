@@ -1,12 +1,13 @@
 package com.islandstudio.apcare.persistence;
 
-import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
+import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
+import java.util.List;
 
 public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
     public UserPersistenceHandler(File persistenceFile) {
@@ -23,6 +24,22 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
             Role role,
             boolean activate
     ) {
+        List<User> allUsers = getAll();
+
+        boolean isExistByEmail = allUsers.stream()
+                .anyMatch(user -> user.getEmail() != null && user.getEmail().equalsIgnoreCase(email));
+
+        boolean isExistByNationalId = allUsers.stream()
+                .anyMatch(user -> user.getNationalId().equals(nationalId));
+
+        if (isExistByEmail) {
+            throw new IllegalArgumentException("User already exist with the given email");
+        }
+
+        if (isExistByNationalId) {
+            throw new IllegalArgumentException("User already exist with the given national Id");
+        }
+
         String userId = AppContext.getContext().getIdCounterManager().getNextSequenceUserId();
 
         User user = new User(
