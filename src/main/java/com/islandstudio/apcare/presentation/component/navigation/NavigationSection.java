@@ -1,9 +1,7 @@
 package com.islandstudio.apcare.presentation.component.navigation;
 
 import com.formdev.flatlaf.FlatClientProperties;
-import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.formdev.flatlaf.ui.FlatLabelUI;
 import com.islandstudio.apcare.constant.view.FontManager;
 
 import javax.swing.*;
@@ -21,12 +19,12 @@ public class NavigationSection extends JPanel {
     private boolean isArrowToggle = false;
 
     public NavigationSection(String sectionName) {
-        FlatSVGIcon arrowIcon = new FlatSVGIcon("resources/icons/arrow-right2-outline.svg", NavigationSectionPanel.FONT_SIZE, NavigationSectionPanel.FONT_SIZE);
+        FlatSVGIcon arrowIcon = new FlatSVGIcon("resources/icons/arrow-right2-outline.svg", NavigationSectionComponent.FONT_SIZE, NavigationSectionComponent.FONT_SIZE);
 
         this.arrowIconLabel = new JLabel(arrowIcon);
         this.sectionLabel = new JLabel(sectionName);
 
-        this.sectionLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(Integer.valueOf(NavigationSectionPanel.FONT_SIZE).floatValue()));
+        this.sectionLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(Integer.valueOf(NavigationSectionComponent.FONT_SIZE).floatValue()));
         this.sectionLabel.setOpaque(false);
         this.sectionLabel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         this.arrowIconLabel.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));

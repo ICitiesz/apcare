@@ -2,11 +2,10 @@ package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
-import com.islandstudio.apcare.entity.BaseDomainEntityConfiguration;
-import com.islandstudio.apcare.entity.data.UserData;
+import com.islandstudio.apcare.persistence.SoftDeletable;
 
-public class User {
-    protected String userId;
+public class User implements SoftDeletable {
+    protected final String userId;
     protected String fullName;
     protected String nationalId; // TODO: May need to decide the formating
     protected Gender gender; // TODO: Need to do validation with the enum
@@ -16,20 +15,47 @@ public class User {
     protected Role role; // TODO: Need to do validation with the enum
     protected boolean isActive; // May need to know how is this work???
 
-    public User(UserData userData) {
-        this.userId = userData.getUserId();
-        this.fullName = userData.getFullName();
-        this.nationalId = userData.getNationalId();
-        this.gender = userData.getGender();
-        this.contactNum = userData.getContactNum();
-        this.email = userData.getEmail();
-        this.password = userData.getPassword();
-        this.role = userData.getRole();
-        this.isActive = userData.isActive();
+    private boolean isDeleted;
+
+    public User(String userId) {
+        this.userId = userId;
+        this.isDeleted = false;
     }
 
-    public User() {
+    public User(String userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isActive, boolean isDeleted) {
+        this.userId = userId;
+        this.fullName = fullName;
+        this.nationalId = nationalId;
+        this.gender = gender;
+        this.contactNum = contactNum;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+        this.isActive = isActive;
+        this.isDeleted = isDeleted;
+    }
 
+    public User(User user) {
+        this.userId = user.userId;
+        this.fullName = user.fullName;
+        this.nationalId = user.nationalId;
+        this.gender = user.gender;
+        this.contactNum = user.contactNum;
+        this.email = user.email;
+        this.password = user.password;
+        this.role = user.role;
+        this.isActive = user.isActive;
+        this.isDeleted = user.isDeleted;
+    }
+
+    @Override
+    public boolean isDeleted() {
+        return isDeleted;
+    }
+
+    @Override
+    public void setDeleted(boolean deleted) {
+        this.isDeleted = deleted;
     }
 
     public Role getRole() {
@@ -66,25 +92,5 @@ public class User {
 
     public boolean isActive() {
         return isActive;
-    }
-
-    public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<User, UserData> {
-        private static DomainEntityConfig INSTANCE;
-
-        private DomainEntityConfig(){
-        }
-
-        public static DomainEntityConfig getInstance() {
-            if (INSTANCE == null) {
-                INSTANCE = new DomainEntityConfig();
-            }
-
-            return INSTANCE;
-        }
-
-        @Override
-        public User toDomainEntity(UserData dataEntity) {
-            return new User(dataEntity);
-        }
     }
 }

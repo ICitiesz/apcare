@@ -6,7 +6,7 @@ package com.islandstudio.apcare.presentation.view.admin;
 
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
-import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionPanel;
+import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
 
 import java.awt.*;
 import java.util.Random;
@@ -17,12 +17,15 @@ import java.util.random.RandomGenerator;
  * @author Aaron
  */
 public class AdminHomeView extends javax.swing.JPanel implements ComponentConfiguration {
+    private final NavigationSectionComponent.Handler navSectionComponentHandler;
 
     /**
      * Creates new form AdminHomeView
      */
     public AdminHomeView() {
         FlatMacDarkLaf.setup();
+
+        this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Home", null);
         initComponents();
         configureCustomComponent();
     }
@@ -31,13 +34,11 @@ public class AdminHomeView extends javax.swing.JPanel implements ComponentConfig
     public void configureCustomComponent() {
         setBackground(new Color(225, 225, 225));
 
-        NavigationSectionPanel navigationSectionPanel = new NavigationSectionPanel("Home");
+        NavigationSectionComponent navigationSectionComponent = navSectionComponentHandler.createNavSectionComponent();
 
-        navDisplayPanel.add(navigationSectionPanel);
+        navDisplayPanel.add(navigationSectionComponent);
 
-        jButton1.addActionListener(e -> {
-            navigationSectionPanel.addSection("Testing section " + Random.from(RandomGenerator.getDefault()).nextInt(100));
-        });
+        jButton1.addActionListener(e -> navigationSectionComponent.addNavSection("Testing section " + Random.from(RandomGenerator.getDefault()).nextInt(100), null));
     }
 
     /**

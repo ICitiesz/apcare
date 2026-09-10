@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.presentation.component.auth;
 
-import com.islandstudio.apcare.common.AppContext;
+import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.constant.AuthIdentifier;
 import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.constant.view.FontManager;
@@ -63,7 +63,7 @@ public class LoginButton extends JButton {
         }
 
         if (ActionCommand.validateAction(e.getActionCommand(), ActionCommand.LOGIN_AS_STAFF)) {
-            switch (AppContext.getContext().getAuthenticationService().authenticate(AuthIdentifier.STAFF, authKey, password)) {
+            switch (AppContext.getContext().getAuthenticationHandler().authenticate(AuthIdentifier.STAFF, authKey, password)) {
                 case AuthenticationResult.Success result -> {
                     List<Component> components = Arrays.stream(mainFrame.getContentPane().getComponents()).toList();
 
@@ -87,7 +87,7 @@ public class LoginButton extends JButton {
 
 
         if (ActionCommand.validateAction(e.getActionCommand(), ActionCommand.LOGIN_AS_PATIENT)) {
-            switch (AppContext.getContext().getAuthenticationService().authenticate(AuthIdentifier.PATIENT, authKey, password)) {
+            switch (AppContext.getContext().getAuthenticationHandler().authenticate(AuthIdentifier.PATIENT, authKey, password)) {
                 case AuthenticationResult.Success result -> {
                     List<Component> components = Arrays.stream(mainFrame.getContentPane().getComponents()).toList();
 

@@ -9,6 +9,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+@Deprecated()
 public class DataEntityJoiner<T> {
     private final List<T> targetDataEntityList;
     private final List<JoinFunction<T, ?, ?>> joinFunctionList = new ArrayList<>();

@@ -4,17 +4,54 @@
  */
 package com.islandstudio.apcare.presentation.view.admin;
 
+import com.islandstudio.apcare.constant.view.PanelView;
+import com.islandstudio.apcare.presentation.MainPanel;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
+
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+
 /**
  *
  * @author Aaron
  */
-public class UserDetailView extends javax.swing.JPanel {
+public class UserDetailView extends javax.swing.JPanel implements ComponentConfiguration {
+    private final MainPanel mainPanel;
+    private final NavigationSectionComponent.Handler navSectionComponentHandler;
+
+    private NavigationSectionComponent navigationSectionComponent;
 
     /**
      * Creates new form UserDetailView
      */
     public UserDetailView() {
+        this.mainPanel = null;
+        this.navSectionComponentHandler = null;
+
         initComponents();
+    }
+
+    public UserDetailView(MainPanel mainPanel, NavigationSectionComponent.Handler navSectionComponentHandler) {
+        this.mainPanel = mainPanel;
+        this.navSectionComponentHandler = navSectionComponentHandler;
+
+        initComponents();
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        navigationSectionComponent = navSectionComponentHandler.createNavSectionComponent();
+
+        navSectionDisplayPanel.add(navigationSectionComponent);
+
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                navigationSectionComponent.addNavSection("User Details", () -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW));
+            }
+        });
     }
 
     /**
@@ -26,19 +63,70 @@ public class UserDetailView extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        userDetailTabTitlePanel = new javax.swing.JPanel();
+        navSectionDisplayPanel = new javax.swing.JPanel();
+        userTabHeading = new javax.swing.JLabel();
+        userDetailTabDesc = new javax.swing.JLabel();
+
+        navSectionDisplayPanel.setOpaque(false);
+        navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
+        navSectionDisplayPanel.setLayout(new java.awt.BorderLayout());
+
+        userTabHeading.setFont(new java.awt.Font("Segoe UI", 0, 28)); // NOI18N
+        userTabHeading.setText("User Detail");
+
+        userDetailTabDesc.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        userDetailTabDesc.setText("Manage user details");
+
+        javax.swing.GroupLayout userDetailTabTitlePanelLayout = new javax.swing.GroupLayout(userDetailTabTitlePanel);
+        userDetailTabTitlePanel.setLayout(userDetailTabTitlePanelLayout);
+        userDetailTabTitlePanelLayout.setHorizontalGroup(
+            userDetailTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(userDetailTabTitlePanelLayout.createSequentialGroup()
+                .addGap(26, 26, 26)
+                .addGroup(userDetailTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(userDetailTabDesc)
+                    .addComponent(userTabHeading))
+                .addContainerGap(681, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, userDetailTabTitlePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        userDetailTabTitlePanelLayout.setVerticalGroup(
+            userDetailTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(userDetailTabTitlePanelLayout.createSequentialGroup()
+                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(userTabHeading)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(userDetailTabDesc)
+                .addContainerGap(14, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(userDetailTabTitlePanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(userDetailTabTitlePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(380, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel navSectionDisplayPanel;
+    private javax.swing.JLabel userDetailTabDesc;
+    private javax.swing.JPanel userDetailTabTitlePanel;
+    private javax.swing.JLabel userTabHeading;
     // End of variables declaration//GEN-END:variables
 }

@@ -47,7 +47,7 @@ public class ContentDisplayComponent {
     public void registerContentView(Role role) {
         switch (role) {
             case ADMIN -> {
-                mainContentPanel.add(new UserManagementView(), PanelView.USER_MANAGEMENT_VIEW);
+                mainContentPanel.add(new UserManagementView(mainPanelView), PanelView.USER_MANAGEMENT_VIEW);
                 mainContentPanel.add(new AdminHomeView(), PanelView.ADMIN_HOME_VIEW);
 
                 switchContentView(PanelView.ADMIN_HOME_VIEW); // Switch to your default view
@@ -69,5 +69,9 @@ public class ContentDisplayComponent {
 
         navigationDrawerComponent.registerNavigation(role);
         navigationDrawerComponent.updateProfileSectionName();
+    }
+
+    public <T extends JPanel> void registerNestedContentView(T view, String panelView) {
+        mainContentPanel.add(view, panelView);
     }
 }

@@ -1,6 +1,7 @@
 package com.islandstudio.apcare.constant.io;
 
 import java.io.File;
+import java.io.IOException;
 
 public enum PersistenceFile {
     /* This enum is to store persistence file entry */
@@ -21,5 +22,17 @@ public enum PersistenceFile {
 
     public File getPersistenceFile() {
         return this.persistenceFile;
+    }
+
+    public static void initPersistenceFile() {
+        for (PersistenceFile persistenceFile : PersistenceFile.values()) {
+            if (persistenceFile.getPersistenceFile().exists()) continue;
+
+            try {
+                persistenceFile.getPersistenceFile().createNewFile();
+            } catch (IOException e) {
+                System.out.println("There was a error while creating the persistence file");
+            }
+        }
     }
 }
