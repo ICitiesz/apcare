@@ -3,6 +3,7 @@ package com.islandstudio.apcare.presentation.component.navigation;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.MainPanel;
+import com.islandstudio.apcare.presentation.view.admin.AdminHomeView;
 import com.islandstudio.apcare.presentation.view.admin.UserManagementView;
 
 import javax.swing.*;
@@ -13,15 +14,13 @@ public class ContentDisplayComponent {
 
     private final JPanel mainContentPanel;
     private final JLayeredPane mainLayeredPane;
-    private final JPanel navDrawerPanel;
-    private final JPanel navContentPanel;
+    private final NavigationDrawerComponent navigationDrawerComponent;
 
     public ContentDisplayComponent(MainPanel mainPanel) {
         this.mainPanelView = mainPanel;
         this.mainContentPanel = mainPanel.getMainContentPanel();
         this.mainLayeredPane = mainPanel.getMainLayeredPane();
-        this.navDrawerPanel = mainPanel.getNavDrawerPanel();
-        this.navContentPanel = mainPanel.getNavContentPanel();
+        this.navigationDrawerComponent = mainPanel.getNavigationDrawerNewComponent();
     }
 
     public void switchContentView(String contentViewName) {
@@ -38,9 +37,8 @@ public class ContentDisplayComponent {
         int mainLayeredPaneWidth =  mainPanelView.getMainLayeredPane().getWidth();
         int mainLayeredPaneHeight = mainPanelView.getMainLayeredPane().getHeight();
 
-        mainContentPanel.setBounds(NavigationComponent.COLLAPSED_WIDTH, 0, mainLayeredPaneWidth - NavigationComponent.COLLAPSED_WIDTH, mainLayeredPaneHeight);
-        navDrawerPanel.setBounds(0,0, mainLayeredPaneWidth, mainLayeredPaneHeight);
-        navContentPanel.setBounds(0, 0, mainPanelView.getNavigationComponent().isNavDrawerToggle() ? NavigationComponent.EXPANDED_WIDTH : NavigationComponent.COLLAPSED_WIDTH, mainLayeredPaneHeight);
+        mainContentPanel.setBounds(NavigationDrawerComponent.COLLAPSED_WIDTH, 0, mainLayeredPaneWidth - NavigationDrawerComponent.COLLAPSED_WIDTH, mainLayeredPaneHeight);
+        navigationDrawerComponent.setBounds(0,0, mainLayeredPaneWidth, mainLayeredPaneHeight);
 
         mainLayeredPane.revalidate();
         mainLayeredPane.repaint();
@@ -49,10 +47,31 @@ public class ContentDisplayComponent {
     public void registerContentView(Role role) {
         switch (role) {
             case ADMIN -> {
-                mainContentPanel.add(new UserManagementView(), PanelView.USER_ACCOUNT_MANAGEMENT_VIEW);
+                mainContentPanel.add(new UserManagementView(mainPanelView), PanelView.USER_MANAGEMENT_VIEW);
+                mainContentPanel.add(new AdminHomeView(), PanelView.ADMIN_HOME_VIEW);
 
+                switchContentView(PanelView.ADMIN_HOME_VIEW); // Switch to your default view
                 break;
             }
+
+            case DOCTOR -> {
+                // TODO: Define your panel here
+            }
+
+            case PATIENT -> {
+                // TODO: Define your panel here
+            }
+
+            case MEDICAL_MANAGER -> {
+                // TODO: Define your panel here
+            }
         }
+
+        navigationDrawerComponent.registerNavigation(role);
+        navigationDrawerComponent.updateProfileSectionName();
+    }
+
+    public <T extends JPanel> void registerNestedContentView(T view, String panelView) {
+        mainContentPanel.add(view, panelView);
     }
 }

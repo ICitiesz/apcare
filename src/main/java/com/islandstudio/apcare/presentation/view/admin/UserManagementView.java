@@ -4,21 +4,44 @@
  */
 package com.islandstudio.apcare.presentation.view.admin;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
+import com.islandstudio.apcare.constant.view.PanelView;
+import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
 
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.util.Vector;
 
 /**
  *
  * @author Aaron
  */
 public class UserManagementView extends javax.swing.JPanel implements ComponentConfiguration {
+    private final MainPanel mainPanel;
+    private final NavigationSectionComponent.Handler navSectionComponentHandler;
+    private NavigationSectionComponent navigationSectionComponent;
     /**
      * Creates new form UserAccountManagementView
      */
     public UserManagementView() {
+        this.mainPanel = null;
+        this.navSectionComponentHandler = null;
+
+        initComponents();
+        configureCustomComponent();
+    }
+
+    public UserManagementView(MainPanel mainPanel) {
+        this.mainPanel = mainPanel;
+        this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Users", () -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW));
+
         initComponents();
         configureCustomComponent();
     }
@@ -27,15 +50,85 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
     public void configureCustomComponent() {
         FlatSVGIcon userAddBtnIcon = new FlatSVGIcon("resources/icons/user-add4-outline.svg", 20, 20);
 
+        navigationSectionComponent = navSectionComponentHandler.createNavSectionComponent();
+        navSectionDisplayPanel.add(navigationSectionComponent);
+
+        userSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search User");
         userAddBtn.setIcon(userAddBtnIcon);
         setBackground(ColorPalette.DARK_NAVY_BLUE);
 
         userTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
         searchUserPanel.setBackground(new Color(255, 0, 242));
-        userStatisticPanel.setBackground(new Color(29, 17, 73));
         userListContentPanel.setBackground(new Color(253, 253, 253));
+
+        configureUserListTable();
+        configureUserStatisticPanel();
+
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
+        userAddBtn.addActionListener(_ -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_DETAIL_VIEW));
     }
 
+    private void configureUserStatisticPanel() {
+        totalUserCountPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
+        totalAdminCountPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
+        totalDoctorCountPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
+        totalMedicalManagerCountPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
+        totalPatientCountPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
+
+        totalUserCountPanel.setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
+        totalUserCountLabel.setForeground(ColorPalette.LIGHTER_FOREST_GRAPHITE);
+        totalUserCount.setForeground(ColorPalette.LIGHTER_FOREST_GRAPHITE);
+
+        totalAdminCountPanel.setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
+
+        totalDoctorCountPanel.setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
+
+        totalMedicalManagerCountPanel.setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
+
+        totalPatientCountPanel.setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
+
+        totalUserCountLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+        totalUserCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+        totalAdminCountLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+        totalAdminCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+        totalDoctorCountLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+        totalDoctorCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+        totalMedicalManagerCountLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+        totalMedicalManagerCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+        totalPatientCountLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+        totalPatientCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+
+        totalUserCount.setText(String.valueOf(AppContext.getContext().getUserPersistenceHandler().getAll().size()));
+        totalAdminCount.setText(String.valueOf(AppContext.getContext().getUserPersistenceHandler().getAll().stream().filter(x -> x.getRole() == Role.ADMIN).count()));
+        totalPatientCount.setText(String.valueOf(AppContext.getContext().getPatientPersistenceHandler().getAll().size()));
+    }
+
+    private void configureUserListTable() {
+        Dimension userListTableHeaderPrefSize = userListTable.getTableHeader().getPreferredSize();
+
+        userListTableHeaderPrefSize.height = 35;
+
+        userListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        userListTable.getTableHeader().setPreferredSize(userListTableHeaderPrefSize);
+        userListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+
+        if (userListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
+            Vector<?>[] rows = AppContext.getContext().getUserPersistenceHandler().getAll().stream().map(user -> {
+                Vector<Object> vector = new Vector<>();
+
+                vector.add(user.getFullName());
+                vector.add(user.getRole());
+                vector.add(user.getEmail());
+                vector.add(user.isActive());
+
+                return vector;
+            }).toList().toArray(new Vector[0]);
+
+            for (Vector<?> row : rows) {
+                defaultTableModel.addRow(row);
+            }
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -46,14 +139,35 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
     private void initComponents() {
 
         userTabTitlePanel = new javax.swing.JPanel();
+        navSectionDisplayPanel = new javax.swing.JPanel();
         userTabHeading = new javax.swing.JLabel();
         userTabDesc = new javax.swing.JLabel();
         userStatisticPanel = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        totalUserCountPanel = new javax.swing.JPanel();
+        totalUserCountLabel = new javax.swing.JLabel();
+        totalUserCount = new javax.swing.JLabel();
+        totalAdminCountPanel = new javax.swing.JPanel();
+        totalAdminCountLabel = new javax.swing.JLabel();
+        totalAdminCount = new javax.swing.JLabel();
+        totalMedicalManagerCountPanel = new javax.swing.JPanel();
+        totalMedicalManagerCountLabel = new javax.swing.JLabel();
+        totalMedicalManagerCount = new javax.swing.JLabel();
+        totalDoctorCountPanel = new javax.swing.JPanel();
+        totalDoctorCountLabel = new javax.swing.JLabel();
+        totalDoctorCount = new javax.swing.JLabel();
+        totalPatientCountPanel = new javax.swing.JPanel();
+        totalPatientCountLabel = new javax.swing.JLabel();
+        totalPatientCount = new javax.swing.JLabel();
         userListContentPanel = new javax.swing.JPanel();
         searchUserPanel = new javax.swing.JPanel();
         userSearchField = new javax.swing.JTextField();
         userAddBtn = new javax.swing.JButton();
+        userListScrollPane = new javax.swing.JScrollPane();
+        userListTable = new javax.swing.JTable();
+
+        navSectionDisplayPanel.setOpaque(false);
+        navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
+        navSectionDisplayPanel.setLayout(new java.awt.BorderLayout());
 
         userTabHeading.setFont(new java.awt.Font("Segoe UI", 0, 28)); // NOI18N
         userTabHeading.setText("Users");
@@ -71,36 +185,94 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
                     .addComponent(userTabDesc)
                     .addComponent(userTabHeading, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(userTabTitlePanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         userTabTitlePanelLayout.setVerticalGroup(
             userTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userTabTitlePanelLayout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addContainerGap()
+                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(userTabHeading)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(userTabDesc)
-                .addContainerGap(16, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
-        jLabel1.setText("User Statistic Panel Here");
+        userStatisticPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        userStatisticPanel.setOpaque(false);
+        userStatisticPanel.setPreferredSize(new java.awt.Dimension(0, 120));
+        userStatisticPanel.setLayout(new java.awt.GridLayout(1, 5, 15, 0));
 
-        javax.swing.GroupLayout userStatisticPanelLayout = new javax.swing.GroupLayout(userStatisticPanel);
-        userStatisticPanel.setLayout(userStatisticPanelLayout);
-        userStatisticPanelLayout.setHorizontalGroup(
-            userStatisticPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(userStatisticPanelLayout.createSequentialGroup()
-                .addGap(243, 243, 243)
-                .addComponent(jLabel1)
-                .addContainerGap(241, Short.MAX_VALUE))
-        );
-        userStatisticPanelLayout.setVerticalGroup(
-            userStatisticPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(userStatisticPanelLayout.createSequentialGroup()
-                .addGap(42, 42, 42)
-                .addComponent(jLabel1)
-                .addContainerGap(59, Short.MAX_VALUE))
-        );
+        totalUserCountPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalUserCountPanel.setLayout(new java.awt.BorderLayout());
+
+        totalUserCountLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalUserCountLabel.setText("Total User");
+        totalUserCountPanel.add(totalUserCountLabel, java.awt.BorderLayout.PAGE_START);
+
+        totalUserCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalUserCount.setText("0");
+        totalUserCountPanel.add(totalUserCount, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel.add(totalUserCountPanel);
+
+        totalAdminCountPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalAdminCountPanel.setLayout(new java.awt.BorderLayout());
+
+        totalAdminCountLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalAdminCountLabel.setText("Admin");
+        totalAdminCountPanel.add(totalAdminCountLabel, java.awt.BorderLayout.PAGE_START);
+
+        totalAdminCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalAdminCount.setText("0");
+        totalAdminCountPanel.add(totalAdminCount, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel.add(totalAdminCountPanel);
+
+        totalMedicalManagerCountPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalMedicalManagerCountPanel.setLayout(new java.awt.BorderLayout());
+
+        totalMedicalManagerCountLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalMedicalManagerCountLabel.setText("Medical Manager");
+        totalMedicalManagerCountPanel.add(totalMedicalManagerCountLabel, java.awt.BorderLayout.PAGE_START);
+
+        totalMedicalManagerCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalMedicalManagerCount.setText("0");
+        totalMedicalManagerCountPanel.add(totalMedicalManagerCount, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel.add(totalMedicalManagerCountPanel);
+
+        totalDoctorCountPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalDoctorCountPanel.setLayout(new java.awt.BorderLayout());
+
+        totalDoctorCountLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalDoctorCountLabel.setText("Doctor");
+        totalDoctorCountPanel.add(totalDoctorCountLabel, java.awt.BorderLayout.PAGE_START);
+
+        totalDoctorCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalDoctorCount.setText("0");
+        totalDoctorCountPanel.add(totalDoctorCount, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel.add(totalDoctorCountPanel);
+
+        totalPatientCountPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalPatientCountPanel.setLayout(new java.awt.BorderLayout());
+
+        totalPatientCountLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalPatientCountLabel.setText("Patient");
+        totalPatientCountPanel.add(totalPatientCountLabel, java.awt.BorderLayout.PAGE_START);
+
+        totalPatientCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalPatientCount.setText("0");
+        totalPatientCountPanel.add(totalPatientCount, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel.add(totalPatientCountPanel);
+
+        userListContentPanel.setLayout(new javax.swing.BoxLayout(userListContentPanel, javax.swing.BoxLayout.PAGE_AXIS));
 
         userSearchField.setToolTipText("Search");
         userSearchField.addActionListener(this::userSearchFieldActionPerformed);
@@ -116,32 +288,54 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
             .addGroup(searchUserPanelLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(userSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 492, Short.MAX_VALUE)
                 .addComponent(userAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         searchUserPanelLayout.setVerticalGroup(
             searchUserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(searchUserPanelLayout.createSequentialGroup()
-                .addContainerGap(14, Short.MAX_VALUE)
+                .addContainerGap()
                 .addGroup(searchUserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(userAddBtn, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
-                    .addComponent(userSearchField))
-                .addContainerGap(13, Short.MAX_VALUE))
+                    .addComponent(userAddBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(userSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        javax.swing.GroupLayout userListContentPanelLayout = new javax.swing.GroupLayout(userListContentPanel);
-        userListContentPanel.setLayout(userListContentPanelLayout);
-        userListContentPanelLayout.setHorizontalGroup(
-            userListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(searchUserPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        userListContentPanelLayout.setVerticalGroup(
-            userListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(userListContentPanelLayout.createSequentialGroup()
-                .addComponent(searchUserPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 239, Short.MAX_VALUE))
-        );
+        userListContentPanel.add(searchUserPanel);
+
+        userListTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Full Name", "Role", "Email", "Is Active"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        userListTable.setRowHeight(50);
+        userListTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        userListScrollPane.setViewportView(userListTable);
+        userListTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        if (userListTable.getColumnModel().getColumnCount() > 0) {
+            userListTable.getColumnModel().getColumn(3).setResizable(false);
+        }
+
+        userListContentPanel.add(userListScrollPane);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -151,7 +345,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(userStatisticPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(userStatisticPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                     .addComponent(userListContentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -159,7 +353,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addComponent(userTabTitlePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(userStatisticPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(userListContentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -173,10 +367,27 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel navSectionDisplayPanel;
     private javax.swing.JPanel searchUserPanel;
+    private javax.swing.JLabel totalAdminCount;
+    private javax.swing.JLabel totalAdminCountLabel;
+    private javax.swing.JPanel totalAdminCountPanel;
+    private javax.swing.JLabel totalDoctorCount;
+    private javax.swing.JLabel totalDoctorCountLabel;
+    private javax.swing.JPanel totalDoctorCountPanel;
+    private javax.swing.JLabel totalMedicalManagerCount;
+    private javax.swing.JLabel totalMedicalManagerCountLabel;
+    private javax.swing.JPanel totalMedicalManagerCountPanel;
+    private javax.swing.JLabel totalPatientCount;
+    private javax.swing.JLabel totalPatientCountLabel;
+    private javax.swing.JPanel totalPatientCountPanel;
+    private javax.swing.JLabel totalUserCount;
+    private javax.swing.JLabel totalUserCountLabel;
+    private javax.swing.JPanel totalUserCountPanel;
     private javax.swing.JButton userAddBtn;
     private javax.swing.JPanel userListContentPanel;
+    private javax.swing.JScrollPane userListScrollPane;
+    private javax.swing.JTable userListTable;
     private javax.swing.JTextField userSearchField;
     private javax.swing.JPanel userStatisticPanel;
     private javax.swing.JLabel userTabDesc;

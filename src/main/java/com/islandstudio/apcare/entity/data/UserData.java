@@ -15,9 +15,9 @@ public final class UserData {
     private String email; // Nullable for patient
     private String password;
     private Role role; // TODO: Need to do validation with the enum
-    private boolean isDefault; // May need to know how is this work???
+    private boolean isActive; // May need to know how is this work???
 
-    public UserData(String userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isDefault) {
+    public UserData(String userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isActive) {
         this.userId = userId;
         this.fullName = fullName;
         this.nationalId = nationalId;
@@ -26,7 +26,7 @@ public final class UserData {
         this.email = email;
         this.password = password;
         this.role = role;
-        this.isDefault = isDefault;
+        this.isActive = isActive;
     }
 
     public String getUserId() {
@@ -93,15 +93,28 @@ public final class UserData {
         this.role = role;
     }
 
-    public boolean isDefault() {
-        return isDefault;
+    public boolean isActive() {
+        return isActive;
     }
 
-    public void setDefault(boolean isDefault) {
-        this.isDefault = isDefault;
+    public void setActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
     public static class DataEntityConfig extends BaseDataEntityConfiguration<UserData> {
+        private static DataEntityConfig INSTANCE;
+
+        private DataEntityConfig() {
+        }
+
+        public static DataEntityConfig getInstance() {
+            if (INSTANCE == null) {
+                INSTANCE = new DataEntityConfig();
+            }
+
+            return INSTANCE;
+        }
+
         @Override
         public Optional<UserData> toDataEntity(String[] dataRow) {
             Optional<UserData> result = Optional.empty();
@@ -117,7 +130,7 @@ public final class UserData {
                     getValueFromString(dataRow[5]), // email
                     getValueFromString(dataRow[6]), // password
                     getValueFromString(dataRow[7], null, Role::valueOf), // role
-                    getValueFromString(dataRow[8], false, Boolean::parseBoolean) // isDefault
+                    getValueFromString(dataRow[8], false, Boolean::parseBoolean) // isActive
             );
 
             result = Optional.of(userData);
@@ -136,7 +149,7 @@ public final class UserData {
                     getValueAsString(dataEntity.email),
                     getValueAsString(dataEntity.password),
                     getValueAsString(dataEntity.role),
-                    getValueAsString(dataEntity.isDefault)
+                    getValueAsString(dataEntity.isActive)
             );
         }
 
