@@ -12,7 +12,7 @@ import java.util.function.Function;
  */
 
 // assign role to T
-@Deprecated(forRemoval = true)
+@Deprecated()
 public abstract class BaseDataEntityConfiguration<T> {
     public abstract Optional<T> toDataEntity(String[] dataRow); // how to read
     public abstract String toDataRow(T dataEntity); // how to write
