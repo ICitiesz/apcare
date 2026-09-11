@@ -2,6 +2,7 @@ package com.islandstudio.apcare.core;
 
 import com.islandstudio.apcare.persistence.AppointmentPersistenceHandler;
 import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
+import com.islandstudio.apcare.persistence.FeedbackPersistenceHandler;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
 
@@ -32,17 +33,20 @@ public final class IdCounterManager {
     private final PatientPersistenceHandler patientPersistenceHandler;
     private final DoctorPersistenceHandler doctorPersistenceHandler;
     private final AppointmentPersistenceHandler appointmentPersistenceHandler;
+    private final FeedbackPersistenceHandler feedbackPersistenceHandler;
 
     public IdCounterManager(
         UserPersistenceHandler userPersistenceHandler,
         PatientPersistenceHandler patientPersistenceHandler,
         DoctorPersistenceHandler doctorPersistenceHandler,
-        AppointmentPersistenceHandler appointmentPersistenceHandler
+        AppointmentPersistenceHandler appointmentPersistenceHandler,
+        FeedbackPersistenceHandler feedbackPersistenceHandler
     ) {
         this.userPersistenceHandler = userPersistenceHandler;
         this.patientPersistenceHandler = patientPersistenceHandler;
         this.doctorPersistenceHandler = doctorPersistenceHandler;
         this.appointmentPersistenceHandler = appointmentPersistenceHandler;
+        this.feedbackPersistenceHandler = feedbackPersistenceHandler;
 
         initializeCounter();
     }
@@ -72,12 +76,19 @@ public final class IdCounterManager {
                 .map(appointmentData -> extractNumericId(appointmentData.getAppointmentId(), APPOINTMENT_ID_PREFIX))
                 .max(Comparator.naturalOrder())
                 .orElse(0) + 1;
+        
+        int latestFeedbackNumericId = feedbackPersistenceHandler.getAll().stream()
+                .filter(feedbackData -> feedbackData.getFeedbackID().startsWith(FEEDBACK_ID_PREFIX))
+                .map(feedbackData -> extractNumericId(feedbackData.getFeedbackID(), FEEDBACK_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
 
         /* Assign the numeric id based on the latest value */
         userIdCounter.set(latestUserNumericId);
         patientIdCounter.set(latestPatientNumericId);
         doctorIdCounter.set(latestDoctorNumericId);
         appointmentIdCounter.set(latestAppointmentNumericId);
+        feedbackIdCounter.set(latestFeedbackNumericId);
     }
 
     public String getNextSequenceUserId() {
@@ -101,6 +112,11 @@ public final class IdCounterManager {
     public String getNextSequenceAppointmentId() {
         int nextSequence = appointmentIdCounter.getAndIncrement();
         return formatIdSequence(APPOINTMENT_ID_PREFIX, nextSequence);
+    }
+    
+    public String getNextSequenceFeedbackId() {
+        int nextSequence = feedbackIdCounter.getAndIncrement();
+        return formatIdSequence(FEEDBACK_ID_PREFIX, nextSequence);
     }
 
     private String formatIdSequence(String prefix, int nextSequence) {
