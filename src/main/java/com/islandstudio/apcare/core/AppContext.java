@@ -1,6 +1,7 @@
 package com.islandstudio.apcare.core;
 
 import com.islandstudio.apcare.constant.io.PersistenceFile;
+import com.islandstudio.apcare.persistence.AppointmentPersistenceHandler;
 import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
@@ -15,6 +16,7 @@ public final class AppContext {
     private final UserPersistenceHandler userPersistenceHandler;
     private final PatientPersistenceHandler patientPersistenceHandler;
     private final DoctorPersistenceHandler doctorPersistenceHandler;
+    private final AppointmentPersistenceHandler appointmentPersistenceHandler;
 
     private final AuthenticationHandler authenticationHandler;
     private final IdCounterManager idCounterManager;
@@ -23,8 +25,9 @@ public final class AppContext {
         this.userPersistenceHandler = new UserPersistenceHandler(PersistenceFile.USER.getPersistenceFile());
         this.patientPersistenceHandler = new PatientPersistenceHandler(PersistenceFile.PATIENT.getPersistenceFile());
         this.doctorPersistenceHandler = new DoctorPersistenceHandler(PersistenceFile.DOCTOR.getPersistenceFile());
+        this.appointmentPersistenceHandler = new AppointmentPersistenceHandler(PersistenceFile.APPOINTMENT.getPersistenceFile());
 
-        this.idCounterManager = new IdCounterManager(userPersistenceHandler, patientPersistenceHandler, doctorPersistenceHandler);
+        this.idCounterManager = new IdCounterManager(userPersistenceHandler, patientPersistenceHandler, doctorPersistenceHandler, appointmentPersistenceHandler);
         this.authenticationHandler = new AuthenticationHandler(userPersistenceHandler, patientPersistenceHandler);
     }
 
@@ -55,5 +58,9 @@ public final class AppContext {
 
     public DoctorPersistenceHandler getDoctorPersistenceHandler() {
         return doctorPersistenceHandler;
+    }
+    
+    public AppointmentPersistenceHandler getappointmentPersistenceHandler(){
+        return appointmentPersistenceHandler;
     }
 }

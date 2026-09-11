@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.core;
 
+import com.islandstudio.apcare.persistence.AppointmentPersistenceHandler;
 import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
@@ -30,15 +31,18 @@ public final class IdCounterManager {
     private final UserPersistenceHandler userPersistenceHandler;
     private final PatientPersistenceHandler patientPersistenceHandler;
     private final DoctorPersistenceHandler doctorPersistenceHandler;
+    private final AppointmentPersistenceHandler appointmentPersistenceHandler;
 
     public IdCounterManager(
         UserPersistenceHandler userPersistenceHandler,
         PatientPersistenceHandler patientPersistenceHandler,
-        DoctorPersistenceHandler doctorPersistenceHandler
+        DoctorPersistenceHandler doctorPersistenceHandler,
+        AppointmentPersistenceHandler appointmentPersistenceHandler
     ) {
         this.userPersistenceHandler = userPersistenceHandler;
         this.patientPersistenceHandler = patientPersistenceHandler;
         this.doctorPersistenceHandler = doctorPersistenceHandler;
+        this.appointmentPersistenceHandler = appointmentPersistenceHandler;
 
         initializeCounter();
     }
@@ -62,11 +66,18 @@ public final class IdCounterManager {
                 .map(doctorData -> extractNumericId(doctorData.getDoctorId(), DOCTOR_ID_PREFIX))
                 .max(Comparator.naturalOrder())
                 .orElse(0) + 1;
+        
+        int latestAppointmentNumericId = appointmentPersistenceHandler.getAll().stream()
+                .filter(appointmentData -> appointmentData.getAppointmentId().startsWith(APPOINTMENT_ID_PREFIX))
+                .map(appointmentData -> extractNumericId(appointmentData.getAppointmentId(), APPOINTMENT_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
 
         /* Assign the numeric id based on the latest value */
         userIdCounter.set(latestUserNumericId);
         patientIdCounter.set(latestPatientNumericId);
         doctorIdCounter.set(latestDoctorNumericId);
+        appointmentIdCounter.set(latestAppointmentNumericId);
     }
 
     public String getNextSequenceUserId() {
@@ -85,6 +96,11 @@ public final class IdCounterManager {
         int nextSequence = doctorIdCounter.getAndIncrement();
 
         return formatIdSequence(DOCTOR_ID_PREFIX, nextSequence);
+    }
+    
+    public String getNextSequenceAppointmentId() {
+        int nextSequence = appointmentIdCounter.getAndIncrement();
+        return formatIdSequence(APPOINTMENT_ID_PREFIX, nextSequence);
     }
 
     private String formatIdSequence(String prefix, int nextSequence) {

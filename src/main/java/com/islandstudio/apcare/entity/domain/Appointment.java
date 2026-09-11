@@ -5,25 +5,28 @@
 package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.constant.AppointmentStatus;
+import com.islandstudio.apcare.persistence.SoftDeletable;
 import java.time.LocalDateTime;
 
 /**
  *
  * @author ganho
  */
-public class Appointment {
+public class Appointment implements SoftDeletable{
     private final String appointmentId;
     private final String patientId;
     private final String doctorId;
     private LocalDateTime date;
     private AppointmentStatus status;
+    private boolean isDeleted;
 
-    public Appointment(String appointmentId, String patientId, String doctorId, LocalDateTime date, AppointmentStatus status) {
+    public Appointment(String appointmentId, String patientId, String doctorId, LocalDateTime date, AppointmentStatus status, boolean isDeleted) {
         this.appointmentId = appointmentId;
         this.patientId = patientId;
         this.doctorId = doctorId;
         this.date = date;
         this.status = status;
+        this.isDeleted = isDeleted;
     }
 
     // Getters
@@ -37,4 +40,13 @@ public class Appointment {
     public void setDate(LocalDateTime date) { this.date = date; }
     public void setStatus(AppointmentStatus status) { this.status = status; }
 
+    @Override
+    public boolean isDeleted(){
+        return false;
+    }
+    
+    @Override
+    public void setDeleted(boolean deleted) {
+        this.isDeleted = deleted;
+    }
 }

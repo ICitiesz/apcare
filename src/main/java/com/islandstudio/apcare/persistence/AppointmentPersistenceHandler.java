@@ -1,0 +1,78 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.islandstudio.apcare.persistence;
+
+import com.islandstudio.apcare.constant.AppointmentStatus;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.entity.domain.Appointment;
+import com.islandstudio.apcare.utils.DataUtil;
+
+import java.io.File;
+import java.time.LocalDateTime;
+
+public final class AppointmentPersistenceHandler extends BasePersistenceHandler<Appointment> {
+
+    public AppointmentPersistenceHandler(File persistenceFile) {
+        super(persistenceFile);
+    }
+
+
+    public synchronized Appointment createAppointment(String patientId, String doctorId, LocalDateTime date, AppointmentStatus status) {
+        String appointmentId = AppContext.getContext().getIdCounterManager().getNextSequenceAppointmentId();
+
+        Appointment appointment = new Appointment(
+                appointmentId,
+                patientId,
+                doctorId,
+                date,
+                status,
+                false
+        );
+
+        save(appointment, false);
+        return appointment;
+    }
+
+    @Override
+    protected String getId(Appointment entity) {
+        return entity.getAppointmentId();
+    }
+
+    @Override
+    protected int getDataColumnLength() {
+        return 6;
+    }
+
+    @Override
+    protected Appointment fromDataRow(String[] dataRow) {
+        if (!DataUtil.isValidDataColumnLength(dataRow, getDataColumnLength())) return null;
+
+        return new Appointment(
+                getValueFromString(dataRow[0]),
+                getValueFromString(dataRow[1]),
+                getValueFromString(dataRow[2]),
+                getValueFromString(dataRow[3], null, LocalDateTime::parse),
+                getValueFromString(dataRow[4], null, AppointmentStatus::valueOf),
+                getValueFromString(dataRow[5], false, Boolean::parseBoolean)
+        );
+    }
+
+    @Override
+    protected String toDataRow(Appointment entity) {
+        return constructDataRow(
+                getValueAsString(entity.getAppointmentId()),
+                getValueAsString(entity.getPatientId()),
+                getValueAsString(entity.getDoctorId()),
+                getValueAsString(entity.getDate()),
+                getValueAsString(entity.getStatus()),
+                getValueAsString(entity.isDeleted())
+        );
+    }
+
+    @Override
+    protected void validate(Appointment entity) {
+
+    }
+}

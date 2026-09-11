@@ -9,31 +9,38 @@ package com.islandstudio.apcare.entity.domain;
  * @author ganho
  */
 import com.islandstudio.apcare.constant.PaymentStatus;
+import com.islandstudio.apcare.persistence.SoftDeletable;
 import java.time.LocalDateTime;
 
-public class Payment {
+public class Payment implements SoftDeletable {
     private final String paymentId;
     private int consultantFee, labFee, medicalFee, totalAmount, discountAmount, finalAmount;
     private String isInsured;
     private PaymentStatus paymentStatus;
     private LocalDateTime date;
+    private final String doctorId;
+    private final String appointmentId;
+    private boolean isDeleted;
     
-   public Payment(String paymentId, int consultantFee, int labFee, int medicalFee, 
+   public Payment(String paymentId, String doctorId, String appointmentId, int consultantFee, int labFee, int medicalFee, 
                    int discountAmount, String isInsured, PaymentStatus paymentStatus, 
-                   LocalDateTime date) {
+                   LocalDateTime date,
+                   boolean isDeleted) {
         
         this.paymentId = paymentId;
         this.consultantFee = consultantFee;
         this.labFee = labFee;
         this.medicalFee = medicalFee;
         this.discountAmount = discountAmount;
-        
+        this.doctorId = doctorId;
+        this.appointmentId = appointmentId;
         this.totalAmount = this.consultantFee + this.labFee + this.medicalFee;
         this.finalAmount = this.totalAmount - this.discountAmount;
 
         this.isInsured = isInsured;
         this.paymentStatus = paymentStatus;
         this.date = date;
+        this.isDeleted=isDeleted;
     }
     //get
     public String getPaymentId() { return paymentId; }
@@ -76,5 +83,14 @@ public class Payment {
         this.finalAmount = this.totalAmount - this.discountAmount;
     }
     
+    @Override
+    public boolean isDeleted(){
+        return false;
+    }
+    
+    @Override
+    public void setDeleted(boolean deleted) {
+        this.isDeleted = deleted;
+    }
     
 }
