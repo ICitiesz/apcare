@@ -2,8 +2,7 @@ package com.islandstudio.apcare.entity.domain;/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-import com.islandstudio.apcare.entity.BaseDomainEntityConfiguration;
-import com.islandstudio.apcare.entity.data.FeedbackData;
+
 
 public class Feedback {
     private final String feedbackID;

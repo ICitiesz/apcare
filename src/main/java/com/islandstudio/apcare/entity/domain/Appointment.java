@@ -5,8 +5,6 @@
 package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.constant.AppointmentStatus;
-import com.islandstudio.apcare.entity.BaseDomainEntityConfiguration;
-import com.islandstudio.apcare.entity.data.AppointmentData;
 import java.time.LocalDateTime;
 
 /**

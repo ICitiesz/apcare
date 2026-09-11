@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.persistence;
 
+import com.islandstudio.apcare.constant.BloodType;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.Patient;
 import com.islandstudio.apcare.utils.DataUtil;
@@ -59,7 +60,7 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
         return new Patient(
                 getValueFromString(dataRow[0]),
                 getValueFromString(dataRow[1]),
-                getValueFromString(dataRow[2]),
+                getValueFromString(dataRow[2], null, BloodType::valueOf),
                 getValueFromString(dataRow[3]),
                 getValueFromString(dataRow[4]),
                 getValueFromString(dataRow[5], false, Boolean::parseBoolean)
