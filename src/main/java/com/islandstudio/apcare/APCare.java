@@ -1,9 +1,10 @@
 package com.islandstudio.apcare;
 
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
-import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.constant.io.PersistenceFile;
 import com.islandstudio.apcare.constant.view.FontManager;
+import com.islandstudio.apcare.constant.view.PanelView;
+import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.presentation.MainFrame;
 
 import javax.swing.*;
@@ -37,10 +38,10 @@ public class APCare {
         FlatMacDarkLaf.setup();
 
 
-//        mainFrame = new MainFrame();
-//        mainFrame.setVisible(true);
-//
-//        mainFrame.switchView(PanelView.LANDING_VIEW);
+        mainFrame = new MainFrame();
+        mainFrame.setVisible(true);
+
+        mainFrame.switchView(PanelView.LANDING_VIEW);
     }
 
     public MainFrame getMainFrame() {

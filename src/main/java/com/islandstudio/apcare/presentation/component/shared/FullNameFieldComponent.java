@@ -1,6 +1,7 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
 import com.islandstudio.apcare.constant.view.ValidationHintType;
+import com.islandstudio.apcare.presentation.component.ResettableComponent;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -9,11 +10,15 @@ import java.awt.*;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 
-public class FullNameFieldComponent extends ValidatableFieldComponent<String> {
+public class FullNameFieldComponent extends ValidatableFieldComponent<String> implements ResettableComponent {
     private final JTextField fullNameField;
 
     public FullNameFieldComponent() {
-        this.fullNameField = createTextField("Full Name as per IC", 280, 40);
+        this(280, 40);
+    }
+
+    public FullNameFieldComponent(int width, int height) {
+        this.fullNameField = createTextField("Full Name as per IC", width, height);
 
         fullNameField.addFocusListener(new FocusAdapter() {
             @Override
@@ -80,5 +85,11 @@ public class FullNameFieldComponent extends ValidatableFieldComponent<String> {
     @Override
     public boolean isFieldValid() {
         return !getFieldValue().isBlank() && isHintEmpty();
+    }
+
+    @Override
+    public void resetComponent() {
+        fullNameField.setText(null);
+        removeAllHint();
     }
 }

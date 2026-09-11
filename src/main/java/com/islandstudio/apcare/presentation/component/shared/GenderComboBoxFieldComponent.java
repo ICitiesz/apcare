@@ -2,17 +2,22 @@ package com.islandstudio.apcare.presentation.component.shared;
 
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
+import com.islandstudio.apcare.presentation.component.ResettableComponent;
 
 import javax.swing.*;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.util.Objects;
 
-public class GenderComboBoxFieldComponent extends ValidatableFieldComponent<String> {
+public class GenderComboBoxFieldComponent extends ValidatableFieldComponent<String> implements ResettableComponent {
     private final JComboBox<String> genderComboBoxField;
 
     public GenderComboBoxFieldComponent() {
-        this.genderComboBoxField = createComboBoxField(180, 40);
+        this(180, 40);
+    }
+
+    public GenderComboBoxFieldComponent(int width, int height) {
+        this.genderComboBoxField = createComboBoxField(width, height);
 
         genderComboBoxField.setModel(new DefaultComboBoxModel<>(new String[]{"Select Gender", Gender.MALE.toString(), Gender.FEMALE.toString()}));
         genderComboBoxField.addItemListener(_ -> validateGenderSelected());
@@ -40,5 +45,11 @@ public class GenderComboBoxFieldComponent extends ValidatableFieldComponent<Stri
     @Override
     public boolean isFieldValid() {
         return !getFieldValue().isBlank() && isHintEmpty();
+    }
+
+    @Override
+    public void resetComponent() {
+        genderComboBoxField.setSelectedIndex(0);
+        removeAllHint();
     }
 }

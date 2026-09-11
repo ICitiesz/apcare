@@ -6,17 +6,19 @@ package com.islandstudio.apcare.presentation.view.admin;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
 
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.util.List;
 import java.util.Vector;
 
 /**
@@ -65,7 +67,9 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         configureUserStatisticPanel();
 
         mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
-        userAddBtn.addActionListener(_ -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_DETAIL_VIEW));
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserCreationView(mainPanel, navSectionComponentHandler), PanelView.USER_CREATION_VIEW);
+
+        userAddBtn.addActionListener(_ -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_CREATION_VIEW));
     }
 
     private void configureUserStatisticPanel() {
@@ -97,10 +101,17 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         totalMedicalManagerCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
         totalPatientCountLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
         totalPatientCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+        updateUserStatisticalPanel();
+    }
 
-        totalUserCount.setText(String.valueOf(AppContext.getContext().getUserPersistenceHandler().getAll().size()));
-        totalAdminCount.setText(String.valueOf(AppContext.getContext().getUserPersistenceHandler().getAll().stream().filter(x -> x.getRole() == Role.ADMIN).count()));
-        totalPatientCount.setText(String.valueOf(AppContext.getContext().getPatientPersistenceHandler().getAll().size()));
+    private void updateUserStatisticalPanel() {
+        List<User> allUser = AppContext.getContext().getUserPersistenceHandler().getAll();
+
+        totalUserCount.setText(String.valueOf(allUser.size()));
+        totalAdminCount.setText(String.valueOf(allUser.stream().filter(x -> x.getRole() == Role.ADMIN).count()));
+        totalDoctorCount.setText(String.valueOf(allUser.stream().filter(x -> x.getRole() == Role.DOCTOR).count()));
+        totalMedicalManagerCount.setText(String.valueOf(allUser.stream().filter(x -> x.getRole() == Role.MEDICAL_MANAGER).count()));
+        totalPatientCount.setText(String.valueOf(allUser.stream().filter(x -> x.getRole() == Role.PATIENT).count()));
     }
 
     private void configureUserListTable() {
