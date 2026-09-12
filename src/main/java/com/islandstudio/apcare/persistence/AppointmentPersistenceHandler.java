@@ -19,15 +19,17 @@ public final class AppointmentPersistenceHandler extends BasePersistenceHandler<
     }
 
 
-    public synchronized Appointment createAppointment(String patientId, String doctorId, LocalDateTime date, AppointmentStatus status) {
+    public synchronized Appointment createAppointment(LocalDateTime date, AppointmentStatus status, 
+                                                       String patientId, String doctorId) {
+        
         String appointmentId = AppContext.getContext().getIdCounterManager().getNextSequenceAppointmentId();
 
         Appointment appointment = new Appointment(
                 appointmentId,
-                patientId,
-                doctorId,
                 date,
                 status,
+                patientId,
+                doctorId,
                 false
         );
 
@@ -50,12 +52,12 @@ public final class AppointmentPersistenceHandler extends BasePersistenceHandler<
         if (!DataUtil.isValidDataColumnLength(dataRow, getDataColumnLength())) return null;
 
         return new Appointment(
-                getValueFromString(dataRow[0]),
-                getValueFromString(dataRow[1]),
-                getValueFromString(dataRow[2]),
-                getValueFromString(dataRow[3], null, LocalDateTime::parse),
-                getValueFromString(dataRow[4], null, AppointmentStatus::valueOf),
-                getValueFromString(dataRow[5], false, Boolean::parseBoolean)
+                getValueFromString(dataRow[0]),                           // appointmentId (String)
+                getValueFromString(dataRow[1], null, LocalDateTime::parse),// date (LocalDateTime)
+                getValueFromString(dataRow[2], null, AppointmentStatus::valueOf), // status (AppointmentStatus)
+                getValueFromString(dataRow[3]),                           // patientId (String)
+                getValueFromString(dataRow[4]),                           // doctorId (String)
+                getValueFromString(dataRow[5], false, Boolean::parseBoolean) // isDeleted (boolean)
         );
     }
 
@@ -63,10 +65,10 @@ public final class AppointmentPersistenceHandler extends BasePersistenceHandler<
     protected String toDataRow(Appointment entity) {
         return constructDataRow(
                 getValueAsString(entity.getAppointmentId()),
-                getValueAsString(entity.getPatientId()),
-                getValueAsString(entity.getDoctorId()),
                 getValueAsString(entity.getDate()),
                 getValueAsString(entity.getStatus()),
+                getValueAsString(entity.getPatientId()),
+                getValueAsString(entity.getDoctorId()),
                 getValueAsString(entity.isDeleted())
         );
     }

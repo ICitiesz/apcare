@@ -4,28 +4,24 @@
  */
 package com.islandstudio.apcare.entity.domain;
 
-/**
- *
- * @author ganho
- */
+
 import com.islandstudio.apcare.constant.PaymentStatus;
 import com.islandstudio.apcare.persistence.SoftDeletable;
 import java.time.LocalDateTime;
 
 public class Payment implements SoftDeletable {
     private final String paymentId;
-    private int consultantFee, labFee, medicalFee, totalAmount, discountAmount, finalAmount;
-    private String isInsured;
+    private double consultantFee, labFee, medicalFee, totalAmount, discountAmount, finalAmount;
+    private boolean isInsured;
     private PaymentStatus paymentStatus;
     private LocalDateTime date;
     private final String doctorId;
     private final String appointmentId;
     private boolean isDeleted;
     
-   public Payment(String paymentId, String doctorId, String appointmentId, int consultantFee, int labFee, int medicalFee, 
-                   int discountAmount, String isInsured, PaymentStatus paymentStatus, 
-                   LocalDateTime date,
-                   boolean isDeleted) {
+   public Payment(String paymentId, double consultantFee, double labFee, double medicalFee, boolean isInsured,
+                  double discountAmount, LocalDateTime date, PaymentStatus paymentStatus, String appointmentId,
+                  String doctorId, boolean isDelted) {
         
         this.paymentId = paymentId;
         this.consultantFee = consultantFee;
@@ -44,34 +40,36 @@ public class Payment implements SoftDeletable {
     }
     //get
     public String getPaymentId() { return paymentId; }
-    public int getConsultantFee() { return consultantFee; }
-    public int getLabFee() { return labFee; }
-    public int getMedicalFee() { return medicalFee; }
-    public int getTotalAmount() { return totalAmount; }
-    public int getDiscountAmount() { return discountAmount; }
-    public int getFinalAmount() { return finalAmount; }
-    public String getIsInsured() { return isInsured; }
+    public double getConsultantFee() { return consultantFee; }
+    public double getLabFee() { return labFee; }
+    public double getMedicalFee() { return medicalFee; }
+    public double getTotalAmount() { return totalAmount; }
+    public double getDiscountAmount() { return discountAmount; }
+    public double getFinalAmount() { return finalAmount; }
+    public boolean getIsInsured() { return isInsured; }
     public PaymentStatus getPaymentStatus() { return paymentStatus; }
     public LocalDateTime getDate() { return date; }
+    public String getDoctorId() { return doctorId; }
+    public String getAppointmentId() { return appointmentId; }
     
     //set
-    public void setConsultantFee(int consultantFee) {
+    public void setConsultantFee(double consultantFee) {
         this.consultantFee = consultantFee;
         recalculateAmounts();
     }
-    public void setLabFee(int labFee) {
+    public void setLabFee(double labFee) {
         this.labFee = labFee;
         recalculateAmounts();
     }
-    public void setMedicalFee(int medicalFee) {
+    public void setMedicalFee(double medicalFee) {
         this.medicalFee = medicalFee;
         recalculateAmounts();
     }
-    public void setDiscountAmount(int discountAmount) {
+    public void setDiscountAmount(double discountAmount) {
         this.discountAmount = discountAmount;
         recalculateAmounts();
     }
-    public void setIsInsured(String isInsured) {
+    public void setIsInsured(boolean isInsured) {
         this.isInsured = isInsured;
     }
     public void setPaymentStatus(PaymentStatus paymentStatus) {

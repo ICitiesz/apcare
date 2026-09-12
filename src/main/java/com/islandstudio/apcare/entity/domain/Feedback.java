@@ -15,7 +15,7 @@ public class Feedback implements SoftDeletable{
     private final String paymentID;
     private boolean isDeleted;
 
-    public Feedback(String feedbackID, String comment, String paymentID, int rate, boolean isDeleted) {
+    public Feedback(String feedbackID, String comment, int rate, String paymentID, boolean isDeleted) {
         this.feedbackID = feedbackID;
         this.comment = comment;
         this.paymentID = paymentID;

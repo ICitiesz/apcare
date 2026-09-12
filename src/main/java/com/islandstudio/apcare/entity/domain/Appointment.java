@@ -8,10 +8,7 @@ import com.islandstudio.apcare.constant.AppointmentStatus;
 import com.islandstudio.apcare.persistence.SoftDeletable;
 import java.time.LocalDateTime;
 
-/**
- *
- * @author ganho
- */
+
 public class Appointment implements SoftDeletable{
     private final String appointmentId;
     private final String patientId;
@@ -20,7 +17,8 @@ public class Appointment implements SoftDeletable{
     private AppointmentStatus status;
     private boolean isDeleted;
 
-    public Appointment(String appointmentId, String patientId, String doctorId, LocalDateTime date, AppointmentStatus status, boolean isDeleted) {
+    public Appointment(String appointmentId, LocalDateTime date, AppointmentStatus status, String patientId,
+                       String doctorId,boolean isDeleted) {
         this.appointmentId = appointmentId;
         this.patientId = patientId;
         this.doctorId = doctorId;

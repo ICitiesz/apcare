@@ -18,14 +18,14 @@ public final class FeedbackPersistenceHandler extends BasePersistenceHandler<Fee
     }
 
 
-    public synchronized Feedback createFeedback(String comment, String paymentId, int rate) {
+    public synchronized Feedback createFeedback(String comment,int rate, String paymentId ) {
         String feedbackId = AppContext.getContext().getIdCounterManager().getNextSequenceFeedbackId();
 
         Feedback feedback = new Feedback(
                 feedbackId,
                 comment,
-                paymentId,
                 rate,
+                paymentId,
                 false
         );
 
@@ -57,8 +57,8 @@ public final class FeedbackPersistenceHandler extends BasePersistenceHandler<Fee
         Feedback feedback = new Feedback(
                 getValueFromString(dataRow[0]),
                 getValueFromString(dataRow[1]),
-                getValueFromString(dataRow[2]),
-                getValueFromString(dataRow[3], 0, Integer::parseInt),
+                getValueFromString(dataRow[2], 0, Integer::parseInt),
+                getValueFromString(dataRow[3]),
                 getValueFromString(dataRow[5], false, Boolean::parseBoolean)
         );
 
@@ -71,8 +71,8 @@ public final class FeedbackPersistenceHandler extends BasePersistenceHandler<Fee
         return constructDataRow(
                 getValueAsString(entity.getFeedbackID()),
                 getValueAsString(entity.getComment()),
-                getValueAsString(entity.getPaymentID()),
                 getValueAsString(entity.getRate()),
+                getValueAsString(entity.getPaymentID()),
                 getValueAsString(entity.isDeleted())
         );
     }

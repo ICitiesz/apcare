@@ -4,6 +4,7 @@ import com.islandstudio.apcare.persistence.AppointmentPersistenceHandler;
 import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
 import com.islandstudio.apcare.persistence.FeedbackPersistenceHandler;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
+import com.islandstudio.apcare.persistence.PaymentPersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
 
 import java.util.Comparator;
@@ -34,19 +35,22 @@ public final class IdCounterManager {
     private final DoctorPersistenceHandler doctorPersistenceHandler;
     private final AppointmentPersistenceHandler appointmentPersistenceHandler;
     private final FeedbackPersistenceHandler feedbackPersistenceHandler;
+    private final PaymentPersistenceHandler paymentPersistenceHandler;
 
     public IdCounterManager(
         UserPersistenceHandler userPersistenceHandler,
         PatientPersistenceHandler patientPersistenceHandler,
         DoctorPersistenceHandler doctorPersistenceHandler,
         AppointmentPersistenceHandler appointmentPersistenceHandler,
-        FeedbackPersistenceHandler feedbackPersistenceHandler
+        FeedbackPersistenceHandler feedbackPersistenceHandler,
+        PaymentPersistenceHandler paymentPersistenceHandler
     ) {
         this.userPersistenceHandler = userPersistenceHandler;
         this.patientPersistenceHandler = patientPersistenceHandler;
         this.doctorPersistenceHandler = doctorPersistenceHandler;
         this.appointmentPersistenceHandler = appointmentPersistenceHandler;
         this.feedbackPersistenceHandler = feedbackPersistenceHandler;
+        this.paymentPersistenceHandler = paymentPersistenceHandler;
 
         initializeCounter();
     }
@@ -82,6 +86,12 @@ public final class IdCounterManager {
                 .map(feedbackData -> extractNumericId(feedbackData.getFeedbackID(), FEEDBACK_ID_PREFIX))
                 .max(Comparator.naturalOrder())
                 .orElse(0) + 1;
+        
+        int latestPaymentNumericId = paymentPersistenceHandler.getAll().stream()
+                .filter(paymentData -> paymentData.getPaymentId().startsWith(PAYMENT_ID_PREFIX))
+                .map(paymentData -> extractNumericId(paymentData.getPaymentId(), PAYMENT_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
 
         /* Assign the numeric id based on the latest value */
         userIdCounter.set(latestUserNumericId);
@@ -89,6 +99,7 @@ public final class IdCounterManager {
         doctorIdCounter.set(latestDoctorNumericId);
         appointmentIdCounter.set(latestAppointmentNumericId);
         feedbackIdCounter.set(latestFeedbackNumericId);
+        paymentIdCounter.set(latestPaymentNumericId);
     }
 
     public String getNextSequenceUserId() {
@@ -117,6 +128,11 @@ public final class IdCounterManager {
     public String getNextSequenceFeedbackId() {
         int nextSequence = feedbackIdCounter.getAndIncrement();
         return formatIdSequence(FEEDBACK_ID_PREFIX, nextSequence);
+    }
+    
+    public String getNextSequencePaymentId(){
+        int nextSequence = paymentIdCounter.getAndIncrement();
+        return formatIdSequence(PAYMENT_ID_PREFIX, nextSequence);
     }
 
     private String formatIdSequence(String prefix, int nextSequence) {
