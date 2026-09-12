@@ -1,0 +1,55 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.islandstudio.apcare.persistence;
+
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.entity.domain.MedicalManager;
+import com.islandstudio.apcare.utils.DataUtil;
+
+import java.io.File;
+
+public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<MedicalManager>{
+    public MedicalManagerPersistenceHandler(File persistenceFile){
+        super(persistenceFile);
+    }
+    
+    public synchronized MedicalManager createMedicalManager(String userId){      
+        boolean isExistByUserId = getAll().stream()
+                .anyMatch(medicalmanager -> medicalmanager.getUserId().equals(userId));
+        if(isExistByUserId){
+            throw new IllegalArgumentException("User already exist with the given user id! ");
+        }
+        
+        String managerId = AppContext.getContext().getIdCounterManager().getNextSequenceMedicalManagerId();
+    }
+    
+    @Override
+    protected String getId(MedicalManager entity){
+        return entity.getMedicalManagerId();
+    }
+    
+    @Override
+    protected int getDataColumnLength(){
+        return 3;
+    }
+    
+    @Override
+    protected MedicalManager fromDataRow(String[] dataRow){
+        if (!DataUtil.isValidDataColumnLength(dataRow, getDataColumnLength()))
+            return null;
+        
+        return new MedicalManager(getValueFromString(dataRow[0]));
+    } 
+    
+    @Override
+    protected String toDataRow(MedicalManager entity){
+        
+    }
+    
+    @Override
+    protected void validate(MedicalManager entity){
+        
+    }
+}
