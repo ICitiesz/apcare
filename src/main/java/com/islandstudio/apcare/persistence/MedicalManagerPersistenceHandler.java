@@ -22,7 +22,13 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
             throw new IllegalArgumentException("User already exist with the given user id! ");
         }
         
-        String managerId = AppContext.getContext().getIdCounterManager().getNextSequenceMedicalManagerId();
+        String medicalManagerId = AppContext.getContext().getIdCounterManager().getNextSequenceMedicalManagerId();
+        
+        MedicalManager medicalmanager = new MedicalManager(userId, medicalManagerId, false);
+        
+        save(medicalmanager, false);
+        
+        return medicalmanager;
     }
     
     @Override
@@ -40,12 +46,20 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
         if (!DataUtil.isValidDataColumnLength(dataRow, getDataColumnLength()))
             return null;
         
-        return new MedicalManager(getValueFromString(dataRow[0]));
+        return new MedicalManager(
+                getValueFromString(dataRow[0]),
+                getValueFromString(dataRow[1]),
+                getValueFromString(dataRow[2], false, Boolean::parseBoolean)
+                );
     } 
     
     @Override
     protected String toDataRow(MedicalManager entity){
-        
+        return constructDataRow(
+                getValueAsString(entity.getMedicalManagerId()),
+                getValueAsString(entity.getUserId()),
+                getValueAsString(entity.isDeleted())
+        );
     }
     
     @Override
