@@ -16,8 +16,13 @@ import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
 
+import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.List;
 import java.util.Vector;
 
@@ -29,6 +34,8 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
     private final MainPanel mainPanel;
     private final NavigationSectionComponent.Handler navSectionComponentHandler;
     private NavigationSectionComponent navigationSectionComponent;
+    private User selectedUser;
+
     /**
      * Creates new form UserAccountManagementView
      */
@@ -52,6 +59,16 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
     public void configureCustomComponent() {
         FlatSVGIcon userAddBtnIcon = new FlatSVGIcon("resources/icons/user-add4-outline.svg", 20, 20);
 
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                updateUserStatisticalPanel();
+                updateUserListTable();
+
+                selectedUser = null;
+            }
+        });
+
         navigationSectionComponent = navSectionComponentHandler.createNavSectionComponent();
         navSectionDisplayPanel.add(navigationSectionComponent);
 
@@ -66,10 +83,38 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         configureUserListTable();
         configureUserStatisticPanel();
 
-        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, this, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
         mainPanel.getContentDisplayComponent().registerNestedContentView(new UserCreationView(mainPanel, navSectionComponentHandler), PanelView.USER_CREATION_VIEW);
 
         userAddBtn.addActionListener(_ -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_CREATION_VIEW));
+
+        userListTable.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getButton() != MouseEvent.BUTTON1) return;
+
+                if (e.getClickCount() != 2) return;
+
+                int selectedRow = userListTable.getSelectedRow();
+
+                if (selectedRow == -1) return;
+
+                String selectedUserId = (String) userListTable.getValueAt(selectedRow, 0);
+
+                selectedUser = AppContext.getContext().getUserPersistenceHandler().getById(selectedUserId);
+
+                if (selectedUser == null) {
+                    JOptionPane.showMessageDialog(UserManagementView.this, "Selected user not found.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_DETAIL_VIEW);
+            }
+        });
+    }
+
+    public User getSelectedUser() {
+        return selectedUser;
     }
 
     private void configureUserStatisticPanel() {
@@ -101,7 +146,6 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         totalMedicalManagerCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
         totalPatientCountLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
         totalPatientCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
-        updateUserStatisticalPanel();
     }
 
     private void updateUserStatisticalPanel() {
@@ -122,11 +166,16 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
         userListTable.getTableHeader().setPreferredSize(userListTableHeaderPrefSize);
         userListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+    }
 
+    private void updateUserListTable() {
         if (userListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
+            defaultTableModel.setRowCount(0);
+
             Vector<?>[] rows = AppContext.getContext().getUserPersistenceHandler().getAll().stream().map(user -> {
                 Vector<Object> vector = new Vector<>();
 
+                vector.add(user.getUserId());
                 vector.add(user.getFullName());
                 vector.add(user.getRole());
                 vector.add(user.getEmail());
@@ -320,14 +369,14 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
 
             },
             new String [] {
-                "Full Name", "Role", "Email", "Is Active"
+                "ID", "Full Name", "Role", "Email", "Is Active"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -343,7 +392,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userListScrollPane.setViewportView(userListTable);
         userListTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         if (userListTable.getColumnModel().getColumnCount() > 0) {
-            userListTable.getColumnModel().getColumn(3).setResizable(false);
+            userListTable.getColumnModel().getColumn(4).setResizable(false);
         }
 
         userListContentPanel.add(userListScrollPane);

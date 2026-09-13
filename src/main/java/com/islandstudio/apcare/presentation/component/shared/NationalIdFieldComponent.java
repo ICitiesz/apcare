@@ -21,6 +21,11 @@ public class NationalIdFieldComponent extends ValidatableFieldComponent<String> 
     }
 
     @Override
+    public void setFieldValue(String value) {
+        nationalIdField.setText(value);
+    }
+
+    @Override
     public boolean isFieldValid() {
         return true;
     }

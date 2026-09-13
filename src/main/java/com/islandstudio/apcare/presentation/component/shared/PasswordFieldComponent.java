@@ -154,6 +154,10 @@ public class PasswordFieldComponent extends ValidatableFieldComponent<String> im
     }
 
     @Override
+    public void setFieldValue(String value) {
+    }
+
+    @Override
     public boolean isFieldValid() {
         return !getFieldValue().isBlank() && isHintEmpty();
     }

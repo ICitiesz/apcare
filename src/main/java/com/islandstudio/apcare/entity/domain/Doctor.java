@@ -17,6 +17,7 @@ public class Doctor extends User implements SoftDeletable {
         this.specialization = specialization;
         this.baseConsultationRate = baseConsultationRate;
         this.qualification = qualification;
+        this.isDeleted = isDeleted;
     }
 
     @Override

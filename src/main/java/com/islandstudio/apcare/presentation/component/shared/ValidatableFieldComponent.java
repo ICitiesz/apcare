@@ -36,6 +36,8 @@ public abstract class ValidatableFieldComponent<T> extends javax.swing.JPanel im
         return getLayout().preferredLayoutSize(this);
     }
 
+    public abstract void setFieldValue(T value);
+
     public abstract T getFieldValue();
 
     public abstract boolean isFieldValid();

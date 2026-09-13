@@ -40,7 +40,6 @@ public class APCare {
 
         mainFrame = new MainFrame();
         mainFrame.setVisible(true);
-
         mainFrame.switchView(PanelView.LANDING_VIEW);
     }
 

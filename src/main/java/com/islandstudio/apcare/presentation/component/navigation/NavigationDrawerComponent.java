@@ -143,6 +143,21 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW))
                 );
 
+                navDrawerButtons.add(new NavigationDrawerButton("Doctors", "resources/icons/stethoscope-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_DOCTOR_MANAGEMENT_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.DOCTOR_MANAGEMENT_VIEW))
+                );
+
+                navDrawerButtons.add(new NavigationDrawerButton("Medical Managers", "resources/icons/medical-kit-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_MEDICAL_MANAGER_MANAGEMENT_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.MEDICAL_MANAGER_MANAGEMENT_VIEW))
+                );
+
+                navDrawerButtons.add(new NavigationDrawerButton("Patients", "resources/icons/health-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_PATIENT_MANAGEMENT_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_MANAGEMENT_VIEW))
+                );
+
                 break;
             }
 

@@ -6,9 +6,9 @@ import com.islandstudio.apcare.presentation.component.ResettableComponent;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import java.awt.*;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+import java.util.regex.Pattern;
 
 public class FullNameFieldComponent extends ValidatableFieldComponent<String> implements ResettableComponent {
     private final JTextField fullNameField;
@@ -23,22 +23,22 @@ public class FullNameFieldComponent extends ValidatableFieldComponent<String> im
         fullNameField.addFocusListener(new FocusAdapter() {
             @Override
             public void focusLost(FocusEvent e) {
-                validationFullNameNotEmpty();
+                validateNotEmpty();
             }
         });
 
         fullNameField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) {
-                validationFullNameNotEmpty();
-                validateFullNameMinLength();
+                validateNotEmpty();
+                validateMinLength();
                 validateAlphabetical();
             }
 
             @Override
             public void removeUpdate(DocumentEvent e) {
-                validationFullNameNotEmpty();
-                validateFullNameMinLength();
+                validateNotEmpty();
+                validateMinLength();
                 validateAlphabetical();
             }
 
@@ -48,15 +48,15 @@ public class FullNameFieldComponent extends ValidatableFieldComponent<String> im
         });
     }
 
-    private void validationFullNameNotEmpty() {
-        if (fullNameField.getText().isBlank()) {
+    private void validateNotEmpty() {
+        if (getFieldValue().isBlank()) {
             addHint(ValidationHintType.EMPTY_VALUE, "Full name required");
         } else {
             removeHint(ValidationHintType.EMPTY_VALUE);
         }
     }
 
-    private void validateFullNameMinLength() {
+    private void validateMinLength() {
         String fullName = fullNameField.getText();
 
         if (!fullName.isBlank() && fullName.length() < 3) {
@@ -67,10 +67,10 @@ public class FullNameFieldComponent extends ValidatableFieldComponent<String> im
     }
 
     private void validateAlphabetical() {
-        String alphabeticRegexMatch = "[a-zA-Z ]+";
         String fullName = fullNameField.getText();
+        Pattern alphabeticPattern = Pattern.compile("[a-zA-Z ]+");
 
-        if (!fullName.isBlank() && !fullName.matches(alphabeticRegexMatch)) {
+        if (!fullName.isBlank() && !alphabeticPattern.matcher(fullName).matches()) {
             addHint(ValidationHintType.INVALID_VALUE_TYPE, "Should be in alphabetical");
         } else {
             removeHint(ValidationHintType.INVALID_VALUE_TYPE);
@@ -80,6 +80,11 @@ public class FullNameFieldComponent extends ValidatableFieldComponent<String> im
     @Override
     public String getFieldValue() {
         return fullNameField.getText().trim();
+    }
+
+    @Override
+    public void setFieldValue(String value) {
+        fullNameField.setText(value);
     }
 
     @Override

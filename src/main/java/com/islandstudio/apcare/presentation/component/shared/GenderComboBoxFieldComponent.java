@@ -7,6 +7,9 @@ import com.islandstudio.apcare.presentation.component.ResettableComponent;
 import javax.swing.*;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.Objects;
 
 public class GenderComboBoxFieldComponent extends ValidatableFieldComponent<String> implements ResettableComponent {
@@ -19,7 +22,14 @@ public class GenderComboBoxFieldComponent extends ValidatableFieldComponent<Stri
     public GenderComboBoxFieldComponent(int width, int height) {
         this.genderComboBoxField = createComboBoxField(width, height);
 
-        genderComboBoxField.setModel(new DefaultComboBoxModel<>(new String[]{"Select Gender", Gender.MALE.toString(), Gender.FEMALE.toString()}));
+        ArrayList<String> selectionValue = new ArrayList<>(Collections.singleton("Select Gender"));
+
+        selectionValue.addAll(Arrays.stream(Gender.values()).map(Gender::toString).toList());
+
+        genderComboBoxField.setModel(new DefaultComboBoxModel<>(
+                selectionValue.toArray(new String[0])
+        ));
+
         genderComboBoxField.addItemListener(_ -> validateGenderSelected());
         genderComboBoxField.addFocusListener(new FocusAdapter() {
             @Override
@@ -40,6 +50,11 @@ public class GenderComboBoxFieldComponent extends ValidatableFieldComponent<Stri
     @Override
     public String getFieldValue() {
         return Objects.requireNonNull(genderComboBoxField.getSelectedItem()).toString();
+    }
+
+    @Override
+    public void setFieldValue(String value) {
+        genderComboBoxField.setSelectedItem(value);
     }
 
     @Override

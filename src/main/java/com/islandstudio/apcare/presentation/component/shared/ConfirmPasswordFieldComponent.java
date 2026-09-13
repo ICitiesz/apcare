@@ -121,6 +121,11 @@ public class ConfirmPasswordFieldComponent extends ValidatableFieldComponent<Str
     }
 
     @Override
+    public void setFieldValue(String value) {
+        confirmPasswordField.setText(value);
+    }
+
+    @Override
     public boolean isFieldValid() {
         return !getFieldValue().isBlank() && isHintEmpty();
     }
