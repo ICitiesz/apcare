@@ -52,7 +52,7 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         navigationSectionComponent = navSectionComponentHandler.createNavSectionComponent();
         navSectionDisplayPanel.add(navigationSectionComponent);
 
-        doctorSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search User");
+        doctorSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Doctor");
         setBackground(ColorPalette.DARK_NAVY_BLUE);
 
         doctorTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
@@ -305,14 +305,14 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
 
             },
             new String [] {
-                "Full Name", "Specialization", "Email"
+                "ID", "Full Name", "Specialization", "Email"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false
+                false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {

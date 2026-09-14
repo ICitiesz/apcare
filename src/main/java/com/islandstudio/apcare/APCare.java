@@ -37,10 +37,11 @@ public class APCare {
         JFrame.setDefaultLookAndFeelDecorated(true);
         FlatMacDarkLaf.setup();
 
-
-        mainFrame = new MainFrame();
-        mainFrame.setVisible(true);
-        mainFrame.switchView(PanelView.LANDING_VIEW);
+        EventQueue.invokeLater(() -> {
+            mainFrame = new MainFrame();
+            mainFrame.setVisible(true);
+            mainFrame.switchView(PanelView.LANDING_VIEW);
+        });
     }
 
     public MainFrame getMainFrame() {
