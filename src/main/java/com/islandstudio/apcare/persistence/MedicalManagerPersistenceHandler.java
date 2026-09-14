@@ -34,17 +34,18 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
         return medicalmanager;
     }
 
-    @Override
-    public synchronized MedicalManager getById(String id) {
-        MedicalManager medicalManager = super.getById(id);
+    public synchronized MedicalManager getByUserId(String userId) {
+        return getAll().stream()
+                .filter(medicalManager -> medicalManager.getUserId().equals(userId))
+                .findFirst()
+                .map(medicalManager -> {
+                    User user = AppContext.getContext().getUserPersistenceHandler().getById(medicalManager.getUserId());
 
-        if (medicalManager == null) return null;
+                    if (user == null) return null;
 
-        User user = AppContext.getContext().getUserPersistenceHandler().getById(medicalManager.getUserId());
-
-        if (user == null) return null;
-
-        return new MedicalManager(medicalManager, user);
+                    return new MedicalManager(medicalManager, user);
+                })
+                .orElse(null);
     }
 
     public synchronized List<MedicalManager> getAllWithUserDetail() {
@@ -60,6 +61,19 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
                 })
                 .filter(Objects::nonNull)
                 .toList();
+    }
+
+    @Override
+    public synchronized MedicalManager getById(String id) {
+        MedicalManager medicalManager = super.getById(id);
+
+        if (medicalManager == null) return null;
+
+        User user = AppContext.getContext().getUserPersistenceHandler().getById(medicalManager.getUserId());
+
+        if (user == null) return null;
+
+        return new MedicalManager(medicalManager, user);
     }
 
     @Override

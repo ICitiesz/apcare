@@ -42,6 +42,13 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
         return getAll().stream()
                 .filter(patient -> patient.getUserId().equals(userId))
                 .findFirst()
+                .map(patient -> {
+                    User user = AppContext.getContext().getUserPersistenceHandler().getById(patient.getUserId());
+
+                    if (user == null) return null;
+
+                    return new Patient(patient, user);
+                })
                 .orElse(null);
     }
 

@@ -67,7 +67,9 @@ public class ContentDisplayComponent {
             }
 
             case MEDICAL_MANAGER -> {
-                // TODO: Define your panel here
+                //mainContentPanel.add(new MMDepartmentView(), PanelView.MEDICAL_MANAGER_DEPARTMENT_VIEW);
+
+                //switchContentView(PanelView.MEDICAL_MANAGER_DEPARTMENT_VIEW); // Switch to your default view
             }
         }
 

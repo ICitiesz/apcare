@@ -21,4 +21,7 @@ public final class PanelView {
     public static final String PATIENT_MANAGEMENT_VIEW = "PATIENT_MANAGEMENT_VIEW";
     public static final String PATIENT_DETAIL_VIEW = "PATIENT_DETAIL_VIEW";
 
+
+    /* Medical Manager */
+    public static final String MEDICAL_MANAGER_DEPARTMENT_VIEW = "MEDICAL_MANAGER_DEPARTMENT_VIEW";
 }
