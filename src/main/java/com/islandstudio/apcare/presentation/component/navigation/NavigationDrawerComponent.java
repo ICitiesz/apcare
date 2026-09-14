@@ -155,7 +155,11 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
             }
 
             case MEDICAL_MANAGER -> {
-                // TODO: Define your nav drawer buttons here
+                 navDrawerButtons.add(new NavigationDrawerButton("Home", "resources/icons/home6-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_ADMIN_HOME_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.ADMIN_HOME_VIEW))
+                );               
+                break;
             }
         }
 
