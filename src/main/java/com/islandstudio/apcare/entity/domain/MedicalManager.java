@@ -13,16 +13,29 @@ import com.islandstudio.apcare.persistence.SoftDeletable;
  * @author USER
  */
 public class MedicalManager extends User implements SoftDeletable {
-    private final String managerId;
+    private final String medicalManagerId;
 
     private boolean isDeleted;
 
-    public MedicalManager(String userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isActive, boolean isDeleted, String managerId, boolean isDeleted1) {
+    //Profile
+    public MedicalManager(String userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isActive, boolean isDeleted, String medicalManagerId) {
         super(userId, fullName, nationalId, gender, contactNum, email, password, role, isActive, isDeleted);
-        this.managerId = managerId;
-        this.isDeleted = isDeleted1;
+        this.medicalManagerId = medicalManagerId;
     }
+    
 
+    public MedicalManager(String userId, String medicalManagerId){
+        super(userId);
+        this.medicalManagerId = medicalManagerId;
+    }
+    
+    // Text file structure
+    public MedicalManager(String userId, String medicalManagerId, Boolean isDeleted){
+        super(userId);
+        this.medicalManagerId = medicalManagerId;
+        this.isDeleted = isDeleted;
+    }
+    
     @Override
     public boolean isDeleted() {
         return isDeleted;
@@ -33,7 +46,8 @@ public class MedicalManager extends User implements SoftDeletable {
         this.isDeleted = deleted;
     }
 
-    public String getManagerId() {
-        return managerId;
+    // medical manager id is final cannot be setted
+    public String getMedicalManagerId() {
+        return medicalManagerId;
     }
 }
