@@ -17,17 +17,19 @@ public class MedicalManager extends User implements SoftDeletable {
 
     private boolean isDeleted;
 
-    public MedicalManager(String userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isActive, boolean isDeleted, String medicalManagerId, boolean isDeleted1) {
+    //Profile
+    public MedicalManager(String userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isActive, boolean isDeleted, String medicalManagerId) {
         super(userId, fullName, nationalId, gender, contactNum, email, password, role, isActive, isDeleted);
         this.medicalManagerId = medicalManagerId;
-        this.isDeleted = isDeleted;
     }
     
+
     public MedicalManager(String userId, String medicalManagerId){
         super(userId);
         this.medicalManagerId = medicalManagerId;
     }
     
+    // Text file structure
     public MedicalManager(String userId, String medicalManagerId, Boolean isDeleted){
         super(userId);
         this.medicalManagerId = medicalManagerId;
@@ -44,6 +46,7 @@ public class MedicalManager extends User implements SoftDeletable {
         this.isDeleted = deleted;
     }
 
+    // medical manager id is final cannot be setted
     public String getMedicalManagerId() {
         return medicalManagerId;
     }
