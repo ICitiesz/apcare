@@ -8,12 +8,12 @@ public class User implements SoftDeletable {
     protected final String userId;
     protected String fullName;
     protected String nationalId; // TODO: May need to decide the formating
-    protected Gender gender; // TODO: Need to do validation with the enum
+    protected Gender gender;
     protected String contactNum;
     protected String email; // Nullable for patient
     protected String password;
-    protected Role role; // TODO: Need to do validation with the enum
-    protected boolean isActive; // May need to know how is this work???
+    protected Role role;
+    protected boolean isActive;
 
     private boolean isDeleted;
 

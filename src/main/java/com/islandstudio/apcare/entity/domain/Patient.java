@@ -42,6 +42,15 @@ public class Patient extends User implements SoftDeletable {
         this.isDeleted = false;
     }
 
+    public Patient(Patient patient, User user) {
+        super(user);
+        this.patientId = patient.patientId;
+        this.emergencyContact = patient.emergencyContact;
+        this.bloodType = patient.bloodType;
+        this.insuranceCompany = patient.insuranceCompany;
+        this.isDeleted = patient.isDeleted;
+    }
+
 //
 //    public Patient(String patientId, String emergencyContact, String bloodType, String insuranceCompany, ) {
 //        super(userData);

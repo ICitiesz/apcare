@@ -4,6 +4,7 @@ import com.islandstudio.apcare.constant.io.PersistenceFile;
 import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
+import com.islandstudio.apcare.persistence.MedicalManagerPersistenceHandler;
 
 /***
  * This is an App Context which contains all singleton services
@@ -15,6 +16,7 @@ public final class AppContext {
     private final UserPersistenceHandler userPersistenceHandler;
     private final PatientPersistenceHandler patientPersistenceHandler;
     private final DoctorPersistenceHandler doctorPersistenceHandler;
+    private final MedicalManagerPersistenceHandler medicalManagerPersistenceHandler;
 
     private final AuthenticationHandler authenticationHandler;
     private final IdCounterManager idCounterManager;
@@ -23,8 +25,9 @@ public final class AppContext {
         this.userPersistenceHandler = new UserPersistenceHandler(PersistenceFile.USER.getPersistenceFile());
         this.patientPersistenceHandler = new PatientPersistenceHandler(PersistenceFile.PATIENT.getPersistenceFile());
         this.doctorPersistenceHandler = new DoctorPersistenceHandler(PersistenceFile.DOCTOR.getPersistenceFile());
+        this.medicalManagerPersistenceHandler = new MedicalManagerPersistenceHandler(PersistenceFile.MEDICAL_MANAGER.getPersistenceFile());
 
-        this.idCounterManager = new IdCounterManager(userPersistenceHandler, patientPersistenceHandler, doctorPersistenceHandler);
+        this.idCounterManager = new IdCounterManager(userPersistenceHandler, patientPersistenceHandler, doctorPersistenceHandler,medicalManagerPersistenceHandler);
         this.authenticationHandler = new AuthenticationHandler(userPersistenceHandler, patientPersistenceHandler);
     }
 
@@ -55,5 +58,9 @@ public final class AppContext {
 
     public DoctorPersistenceHandler getDoctorPersistenceHandler() {
         return doctorPersistenceHandler;
+    }
+    
+    public MedicalManagerPersistenceHandler getMedicalManagerPersistenceHandler(){
+        return medicalManagerPersistenceHandler;
     }
 }

@@ -3,6 +3,7 @@ package com.islandstudio.apcare.core;
 import com.islandstudio.apcare.constant.AuthIdentifier;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.entity.domain.Admin;
+import com.islandstudio.apcare.entity.domain.MedicalManager;
 import com.islandstudio.apcare.entity.domain.Patient;
 import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
@@ -46,6 +47,16 @@ public final class AuthenticationHandler {
                         // TODO: Pending implementation
 
                         yield new AuthenticationResult.Success(Role.DOCTOR);
+                    }
+
+                    case MEDICAL_MANAGER -> {
+                        if (!user.getPassword().equals(password)) yield new AuthenticationResult.InvalidCredentials();
+
+                        MedicalManager medicalManager = AppContext.getContext().getMedicalManagerPersistenceHandler().getByUserId(user.getUserId());
+
+                        UserContext.getInstance().createContext(medicalManager);
+
+                        yield new AuthenticationResult.Success(Role.MEDICAL_MANAGER);
                     }
                 }
 
