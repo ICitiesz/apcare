@@ -14,7 +14,7 @@ public final class IdCounterManager {
     private static final String USER_ID_PREFIX = "USR";
     private static final String PATIENT_ID_PREFIX = "PAT";
     private static final String DOCTOR_ID_PREFIX = "D";
-    private static final String MEDICAL_MANAGER_ID_PREFIX = "MM";
+    private static final String MEDICAL_MANAGER_ID_PREFIX = "MGR";
     private static final String APPOINTMENT_ID_PREFIX = "AP";
     private static final String FEEDBACK_ID_PREFIX = "FB";
     private static final String PAYMENT_ID_PREFIX = "PYM";

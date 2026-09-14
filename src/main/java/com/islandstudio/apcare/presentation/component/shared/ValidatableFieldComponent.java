@@ -36,6 +36,8 @@ public abstract class ValidatableFieldComponent<T> extends javax.swing.JPanel im
         return getLayout().preferredLayoutSize(this);
     }
 
+    public abstract void setFieldValue(T value);
+
     public abstract T getFieldValue();
 
     public abstract boolean isFieldValid();
@@ -119,6 +121,17 @@ public abstract class ValidatableFieldComponent<T> extends javax.swing.JPanel im
         if (removedHint == null) return;
 
         hintPanel.remove(removedHint);
+
+        revalidate();
+        repaint();
+    }
+
+    protected void removeAllHint() {
+        hints.forEach((_, value) -> {
+            hintPanel.remove(value);
+        });
+
+        hints.clear();
 
         revalidate();
         repaint();

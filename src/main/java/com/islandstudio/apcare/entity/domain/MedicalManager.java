@@ -35,6 +35,12 @@ public class MedicalManager extends User implements SoftDeletable {
         this.medicalManagerId = medicalManagerId;
         this.isDeleted = isDeleted;
     }
+
+    public MedicalManager(MedicalManager medicalManager, User user) {
+        super(user);
+        this.medicalManagerId = medicalManager.getMedicalManagerId();
+        this.isDeleted = medicalManager.isDeleted();
+    }
     
     @Override
     public boolean isDeleted() {
