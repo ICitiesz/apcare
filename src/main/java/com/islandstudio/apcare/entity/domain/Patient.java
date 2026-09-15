@@ -62,6 +62,11 @@ public class Patient extends User implements SoftDeletable {
     public boolean isDeleted() {
         return isDeleted;
     }
+    
+    @Override
+    public String getUserId(){
+      return userId;  
+    }
 
     //get
     public BloodType getBloodType(){

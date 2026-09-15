@@ -12,5 +12,6 @@ public enum BloodType {
     A,
     B,
     AB,
-    O;
+    O,
+    UNKNOWN;
 }

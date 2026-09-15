@@ -40,7 +40,7 @@ public class Appointment implements SoftDeletable{
 
     @Override
     public boolean isDeleted(){
-        return false;
+        return this.isDeleted;
     }
     
     @Override

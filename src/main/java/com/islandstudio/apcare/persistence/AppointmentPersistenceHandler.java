@@ -11,13 +11,14 @@ import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public final class AppointmentPersistenceHandler extends BasePersistenceHandler<Appointment> {
 
     public AppointmentPersistenceHandler(File persistenceFile) {
         super(persistenceFile);
     }
-
 
     public synchronized Appointment createAppointment(LocalDateTime date, AppointmentStatus status, 
                                                        String patientId, String doctorId) {
@@ -35,6 +36,20 @@ public final class AppointmentPersistenceHandler extends BasePersistenceHandler<
 
         save(appointment, false);
         return appointment;
+    }
+
+
+    public synchronized List<Appointment> getAppointmentsByPatientId(String patientId) {
+        return getAll().stream()
+                .filter(appointment -> !appointment.isDeleted() && appointment.getPatientId().equals(patientId))
+                .collect(Collectors.toList());
+    }
+
+
+    public synchronized List<Appointment> getAppointmentsByDoctorId(String doctorId) {
+        return getAll().stream()
+                .filter(appointment -> !appointment.isDeleted() && appointment.getDoctorId().equals(doctorId))
+                .collect(Collectors.toList());
     }
 
     @Override

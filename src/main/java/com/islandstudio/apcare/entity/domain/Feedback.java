@@ -51,7 +51,7 @@ public class Feedback implements SoftDeletable{
     
     @Override
     public boolean isDeleted(){
-        return false;
+        return this.isDeleted;
     }
     
     @Override
