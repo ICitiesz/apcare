@@ -4,19 +4,92 @@
  */
 package com.islandstudio.apcare.presentation.view.patient;
 
+import com.islandstudio.apcare.constant.PaymentStatus;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.Payment;
+import com.islandstudio.apcare.entity.domain.User;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.*;
+
 /**
  *
  * @author ganho
  */
 public class PatientFeedback extends javax.swing.JPanel {
 
+    private DefaultTableModel model = new DefaultTableModel();
+    private String columnName[] = {"Payment ID", "Appointment ID", "Date", "Amount ($)", "Status"};
+    
     /**
      * Creates new form PatientFeedback
      */
     public PatientFeedback() {
         initComponents();
+        
+        model.setColumnIdentifiers(columnName);
+        jTable1.setModel(model);
+        jTable1.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        
+        btnSubmit.setEnabled(false);
+        
+        initEvents();
+        
+        loadPaidPayments();
+        
     }
-
+    
+    public void loadPaidPayments(){
+        model.setRowCount(0);
+        
+        User currentUser = UserContext.getInstance().getCurrentActiveUser();
+        if (currentUser == null) return;
+        
+        List<Payment> allPayments = AppContext.getContext().getPaymentPersistenceHandler().getAll();
+        
+        for (Payment p : allPayments){
+            if(!p.isDeleted() && p.getPaymentStatus() == PaymentStatus.PAID){
+                boolean hasFeedback = AppContext.getContext().
+                        getFeedbackPersistenceHandler().
+                        getFeedbackByPaymentId(p.getPaymentId()) != null;
+                
+                if(!hasFeedback){
+                    model.addRow(new Object[]{
+                    p.getPaymentId(),
+                    p.getAppointmentId(),
+                    p.getDate() !=null ? p.getDate().toLocalDate().toString() : "",
+                        "$" + p.getFinalAmount(),
+                        p.getPaymentStatus().name()
+                });
+                }
+            }
+        }
+    }
+    
+    private void initEvents() {
+        jTable1.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                int selectedRow = jTable1.getSelectedRow();
+                if (selectedRow != -1) {
+                    String selectedPaymentId = jTable1.getValueAt(selectedRow, 0).toString();
+                    lblSelectedPaymentId.setText(selectedPaymentId);
+                    btnSubmit.setEnabled(true);
+                } else {
+                    lblSelectedPaymentId.setText("None selected");
+                    btnSubmit.setEnabled(false);
+                }
+            }
+        });
+    }
+    
+    private void clear(){
+        lblSelectedPaymentId.setText("None selected");
+        spnRate.setValue(1);
+        txtComment.setText("");
+        btnSubmit.setEnabled(false);
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,8 +101,6 @@ public class PatientFeedback extends javax.swing.JPanel {
         java.awt.GridBagConstraints gridBagConstraints;
 
         jLabel1 = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
         jPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         lblSelectedPaymentId = new javax.swing.JLabel();
@@ -40,30 +111,14 @@ public class PatientFeedback extends javax.swing.JPanel {
         txtComment = new javax.swing.JTextArea();
         btnSubmit = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
         setLayout(new java.awt.BorderLayout());
 
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Patient Feedback & Rating Service");
         add(jLabel1, java.awt.BorderLayout.PAGE_START);
-
-        jScrollPane1.setName(""); // NOI18N
-        jScrollPane1.setPreferredSize(new java.awt.Dimension(100, 50));
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
-            }
-        ));
-        jScrollPane1.setViewportView(jTable1);
-
-        add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
         jPanel1.setPreferredSize(new java.awt.Dimension(828, 200));
         java.awt.GridBagLayout jPanel1Layout = new java.awt.GridBagLayout();
@@ -129,6 +184,7 @@ public class PatientFeedback extends javax.swing.JPanel {
         jPanel1.add(jScrollPane2, gridBagConstraints);
 
         btnSubmit.setText("Submit");
+        btnSubmit.addActionListener(this::btnSubmitActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 32;
         gridBagConstraints.gridy = 4;
@@ -137,6 +193,7 @@ public class PatientFeedback extends javax.swing.JPanel {
         jPanel1.add(btnSubmit, gridBagConstraints);
 
         btnClear.setText("Clear");
+        btnClear.addActionListener(this::btnClearActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 32;
         gridBagConstraints.gridy = 2;
@@ -144,7 +201,48 @@ public class PatientFeedback extends javax.swing.JPanel {
         jPanel1.add(btnClear, gridBagConstraints);
 
         add(jPanel1, java.awt.BorderLayout.PAGE_END);
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        add(jScrollPane1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        clear();
+    }//GEN-LAST:event_btnClearActionPerformed
+
+    private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
+        String paymentId = lblSelectedPaymentId.getText();
+        if("None selected".equals(paymentId) || paymentId.trim().isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please select a payment from the table!");
+            return;
+        }
+        
+        int rate =(int) spnRate.getValue();
+        String comment = txtComment.getText().trim();
+        if (comment.isEmpty()){
+            comment = "No comment";
+        }
+        
+        try{
+            AppContext.getContext().getFeedbackPersistenceHandler().createFeedback(comment, rate, paymentId);
+            
+            JOptionPane.showMessageDialog(this, "Feedback submitted successfull!");
+            
+            clear();
+            loadPaidPayments();
+        }catch (Exception e){
+            JOptionPane.showMessageDialog(this, "Submitted fail: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnSubmitActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
