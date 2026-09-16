@@ -1,21 +1,26 @@
-package com.islandstudio.apcare.entity.domain;/*
+package com.islandstudio.apcare.entity.domain;
+
+import com.islandstudio.apcare.persistence.SoftDeletable;
+
+/*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-import com.islandstudio.apcare.entity.BaseDomainEntityConfiguration;
-import com.islandstudio.apcare.entity.data.FeedbackData;
 
-public class Feedback {
+
+public class Feedback implements SoftDeletable{
     private final String feedbackID;
     private String comment;
     private int rate;
     private final String paymentID;
+    private boolean isDeleted;
 
-    public Feedback(String feedbackID, String comment, String paymentID, int rate) {
+    public Feedback(String feedbackID, String comment, int rate, String paymentID, boolean isDeleted) {
         this.feedbackID = feedbackID;
         this.comment = comment;
         this.paymentID = paymentID;
         this.rate = rate;
+        this.isDeleted= isDeleted;
     }
 
     // Getters
@@ -43,33 +48,15 @@ public class Feedback {
     public void setRate(int rate) {
         this.rate = rate;
     }
-
-    public static final class DomainEntityConfig extends BaseDomainEntityConfiguration<Feedback, FeedbackData> {
-        private static DomainEntityConfig INSTANCE;
-
-        private DomainEntityConfig() {
-        }
-
-        public static DomainEntityConfig getInstance() {
-            if (INSTANCE == null) {
-                INSTANCE = new DomainEntityConfig();
-            }
-
-            return INSTANCE;
-        }
-
-        @Override
-        public Feedback toDomainEntity(FeedbackData dataEntity) {
-            if (dataEntity == null) {
-                return null;
-            }
-
-            return new Feedback(
-                    dataEntity.getFeedbackID(),
-                    dataEntity.getComment(),
-                    dataEntity.getPaymentID(),
-                    dataEntity.getRate()
-            );
-        }
+    
+    @Override
+    public boolean isDeleted(){
+        return this.isDeleted;
     }
+    
+    @Override
+    public void setDeleted(boolean deleted) {
+        this.isDeleted = deleted;
+    }
+
 }
