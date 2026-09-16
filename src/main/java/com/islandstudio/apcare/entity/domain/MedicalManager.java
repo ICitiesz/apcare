@@ -50,4 +50,6 @@ public class MedicalManager extends User implements SoftDeletable {
     public String getMedicalManagerId() {
         return medicalManagerId;
     }
+    
+    
 }

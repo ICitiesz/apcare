@@ -2,7 +2,9 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.Doctor;
+import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.utils.DataUtil;
+import java.util.List;
 
 import java.io.File;
 
@@ -27,6 +29,7 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 baseConsultationRate,
                 qualification,
                 userId,
+                null,
                 false
         );
 
@@ -41,6 +44,35 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 .findFirst()
                 .orElse(null);
     }
+    
+    public synchronized List<Doctor> getAllWithUserDetail() {
+        List<Doctor> allDoctors = getAll();
+        List<User> allUsers = AppContext.getContext().getUserPersistenceHandler().getAll();
+       
+        
+        return allDoctors.stream()
+                .map(doctor -> {
+                    User user = allUsers.stream()
+                            .filter(u -> u.getUserId().equals(doctor.getUserId()))
+                            .findFirst()
+                            .orElse(null);
+                    
+                    if (user == null) return null;
+                    
+                    return new Doctor(doctor, user);
+                })
+                .filter(doctor -> doctor != null)
+                .toList();
+    }
+                        
+    
+    
+    public String[] getDoctorNamesByMedicalManagerId(String medicalManagerId) {
+        return getAllWithUserDetail().stream()
+                .filter(doctor -> doctor.getMedicalManagerId() != null && doctor.getMedicalManagerId().equals(medicalManagerId))
+                .map(doctor -> doctor.getFullName())
+                .toArray(String[]::new);
+    }
 
     @Override
     protected String getId(Doctor entity) {
@@ -49,7 +81,7 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
 
     @Override
     protected int getDataColumnLength() {
-        return 6;
+        return 7;
     }
 
     @Override
@@ -62,7 +94,8 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 getValueFromString(dataRow[2], 0.0, Double::parseDouble), // baseConsultantRate
                 getValueFromString(dataRow[3]), // qualification
                 getValueFromString(dataRow[4]), // userId
-                getValueFromString(dataRow[5], false, Boolean::parseBoolean)
+                getValueFromString(dataRow[5]), // medicalManagerId
+                getValueFromString(dataRow[6], false, Boolean::parseBoolean)
         );
     }
 

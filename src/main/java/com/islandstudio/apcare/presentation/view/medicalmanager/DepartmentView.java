@@ -3,17 +3,31 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.islandstudio.apcare.presentation.view.medicalmanager;
+import javax.swing.table.DefaultTableModel;
+import java.io.*;
+import javax.swing.JOptionPane;
 
-/**
- *
- * @author USER
- */
 public class DepartmentView extends javax.swing.JPanel {
-
-    /**
-     * Creates new form DepartmentView
-     */
+    private DefaultTableModel model = new DefaultTableModel();
+    private String columnName[] = {"Department", "Description"};
+    private int row = -1;
+    
     public DepartmentView() {
+        try{
+            model.setColumnIdentifiers(columnName);
+            FileReader fr = new FileReader("department.txt");
+            BufferedReader br = new BufferedReader(fr);
+            
+            String line = null;
+            while((line = br.readLine()) != null){
+                String value[] = line.split(",");
+                model.addRow(value);
+            }
+            br.close();
+            fr.close();
+        }catch(IOException e){
+            
+        }
         initComponents();
     }
 
@@ -26,20 +40,24 @@ public class DepartmentView extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
         createBtn = new javax.swing.JButton();
         assignBtn = new javax.swing.JButton();
         updateBtn = new javax.swing.JButton();
-
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
 
         createBtn.setText("Create Department");
+        createBtn.addActionListener(this::createBtnActionPerformed);
 
         assignBtn.setText("Assign Doctor to Department");
+        assignBtn.addActionListener(this::assignBtnActionPerformed);
 
         updateBtn.setText("Update Department");
         updateBtn.addActionListener(this::updateBtnActionPerformed);
+
+        jTable2.setModel(model
+        );
+        jScrollPane2.setViewportView(jTable2);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -48,23 +66,23 @@ public class DepartmentView extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(202, 202, 202)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
                         .addGap(91, 91, 91)
                         .addComponent(createBtn)
                         .addGap(117, 117, 117)
                         .addComponent(assignBtn)
                         .addGap(102, 102, 102)
-                        .addComponent(updateBtn)))
+                        .addComponent(updateBtn))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(194, 194, 194)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(118, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
+                .addGap(27, 27, 27)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(createBtn)
                     .addComponent(assignBtn)
@@ -77,12 +95,20 @@ public class DepartmentView extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_updateBtnActionPerformed
 
+    private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_createBtnActionPerformed
+
+    private void assignBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_assignBtnActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_assignBtnActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton assignBtn;
     private javax.swing.JButton createBtn;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable jTable2;
     private javax.swing.JButton updateBtn;
     // End of variables declaration//GEN-END:variables
 }
