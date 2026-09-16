@@ -43,7 +43,7 @@ public final class IdCounterManager {
         UserPersistenceHandler userPersistenceHandler,
         PatientPersistenceHandler patientPersistenceHandler,
         DoctorPersistenceHandler doctorPersistenceHandler,
-        MedicalManagerPersistenceHandler medicalManagerPersistenceHandler
+        MedicalManagerPersistenceHandler medicalManagerPersistenceHandler,
         AppointmentPersistenceHandler appointmentPersistenceHandler,
         FeedbackPersistenceHandler feedbackPersistenceHandler,
         PaymentPersistenceHandler paymentPersistenceHandler
