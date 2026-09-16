@@ -20,6 +20,7 @@ dependencies {
     implementation(libs.log4j.core)
     implementation(libs.flatlaf)
     implementation(libs.flatlaf.extras)
+    implementation(libs.jfreechart)
 }
 
 java {

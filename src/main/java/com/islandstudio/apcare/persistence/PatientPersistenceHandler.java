@@ -3,9 +3,12 @@ package com.islandstudio.apcare.persistence;
 import com.islandstudio.apcare.constant.BloodType;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.Patient;
+import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
+import java.util.List;
+import java.util.Objects;
 
 public final class PatientPersistenceHandler extends BasePersistenceHandler<Patient> {
     public PatientPersistenceHandler(File persistenceFile) {
@@ -40,7 +43,42 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
         return getAll().stream()
                 .filter(patient -> patient.getUserId().equals(userId))
                 .findFirst()
+                .map(patient -> {
+                    User user = AppContext.getContext().getUserPersistenceHandler().getById(patient.getUserId());
+
+                    if (user == null) return null;
+
+                    return new Patient(patient, user);
+                })
                 .orElse(null);
+    }
+
+    @Override
+    public synchronized Patient getById(String id) {
+        Patient patient = super.getById(id);
+
+        if (patient == null) return null;
+
+        User user = AppContext.getContext().getUserPersistenceHandler().getById(patient.getUserId());
+
+        if (user == null) return null;
+
+        return new Patient(patient, user);
+    }
+
+    public synchronized List<Patient> getAllWithUserDetail() {
+        List<Patient> patients = getAll();
+
+        return patients.stream()
+                .map(patient -> {
+                    User user = AppContext.getContext().getUserPersistenceHandler().getById(patient.getUserId());
+
+                    if (user == null) return null;
+
+                    return new Patient(patient, user);
+                })
+                .filter(Objects::nonNull)
+                .toList();
     }
 
     @Override

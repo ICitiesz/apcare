@@ -6,17 +6,21 @@ package com.islandstudio.apcare.presentation.view.admin;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
 
+import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.awt.event.*;
+import java.util.List;
 import java.util.Vector;
 
 /**
@@ -27,6 +31,8 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
     private final MainPanel mainPanel;
     private final NavigationSectionComponent.Handler navSectionComponentHandler;
     private NavigationSectionComponent navigationSectionComponent;
+    private User selectedUser;
+
     /**
      * Creates new form UserAccountManagementView
      */
@@ -50,6 +56,17 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
     public void configureCustomComponent() {
         FlatSVGIcon userAddBtnIcon = new FlatSVGIcon("resources/icons/user-add4-outline.svg", 20, 20);
 
+        addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                updateUserStatisticalPanel();
+                updateUserListTable(null);
+
+                selectedUser = null;
+                userSearchField.setText(null);
+            }
+        });
+
         navigationSectionComponent = navSectionComponentHandler.createNavSectionComponent();
         navSectionDisplayPanel.add(navigationSectionComponent);
 
@@ -64,8 +81,45 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         configureUserListTable();
         configureUserStatisticPanel();
 
-        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
-        userAddBtn.addActionListener(_ -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_DETAIL_VIEW));
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, this, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserCreationView(mainPanel, navSectionComponentHandler), PanelView.USER_CREATION_VIEW);
+
+        userAddBtn.addActionListener(_ -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_CREATION_VIEW));
+
+        userListTable.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getButton() != MouseEvent.BUTTON1) return;
+
+                if (e.getClickCount() != 2) return;
+
+                int selectedRow = userListTable.getSelectedRow();
+
+                if (selectedRow == -1) return;
+
+                String selectedUserId = (String) userListTable.getValueAt(selectedRow, 0);
+
+                selectedUser = AppContext.getContext().getUserPersistenceHandler().getById(selectedUserId);
+
+                if (selectedUser == null) {
+                    JOptionPane.showMessageDialog(UserManagementView.this, "Selected user not found.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+
+                mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_DETAIL_VIEW);
+            }
+        });
+
+        userSearchField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyReleased(KeyEvent e) {
+                updateUserListTable(userSearchField.getText());
+            }
+        });
+    }
+
+    public User getSelectedUser() {
+        return selectedUser;
     }
 
     private void configureUserStatisticPanel() {
@@ -97,10 +151,16 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         totalMedicalManagerCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
         totalPatientCountLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
         totalPatientCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
+    }
 
-        totalUserCount.setText(String.valueOf(AppContext.getContext().getUserPersistenceHandler().getAll().size()));
-        totalAdminCount.setText(String.valueOf(AppContext.getContext().getUserPersistenceHandler().getAll().stream().filter(x -> x.getRole() == Role.ADMIN).count()));
-        totalPatientCount.setText(String.valueOf(AppContext.getContext().getPatientPersistenceHandler().getAll().size()));
+    private void updateUserStatisticalPanel() {
+        List<User> allUser = AppContext.getContext().getUserPersistenceHandler().getAll();
+
+        totalUserCount.setText(String.valueOf(allUser.size()));
+        totalAdminCount.setText(String.valueOf(allUser.stream().filter(x -> x.getRole() == Role.ADMIN).count()));
+        totalDoctorCount.setText(String.valueOf(allUser.stream().filter(x -> x.getRole() == Role.DOCTOR).count()));
+        totalMedicalManagerCount.setText(String.valueOf(allUser.stream().filter(x -> x.getRole() == Role.MEDICAL_MANAGER).count()));
+        totalPatientCount.setText(String.valueOf(allUser.stream().filter(x -> x.getRole() == Role.PATIENT).count()));
     }
 
     private void configureUserListTable() {
@@ -111,18 +171,33 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
         userListTable.getTableHeader().setPreferredSize(userListTableHeaderPrefSize);
         userListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+    }
 
+    private void updateUserListTable(String searchQuery) {
         if (userListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
-            Vector<?>[] rows = AppContext.getContext().getUserPersistenceHandler().getAll().stream().map(user -> {
-                Vector<Object> vector = new Vector<>();
+            defaultTableModel.setRowCount(0);
 
-                vector.add(user.getFullName());
-                vector.add(user.getRole());
-                vector.add(user.getEmail());
-                vector.add(user.isActive());
+            List<User> allUsers = AppContext.getContext().getUserPersistenceHandler().getAll();
 
-                return vector;
-            }).toList().toArray(new Vector[0]);
+            if (searchQuery != null && !searchQuery.isBlank()) {
+                allUsers = allUsers.stream()
+                        .filter(user -> user.getFullName().toLowerCase().contains(searchQuery.toLowerCase()) ||
+                                (user.getEmail() != null && user.getEmail().toLowerCase().contains(searchQuery.toLowerCase())))
+                        .toList();
+            }
+
+            Vector<?>[] rows = allUsers.stream()
+                    .map(user -> {
+                        Vector<Object> vector = new Vector<>();
+
+                        vector.add(user.getUserId());
+                        vector.add(user.getFullName());
+                        vector.add(user.getRole());
+                        vector.add(user.getEmail());
+                        vector.add(user.isActive());
+
+                        return vector;
+                    }).toList().toArray(new Vector[0]);
 
             for (Vector<?> row : rows) {
                 defaultTableModel.addRow(row);
@@ -272,8 +347,6 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
 
         userStatisticPanel.add(totalPatientCountPanel);
 
-        userListContentPanel.setLayout(new javax.swing.BoxLayout(userListContentPanel, javax.swing.BoxLayout.PAGE_AXIS));
-
         userSearchField.setToolTipText("Search");
         userSearchField.addActionListener(this::userSearchFieldActionPerformed);
 
@@ -288,7 +361,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
             .addGroup(searchUserPanelLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(userSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 492, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(userAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -302,21 +375,19 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        userListContentPanel.add(searchUserPanel);
-
         userListTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "Full Name", "Role", "Email", "Is Active"
+                "ID", "Full Name", "Role", "Email", "Is Active"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -332,10 +403,23 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userListScrollPane.setViewportView(userListTable);
         userListTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         if (userListTable.getColumnModel().getColumnCount() > 0) {
-            userListTable.getColumnModel().getColumn(3).setResizable(false);
+            userListTable.getColumnModel().getColumn(4).setResizable(false);
         }
 
-        userListContentPanel.add(userListScrollPane);
+        javax.swing.GroupLayout userListContentPanelLayout = new javax.swing.GroupLayout(userListContentPanel);
+        userListContentPanel.setLayout(userListContentPanelLayout);
+        userListContentPanelLayout.setHorizontalGroup(
+            userListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(userListScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 872, Short.MAX_VALUE)
+            .addComponent(searchUserPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        userListContentPanelLayout.setVerticalGroup(
+            userListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(userListContentPanelLayout.createSequentialGroup()
+                .addComponent(searchUserPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(userListScrollPane))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);

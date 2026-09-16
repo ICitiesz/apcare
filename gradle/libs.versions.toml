@@ -10,7 +10,8 @@ gradle-shadow = { id = "com.gradleup.shadow", version = "9.6.1" }
 [libraries]
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit-jupiter" }
-flatlaf = { group = "com.formdev", name = "flatlaf", version.ref = "flatlaf_version" }
-flatlaf-extras = { group = "com.formdev", name = "flatlaf-extras", version.ref = "flatlaf_version" }
+flatlaf = { module = "com.formdev:flatlaf", version.ref = "flatlaf_version" }
+flatlaf-extras = { module = "com.formdev:flatlaf-extras", version.ref = "flatlaf_version" }
 log4j-api = { module = "org.apache.logging.log4j:log4j-api", version.ref = "log4j_version" }
 log4j-core = { module = "org.apache.logging.log4j:log4j-core", version.ref = "log4j_version" }
+jfreechart = { module = "org.jfree:jfreechart", version = "1.5.6" }

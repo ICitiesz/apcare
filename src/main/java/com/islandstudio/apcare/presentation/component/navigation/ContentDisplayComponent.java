@@ -4,6 +4,8 @@ import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.view.admin.AdminHomeView;
+import com.islandstudio.apcare.presentation.view.admin.DoctorManagementView;
+import com.islandstudio.apcare.presentation.view.admin.PatientManagementView;
 import com.islandstudio.apcare.presentation.view.admin.UserManagementView;
 
 import javax.swing.*;
@@ -47,8 +49,10 @@ public class ContentDisplayComponent {
     public void registerContentView(Role role) {
         switch (role) {
             case ADMIN -> {
-                mainContentPanel.add(new UserManagementView(mainPanelView), PanelView.USER_MANAGEMENT_VIEW);
                 mainContentPanel.add(new AdminHomeView(), PanelView.ADMIN_HOME_VIEW);
+                mainContentPanel.add(new UserManagementView(mainPanelView), PanelView.USER_MANAGEMENT_VIEW);
+                mainContentPanel.add(new DoctorManagementView(mainPanelView), PanelView.DOCTOR_MANAGEMENT_VIEW);
+                mainContentPanel.add(new PatientManagementView(mainPanelView), PanelView.PATIENT_MANAGEMENT_VIEW);
 
                 switchContentView(PanelView.ADMIN_HOME_VIEW); // Switch to your default view
                 break;
@@ -63,7 +67,9 @@ public class ContentDisplayComponent {
             }
 
             case MEDICAL_MANAGER -> {
-                // TODO: Define your panel here
+                //mainContentPanel.add(new MMDepartmentView(), PanelView.MEDICAL_MANAGER_DEPARTMENT_VIEW);
+
+                //switchContentView(PanelView.MEDICAL_MANAGER_DEPARTMENT_VIEW); // Switch to your default view
             }
         }
 

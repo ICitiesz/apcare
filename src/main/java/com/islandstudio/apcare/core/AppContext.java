@@ -7,6 +7,7 @@ import com.islandstudio.apcare.persistence.FeedbackPersistenceHandler;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.PaymentPersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
+import com.islandstudio.apcare.persistence.MedicalManagerPersistenceHandler;
 
 /***
  * This is an App Context which contains all singleton services
@@ -18,6 +19,7 @@ public final class AppContext {
     private final UserPersistenceHandler userPersistenceHandler;
     private final PatientPersistenceHandler patientPersistenceHandler;
     private final DoctorPersistenceHandler doctorPersistenceHandler;
+    private final MedicalManagerPersistenceHandler medicalManagerPersistenceHandler;
     private final AppointmentPersistenceHandler appointmentPersistenceHandler;
     private final FeedbackPersistenceHandler feedbackPersistenceHandler;
     private final PaymentPersistenceHandler paymentPersistenceHandler;
@@ -29,12 +31,13 @@ public final class AppContext {
         this.userPersistenceHandler = new UserPersistenceHandler(PersistenceFile.USER.getPersistenceFile());
         this.patientPersistenceHandler = new PatientPersistenceHandler(PersistenceFile.PATIENT.getPersistenceFile());
         this.doctorPersistenceHandler = new DoctorPersistenceHandler(PersistenceFile.DOCTOR.getPersistenceFile());
+        this.medicalManagerPersistenceHandler = new MedicalManagerPersistenceHandler(PersistenceFile.MEDICAL_MANAGER.getPersistenceFile());
         this.appointmentPersistenceHandler = new AppointmentPersistenceHandler(PersistenceFile.APPOINTMENT.getPersistenceFile());
         this.feedbackPersistenceHandler = new FeedbackPersistenceHandler(PersistenceFile.FEEDBACK.getPersistenceFile());
         this.paymentPersistenceHandler = new PaymentPersistenceHandler(PersistenceFile.PAYMENT.getPersistenceFile());
-        
 
-        this.idCounterManager = new IdCounterManager(userPersistenceHandler, patientPersistenceHandler, doctorPersistenceHandler, appointmentPersistenceHandler, feedbackPersistenceHandler, paymentPersistenceHandler);
+
+        this.idCounterManager = new IdCounterManager(userPersistenceHandler, patientPersistenceHandler, doctorPersistenceHandler, medicalManagerPersistenceHandler, appointmentPersistenceHandler, feedbackPersistenceHandler, paymentPersistenceHandler);
         this.authenticationHandler = new AuthenticationHandler(userPersistenceHandler, patientPersistenceHandler);
     }
 
@@ -66,16 +69,20 @@ public final class AppContext {
     public DoctorPersistenceHandler getDoctorPersistenceHandler() {
         return doctorPersistenceHandler;
     }
-    
+
     public AppointmentPersistenceHandler getAppointmentPersistenceHandler(){
         return appointmentPersistenceHandler;
     }
-    
+
     public FeedbackPersistenceHandler getFeedbackPersistenceHandler(){
         return feedbackPersistenceHandler;
     }
-    
+
     public PaymentPersistenceHandler getPaymentPersistenceHandler(){
         return paymentPersistenceHandler;
+    }
+
+    public MedicalManagerPersistenceHandler getMedicalManagerPersistenceHandler(){
+        return medicalManagerPersistenceHandler;
     }
 }
