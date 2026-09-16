@@ -1,10 +1,7 @@
 package com.islandstudio.apcare.core;
 
 import com.islandstudio.apcare.constant.io.PersistenceFile;
-import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
-import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
-import com.islandstudio.apcare.persistence.UserPersistenceHandler;
-import com.islandstudio.apcare.persistence.MedicalManagerPersistenceHandler;
+import com.islandstudio.apcare.persistence.*;
 
 /***
  * This is an App Context which contains all singleton services
@@ -17,6 +14,7 @@ public final class AppContext {
     private final PatientPersistenceHandler patientPersistenceHandler;
     private final DoctorPersistenceHandler doctorPersistenceHandler;
     private final MedicalManagerPersistenceHandler medicalManagerPersistenceHandler;
+    private final DepartmentPersistenceHandler departmentPersistenceHandler;
 
     private final AuthenticationHandler authenticationHandler;
     private final IdCounterManager idCounterManager;
@@ -26,8 +24,13 @@ public final class AppContext {
         this.patientPersistenceHandler = new PatientPersistenceHandler(PersistenceFile.PATIENT.getPersistenceFile());
         this.doctorPersistenceHandler = new DoctorPersistenceHandler(PersistenceFile.DOCTOR.getPersistenceFile());
         this.medicalManagerPersistenceHandler = new MedicalManagerPersistenceHandler(PersistenceFile.MEDICAL_MANAGER.getPersistenceFile());
+        this.departmentPersistenceHandler = new DepartmentPersistenceHandler(PersistenceFile.DEPARTMENT.getPersistenceFile());
 
-        this.idCounterManager = new IdCounterManager(userPersistenceHandler, patientPersistenceHandler, doctorPersistenceHandler,medicalManagerPersistenceHandler);
+        this.idCounterManager = new IdCounterManager(userPersistenceHandler, 
+                patientPersistenceHandler, 
+                doctorPersistenceHandler,
+                medicalManagerPersistenceHandler,
+                departmentPersistenceHandler);
         this.authenticationHandler = new AuthenticationHandler(userPersistenceHandler, patientPersistenceHandler);
     }
 
@@ -62,5 +65,9 @@ public final class AppContext {
     
     public MedicalManagerPersistenceHandler getMedicalManagerPersistenceHandler(){
         return medicalManagerPersistenceHandler;
+    }
+    
+    public DepartmentPersistenceHandler getDepartmentPersistenceHandler(){
+        return departmentPersistenceHandler;
     }
 }
