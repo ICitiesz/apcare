@@ -7,11 +7,7 @@ package com.islandstudio.apcare.persistence;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
 import com.islandstudio.apcare.utils.DataUtil;
-import java.io.BufferedReader;
-
 import java.io.*;
-import java.io.IOException;
-import java.util.ArrayList;
 
 public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<MedicalManager>{
     public MedicalManagerPersistenceHandler(File persistenceFile){

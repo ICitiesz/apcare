@@ -15,11 +15,28 @@ public class User implements SoftDeletable {
     protected Role role; // TODO: Need to do validation with the enum
     protected boolean isActive; // May need to know how is this work???
 
-    private boolean isDeleted;
+    protected boolean isDeleted;
 
+    // Used for creating objects for non-user class
+    public User(){
+        this.userId = null;
+    }
+    
     public User(String userId) {
         this.userId = userId;
         this.isDeleted = false;
+    }
+    
+    // Prepare data row to write
+    public User(boolean isDeleted){
+        this.userId = null;
+        this.isDeleted = isDeleted;
+    }
+    
+    // Used for writing subclasses into text files
+    public User(String userId, boolean isDeleted){
+        this.userId = userId;
+        this.isDeleted = isDeleted;
     }
 
     public User(String userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isActive, boolean isDeleted) {

@@ -9,7 +9,6 @@ import javax.swing.DefaultComboBoxModel;
 import java.io.*;
 import javax.swing.JOptionPane;
 import com.islandstudio.apcare.constant.Month;
-import java.util.ArrayList;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
 import com.islandstudio.apcare.core.*;
 /**
