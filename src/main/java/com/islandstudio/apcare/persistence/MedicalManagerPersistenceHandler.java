@@ -6,8 +6,12 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
+import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.utils.DataUtil;
-import java.io.*;
+
+import java.io.File;
+import java.util.List;
+import java.util.Objects;
 
 public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<MedicalManager>{
     public MedicalManagerPersistenceHandler(File persistenceFile){
@@ -29,7 +33,49 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
         
         return medicalmanager;
     }
-    
+
+    public synchronized MedicalManager getByUserId(String userId) {
+        return getAll().stream()
+                .filter(medicalManager -> medicalManager.getUserId().equals(userId))
+                .findFirst()
+                .map(medicalManager -> {
+                    User user = AppContext.getContext().getUserPersistenceHandler().getById(medicalManager.getUserId());
+
+                    if (user == null) return null;
+
+                    return new MedicalManager(medicalManager, user);
+                })
+                .orElse(null);
+    }
+
+    public synchronized List<MedicalManager> getAllWithUserDetail() {
+        List<MedicalManager> medicalManagers = getAll();
+
+        return medicalManagers.stream()
+                .map(medicalManager -> {
+                    User user = AppContext.getContext().getUserPersistenceHandler().getById(medicalManager.getUserId());
+
+                    if (user == null) return null;
+
+                    return new MedicalManager(medicalManager, user);
+                })
+                .filter(Objects::nonNull)
+                .toList();
+    }
+
+    @Override
+    public synchronized MedicalManager getById(String id) {
+        MedicalManager medicalManager = super.getById(id);
+
+        if (medicalManager == null) return null;
+
+        User user = AppContext.getContext().getUserPersistenceHandler().getById(medicalManager.getUserId());
+
+        if (user == null) return null;
+
+        return new MedicalManager(medicalManager, user);
+    }
+
     @Override
     protected String getId(MedicalManager entity){
         return entity.getMedicalManagerId();

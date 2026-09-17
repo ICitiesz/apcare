@@ -10,6 +10,9 @@ public final class ActionCommand {
     /* Admin */
     public static final String RENDER_ADMIN_HOME_VIEW = "render-admin-home-view";
     public static final String RENDER_USER_MANAGEMENT_VIEW = "render-user-management-view";
+    public static final String RENDER_DOCTOR_MANAGEMENT_VIEW = "render-doctor-management-view";
+    public static final String RENDER_MEDICAL_MANAGER_MANAGEMENT_VIEW = "render-medical-manager-management-view";
+    public static final String RENDER_PATIENT_MANAGEMENT_VIEW = "render-patient-management-view";
 
     public static boolean validateAction(String receivedAction, String targetAction) {
         return receivedAction.equals(targetAction);

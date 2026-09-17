@@ -1,6 +1,7 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
 import com.islandstudio.apcare.constant.view.ValidationHintType;
+import com.islandstudio.apcare.presentation.component.ResettableComponent;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import javax.swing.*;
@@ -10,16 +11,22 @@ import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
 import java.util.regex.Pattern;
 
-public class PasswordFieldComponent extends ValidatableFieldComponent<String> {
+public class PasswordFieldComponent extends ValidatableFieldComponent<String> implements ResettableComponent {
     public static final int MIN_CHAR_SIZE = 8;
     public static final int MAX_CHAR_SIZE = 64;
 
     private final JPasswordField passwordField;
 
     public PasswordFieldComponent() {
-        this.passwordField = createPasswordField("Password", 280, 40);
+        this(280, 40);
+    }
+
+    public PasswordFieldComponent(int width, int height) {
+        this.passwordField = createPasswordField("Password", width, height);
 
         AbstractDocument abstractDocument = (AbstractDocument) passwordField.getDocument();
 
@@ -38,6 +45,11 @@ public class PasswordFieldComponent extends ValidatableFieldComponent<String> {
 
             @Override
             public void replace(FilterBypass fb, int offset, int length, String incomingString, AttributeSet attrs) throws BadLocationException {
+                if (incomingString == null) {
+                    super.replace(fb, offset, length, null, attrs);
+                    return;
+                }
+
                 if (incomingString.isBlank()) return;
 
                 int currentStringLength = fb.getDocument().getLength();
@@ -68,12 +80,19 @@ public class PasswordFieldComponent extends ValidatableFieldComponent<String> {
 
             }
         });
+
+        passwordField.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusLost(FocusEvent e) {
+                validateNotBlank();
+            }
+        });
     }
 
     private void validatePasswordLength() {
-        int passwordLength = passwordField.getPassword().length;
+        int passwordLength = getFieldValue().length();
 
-        if (passwordLength < MIN_CHAR_SIZE) {
+        if (passwordLength > 0 && passwordLength < MIN_CHAR_SIZE) {
             addHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH, "Should be minimum 8 characters");
         } else {
             removeHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH);
@@ -86,8 +105,18 @@ public class PasswordFieldComponent extends ValidatableFieldComponent<String> {
         }
     }
 
+    private void validateNotBlank() {
+        String password = getFieldValue();
+
+        if (password.isBlank()) {
+            addHint(ValidationHintType.EMPTY_VALUE, "Password required");
+        } else {
+            removeHint(ValidationHintType.EMPTY_VALUE);
+        }
+    }
+
     private void validatePasswordChar() {
-        String password = new String(passwordField.getPassword());
+        String password = getFieldValue();
 
         Pattern specialCharacterPattern = Pattern.compile("^[a-zA-Z0-9 ]+$");
         Pattern digitPattern = Pattern.compile("[0-9]+");
@@ -125,7 +154,17 @@ public class PasswordFieldComponent extends ValidatableFieldComponent<String> {
     }
 
     @Override
+    public void setFieldValue(String value) {
+    }
+
+    @Override
     public boolean isFieldValid() {
         return !getFieldValue().isBlank() && isHintEmpty();
+    }
+
+    @Override
+    public void resetComponent() {
+        passwordField.setText(null);
+        removeAllHint();
     }
 }
