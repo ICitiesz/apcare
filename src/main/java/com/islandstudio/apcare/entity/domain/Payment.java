@@ -21,7 +21,7 @@ public class Payment implements SoftDeletable {
     
    public Payment(String paymentId, double consultantFee, double labFee, double medicalFee, boolean isInsured,
                   double discountAmount, LocalDateTime date, PaymentStatus paymentStatus, String appointmentId,
-                  String doctorId, boolean isDelted) {
+                  String doctorId, boolean isDeleted) {
         
         this.paymentId = paymentId;
         this.consultantFee = consultantFee;
@@ -36,7 +36,7 @@ public class Payment implements SoftDeletable {
         this.isInsured = isInsured;
         this.paymentStatus = paymentStatus;
         this.date = date;
-        this.isDeleted=isDeleted;
+        this.isDeleted = isDeleted;
     }
     //get
     public String getPaymentId() { return paymentId; }

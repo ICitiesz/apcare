@@ -4,19 +4,110 @@
  */
 package com.islandstudio.apcare.presentation.view.patient;
 
+import com.islandstudio.apcare.constant.PaymentStatus;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.Payment;
+import com.islandstudio.apcare.entity.domain.User;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author ganho
  */
 public class PatientPayment extends javax.swing.JPanel {
+    private String columnName[] = {"Payment ID", "Date", "Fee (Consult/Lab/Med)", "Insured", "Total Amount", "Status"};
+    private DefaultTableModel model = new DefaultTableModel();
 
     /**
      * Creates new form PatientPayment
      */
     public PatientPayment() {
         initComponents();
+        model.setColumnIdentifiers(columnName);
+        jTable1.setModel(model);
+        
+        jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        
+        initEvents();
     }
+    
+    public void loadPayments(){
+        User currentUser = UserContext.getInstance().getCurrentActiveUser();
+        if (currentUser == null) return;
+        
+        List<Payment> paymentList = AppContext.getContext().getPaymentPersistenceHandler().getAll();
+        
+        for (Payment p : paymentList) {
+            if (!p.isDeleted() && p.getPaymentId().equals(currentUser.getUserId())){
+                String feeSummary = String.format("C:RM%.2f | L:RM%.2f | M:RM%.2f",p.getConsultantFee(),p.getLabFee(),p.getMedicalFee());
+           
+            
+            model.addRow(new Object[]{
+                p.getPaymentId(),
+                p.getDate() != null ? p.getDate().toLocalDate().toString():"",
+                feeSummary,
+                p.getIsInsured(),
+                "RM" + p.getFinalAmount(),
+                p.getPaymentStatus()
+            });
+        }
+        }
+    }
+    
+    private void initEvents(){
+        jTable1.getSelectionModel().addListSelectionListener(e -> {
+        if (!e.getValueIsAdjusting()) {
+            int selectedRow = jTable1.getSelectedRow();
+            if (selectedRow != -1) {
+                String paymentId = (String) model.getValueAt(selectedRow, 0);
+                Payment payment = AppContext.getContext().getPaymentPersistenceHandler().getById(paymentId);
+                
+                if (payment != null) {
+                    displayPaymentDetails(payment);
+                    btnPay.setEnabled("PENDING".equalsIgnoreCase(payment.getPaymentStatus().name()));
+                }
+            }
+        }
+    });
 
+    }
+    
+    private void displayPaymentDetails(Payment p){
+        txtPaymentId.setText(p.getPaymentId());
+        txtConsultantFee.setText(String.valueOf(p.getConsultantFee()));
+        txtLabFee.setText(String.valueOf(p.getLabFee()));
+        txtMedicalFee.setText(String.valueOf(p.getMedicalFee()));
+        txtAmount.setText(String.valueOf(p.getTotalAmount()));
+        txtDiscountAmount.setText(String.valueOf(p.getDiscountAmount()));
+        txtFinalAmount.setText(String.valueOf(p.getFinalAmount()));
+        jcInsurance.setSelected(p.getIsInsured());
+    }
+    
+    private void handlePayment(){
+        int selectedRow = jTable1.getSelectedRow();
+        if (selectedRow == -1) return;
+        
+        String paymentId = (String) model.getValueAt(selectedRow, 0);
+        Payment payment = AppContext.getContext().getPaymentPersistenceHandler().getById(paymentId);
+        
+        if (payment != null) {
+            int confirm = JOptionPane.showConfirmDialog(this,
+                    "Confirm payment of RM" + payment.getFinalAmount() + "?",
+                    "Payment Confirmation",
+                    JOptionPane.YES_NO_OPTION);
+            
+            if(confirm == JOptionPane.YES_OPTION){
+                payment.setPaymentStatus(PaymentStatus.PAID);
+                AppContext.getContext().getPaymentPersistenceHandler().save(payment, true);
+                JOptionPane.showMessageDialog(this, "Payment complete!");
+                loadPayments();
+            }
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -56,7 +147,7 @@ public class PatientPayment extends javax.swing.JPanel {
         txtDiscountAmount = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
         txtFinalAmount = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
+        btnPay = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
 
         setLayout(new java.awt.BorderLayout());
@@ -290,14 +381,16 @@ public class PatientPayment extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         jPanel4.add(txtFinalAmount, gridBagConstraints);
 
-        jButton1.setText("Pay");
+        btnPay.setText("Pay");
+        btnPay.addActionListener(this::btnPayActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 11;
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        jPanel4.add(jButton1, gridBagConstraints);
+        jPanel4.add(btnPay, gridBagConstraints);
 
         jButton2.setText("Apply Insurance");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 11;
@@ -313,11 +406,19 @@ public class PatientPayment extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_cbStatusActionPerformed
 
+    private void btnPayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPayActionPerformed
+        handlePayment();
+    }//GEN-LAST:event_btnPayActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        JOptionPane.showMessageDialog(this, "We will contact with your insurance company, please wait 3-4 working days...");
+    }//GEN-LAST:event_jButton2ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnFilter;
+    private javax.swing.JButton btnPay;
     private javax.swing.JComboBox<String> cbStatus;
-    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
