@@ -4,10 +4,8 @@
  */
 package com.islandstudio.apcare.constant;
 
-/**
- *
- * @author USER
- */
+import java.util.ArrayList;
+
 public enum Month {
     JANUARY,
     FEBRUARY,
@@ -20,5 +18,19 @@ public enum Month {
     SEPTEMBER,
     OCTOBER,
     NOVEMBER,
-    DECEMBER
+    DECEMBER;
+    
+    
+    @Override
+    public String toString() {
+        return this.name().toLowerCase().transform((s -> s.replace(s.charAt(0), Character.toUpperCase(s.charAt(0)))));
+    }
+    
+    public static String[] getAllMonths(){
+        ArrayList monthArray = new ArrayList();
+        for (Month month:(Month.values())){
+            monthArray.add(month.toString());
+        }
+        return (String[]) monthArray.toArray(String[]::new);
+    }
 }

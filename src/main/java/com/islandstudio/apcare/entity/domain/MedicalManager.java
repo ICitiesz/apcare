@@ -21,14 +21,19 @@ public class MedicalManager extends User{
     // Used for creating objects for non-user class
      public MedicalManager(String medicalManagerId, boolean isDeleted){
         super(isDeleted);
-        this.medicalManagerId = medicalManagerId;
-        
+        this.medicalManagerId = medicalManagerId;        
     }  
     
     // Text file structure
     public MedicalManager(String userId, String medicalManagerId, Boolean isDeleted){
         super(userId,isDeleted);
         this.medicalManagerId = medicalManagerId;
+    }
+    
+    // Construct relation between two objects in persistenceHandler
+    public MedicalManager(MedicalManager medicalManager){
+        super(medicalManager.getUserId());
+        this.medicalManagerId = medicalManager.getMedicalManagerId();
     }
 
     // medical manager id is final cannot be setted

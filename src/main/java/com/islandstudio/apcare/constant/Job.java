@@ -1,18 +1,26 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Enum.java to edit this template
- */
 package com.islandstudio.apcare.constant;
 
-/**
- *
- * @author USER
- */
+import java.util.ArrayList;
+
 public enum Job {
     CONSULTATION,
     PRESCRIPTION,
     ACCESS_NEW_SYMPTOMS,
     SURGERY,
-    HANDLE_EMERGENCIES
+    HANDLE_EMERGENCIES;
     
+    
+    @Override
+    public String toString() {
+        return this.name().toLowerCase().transform((s -> s.replace(s.charAt(0), Character.toUpperCase(s.charAt(0)))));
+    }
+    
+    public static String[] getAllJobs(){
+        ArrayList<String> jobArray = new ArrayList();
+        for (Job job:(Job.values())){
+            jobArray.add(job.toString());
+        }
+        return (String[]) jobArray.toArray(String[]::new);
+    }
 }
+

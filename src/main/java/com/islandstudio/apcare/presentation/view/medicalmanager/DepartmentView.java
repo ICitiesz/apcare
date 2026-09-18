@@ -3,31 +3,36 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.islandstudio.apcare.presentation.view.medicalmanager;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.MedicalManager;
 import javax.swing.table.DefaultTableModel;
-import java.io.*;
-import javax.swing.JOptionPane;
 
 public class DepartmentView extends javax.swing.JPanel {
     private DefaultTableModel model = new DefaultTableModel();
     private String columnName[] = {"Department", "Description"};
+    private DefaultTableModel doctors = new DefaultTableModel();
+    private String columnDoctor[]= {"Name", "Specialization"};
     private int row = -1;
     
     public DepartmentView() {
-        try{
-            model.setColumnIdentifiers(columnName);
-            FileReader fr = new FileReader("department.txt");
-            BufferedReader br = new BufferedReader(fr);
-            
-            String line = null;
-            while((line = br.readLine()) != null){
-                String value[] = line.split(",");
-                model.addRow(value);
-            }
-            br.close();
-            fr.close();
-        }catch(IOException e){
-            
-        }
+        MedicalManager medicalManager = AppContext.
+                getContext().
+                getMedicalManagerPersistenceHandler().
+                getMedicalManagerByUserId(UserContext.
+                        getInstance().
+                        getCurrentActiveUser().
+                        getUserId());
+        
+        String department[] = AppContext.
+                getContext().
+                getDepartmentPersistenceHandler().
+                getAllDepartmentByMedicalManagerId(medicalManager.getMedicalManagerId());
+        
+        model.setColumnIdentifiers(columnName);
+        model.addRow(department);
+        doctors.setColumnIdentifiers(columnDoctor);
+        
         initComponents();
     }
 
@@ -41,16 +46,19 @@ public class DepartmentView extends javax.swing.JPanel {
     private void initComponents() {
 
         createBtn = new javax.swing.JButton();
-        assignBtn = new javax.swing.JButton();
         updateBtn = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable2 = new javax.swing.JTable();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        nameTf = new javax.swing.JTextField();
+        descriptionTf = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jLabel3 = new javax.swing.JLabel();
 
         createBtn.setText("Create Department");
         createBtn.addActionListener(this::createBtnActionPerformed);
-
-        assignBtn.setText("Assign Doctor to Department");
-        assignBtn.addActionListener(this::assignBtnActionPerformed);
 
         updateBtn.setText("Update Department");
         updateBtn.addActionListener(this::updateBtnActionPerformed);
@@ -59,33 +67,66 @@ public class DepartmentView extends javax.swing.JPanel {
         );
         jScrollPane2.setViewportView(jTable2);
 
+        jLabel1.setText("Department Name: ");
+
+        jLabel2.setText("Department Description: ");
+
+        jTable1.setModel(doctor);
+        jScrollPane1.setViewportView(jTable1);
+
+        jLabel3.setText("Doctors Assigned: ");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addGap(91, 91, 91)
+                .addComponent(createBtn)
+                .addGap(405, 405, 405)
+                .addComponent(updateBtn)
+                .addGap(33, 33, 33))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(91, 91, 91)
-                        .addComponent(createBtn)
-                        .addGap(117, 117, 117)
-                        .addComponent(assignBtn)
-                        .addGap(102, 102, 102)
-                        .addComponent(updateBtn))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(194, 194, 194)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(118, Short.MAX_VALUE))
+                        .addGap(72, 72, 72)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1)
+                            .addComponent(jLabel2))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(descriptionTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(nameTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 63, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(58, 58, 58))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
+                .addGap(28, 28, 28)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel1)
+                            .addComponent(nameTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(34, 34, 34)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel2)
+                            .addComponent(descriptionTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(55, 55, 55)
+                        .addComponent(jLabel3)
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(createBtn)
-                    .addComponent(assignBtn)
                     .addComponent(updateBtn))
                 .addGap(38, 38, 38))
         );
@@ -99,16 +140,18 @@ public class DepartmentView extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_createBtnActionPerformed
 
-    private void assignBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_assignBtnActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_assignBtnActionPerformed
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton assignBtn;
     private javax.swing.JButton createBtn;
+    private javax.swing.JTextField descriptionTf;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable jTable1;
     private javax.swing.JTable jTable2;
+    private javax.swing.JTextField nameTf;
     private javax.swing.JButton updateBtn;
     // End of variables declaration//GEN-END:variables
 }

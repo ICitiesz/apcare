@@ -4,6 +4,7 @@
  */
 package com.islandstudio.apcare.presentation.view.medicalmanager;
 
+import com.islandstudio.apcare.constant.Job;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.DefaultComboBoxModel;
 import java.io.*;
@@ -19,15 +20,16 @@ public class ShiftRosterView extends javax.swing.JPanel {
     
     private MedicalManager entity = (MedicalManager) UserContext.getInstance().getCurrentActiveUser();
     private DefaultTableModel model = new DefaultTableModel();
-    private Month month[] = Month.values();
+    private String[] month = Month.getAllMonths();
     private DefaultComboBoxModel monthComboBox = new DefaultComboBoxModel(month);
     private String[] doctor = AppContext.getContext().getDoctorPersistenceHandler().getDoctorNamesByMedicalManagerId(entity.getMedicalManagerId());
     private DefaultComboBoxModel doctorComboBox = new DefaultComboBoxModel(doctor);
+    private String[] job = Job.getAllJobs();
+    private DefaultComboBoxModel jobComboBox = new DefaultComboBoxModel(job);
     private String columnName[] = {"Week 1", "Week 2", "Week 3", "Week 4"};
     private int row = -1;
     
     public ShiftRosterView() {
-        
         try{
         model.setColumnIdentifiers(columnName);
         FileReader fr = new FileReader("roster.txt");

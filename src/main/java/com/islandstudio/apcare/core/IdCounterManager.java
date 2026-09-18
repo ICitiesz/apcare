@@ -1,10 +1,6 @@
 package com.islandstudio.apcare.core;
 
-import com.islandstudio.apcare.persistence.DepartmentPersistenceHandler;
-import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
-import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
-import com.islandstudio.apcare.persistence.UserPersistenceHandler;
-import com.islandstudio.apcare.persistence.MedicalManagerPersistenceHandler;
+import com.islandstudio.apcare.persistence.*;
 
 import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -20,6 +16,7 @@ public final class IdCounterManager {
     private static final String APPOINTMENT_ID_PREFIX = "AP";
     private static final String FEEDBACK_ID_PREFIX = "FB";
     private static final String PAYMENT_ID_PREFIX = "PYM";
+    private static final String ROSTER_ID_PREFIX = "ROS";
 
     private final AtomicInteger userIdCounter = new AtomicInteger(1);
     private final AtomicInteger medicalManagerIdCounter = new AtomicInteger(1);
@@ -29,6 +26,7 @@ public final class IdCounterManager {
     private final AtomicInteger appointmentIdCounter = new AtomicInteger(1);
     private final AtomicInteger feedbackIdCounter = new AtomicInteger(1);
     private final AtomicInteger paymentIdCounter = new AtomicInteger(1);
+    private final AtomicInteger rosterIdCounter = new AtomicInteger(1);
 
     /* Persistence Handlers */
     private final UserPersistenceHandler userPersistenceHandler;
@@ -36,19 +34,22 @@ public final class IdCounterManager {
     private final DoctorPersistenceHandler doctorPersistenceHandler;
     private final MedicalManagerPersistenceHandler medicalManagerPersistenceHandler;
     private final DepartmentPersistenceHandler departmentPersistenceHandler;
+    private final RosterPersistenceHandler rosterPersistenceHandler;
 
     public IdCounterManager(
         UserPersistenceHandler userPersistenceHandler,
         PatientPersistenceHandler patientPersistenceHandler,
         DoctorPersistenceHandler doctorPersistenceHandler,
         MedicalManagerPersistenceHandler medicalManagerPersistenceHandler,
-        DepartmentPersistenceHandler departmentPersistenceHandler
+        DepartmentPersistenceHandler departmentPersistenceHandler,
+        RosterPersistenceHandler rosterPersistenceHandler
     ) {
         this.userPersistenceHandler = userPersistenceHandler;
         this.patientPersistenceHandler = patientPersistenceHandler;
         this.doctorPersistenceHandler = doctorPersistenceHandler;
         this.medicalManagerPersistenceHandler = medicalManagerPersistenceHandler;
         this.departmentPersistenceHandler = departmentPersistenceHandler;
+        this.rosterPersistenceHandler = rosterPersistenceHandler;
 
         initializeCounter();
     }
@@ -84,6 +85,12 @@ public final class IdCounterManager {
                 .map(department -> extractNumericId(department.getDepartmentId(), DEPARTMENT_ID_PREFIX))
                 .max(Comparator.naturalOrder())
                 .orElse(0) + 1;
+         
+         int latestRosterNumericId = rosterPersistenceHandler.getAll().stream()
+                .filter(roster -> roster.getRosterId().startsWith(ROSTER_ID_PREFIX))
+                .map(roster -> extractNumericId(roster.getRosterId(), ROSTER_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
 
         /* Assign the numeric id based on the latest value */
         userIdCounter.set(latestUserNumericId);
@@ -91,6 +98,7 @@ public final class IdCounterManager {
         doctorIdCounter.set(latestDoctorNumericId);
         medicalManagerIdCounter.set(latestMedicalManagerNumericId);
         departmentIdCounter.set(latestDepartmentNumericId);
+        rosterIdCounter.set(latestRosterNumericId);
     }
 
     public String getNextSequenceUserId() {
@@ -121,6 +129,12 @@ public final class IdCounterManager {
         int nextSequence = departmentIdCounter.getAndIncrement();
 
         return formatIdSequence(DEPARTMENT_ID_PREFIX, nextSequence);
+    }
+    
+    public String getNextSequenceRosterId() {
+        int nextSequence = rosterIdCounter.getAndIncrement();
+
+        return formatIdSequence(ROSTER_ID_PREFIX, nextSequence);
     }
 
     private String formatIdSequence(String prefix, int nextSequence) {

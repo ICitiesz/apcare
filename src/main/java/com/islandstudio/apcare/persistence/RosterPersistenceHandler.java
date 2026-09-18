@@ -6,8 +6,11 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.constant.Job;
 import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
 import com.islandstudio.apcare.entity.domain.Roster;
+import com.islandstudio.apcare.utils.DataUtil;
+import java.time.*;
 
 import java.io.*;
 
@@ -20,19 +23,55 @@ public class RosterPersistenceHandler extends BasePersistenceHandler<Roster>{
         super(persistenceFile);
     }
     
-    public synchronized Roster createRoster(String date, String day, String time, Job job){      
-        boolean isExistByMedicalManagerId = getAll().stream()
-                .anyMatch(roster -> roster.getMedicalManagerId().equals(medicalManagerId));
-        if(isExistByUserId){
-            throw new IllegalArgumentException("User already exist with the given user id! ");
-        }
+    public synchronized Roster createRoster(LocalDate date, Job job, Doctor doctorId, MedicalManager medicalManagerId){       
+        String rosterId = AppContext.getContext().getIdCounterManager().getNextSequenceRosterId();
         
-        String medicalManagerId = AppContext.getContext().getIdCounterManager().getNextSequenceMedicalManagerId();
+        Roster roster = new Roster(rosterId, date, job, doctorId, medicalManagerId, false);
         
-        MedicalManager medicalmanager = new MedicalManager(userId, medicalManagerId, false);
+        save(roster, false);
         
-        save(medicalmanager, false);
+        return roster;
+    }
+
+   @Override
+    protected String getId(Roster entity){
+        return entity.getRosterId();
+    }
+    
+    @Override
+    protected int getDataColumnLength(){
+        return 6;
+    }
+    
+    @Override
+    protected Roster fromDataRow(String[] dataRow){
+        if (!DataUtil.isValidDataColumnLength(dataRow, getDataColumnLength()))
+            return null;
         
-        return medicalmanager;
+        return new Roster(
+                getValueFromString(dataRow[0]),
+                getValueFromString(dataRow[1], null, LocalDate::parse),
+                getValueFromString(dataRow[2], null, Job::valueOf),
+                getValueFromString(dataRow[3]),
+                getValueFromString(dataRow[4]),
+                getValueFromString(dataRow[5], false, Boolean::parseBoolean)
+                );
+    } 
+    
+    @Override
+    protected String toDataRow(Roster entity){
+        return constructDataRow(
+                getValueAsString(entity.getRosterId()),
+                getValueAsString(entity.getDate()),
+                getValueAsString(entity.getJob()),
+                getValueAsString(entity.getDoctorId()),
+                getValueAsString(entity.getMedicalManagerId()),
+                getValueAsString(entity.isDeleted())
+        );
+    }
+    
+    @Override
+    protected void validate(Roster entity){
+        
     }
 }

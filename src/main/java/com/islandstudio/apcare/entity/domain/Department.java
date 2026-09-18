@@ -6,27 +6,29 @@ package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.persistence.SoftDeletable;
 
-/**
- *
- * @author USER
- */
-public class Department extends MedicalManager implements SoftDeletable{
+
+public class Department implements SoftDeletable{
     private final String departmentId;
     private String departmentName;
     private String departmentDescription;
+    private String medicalManagerId;
+    private boolean isDeleted;
     
     // Text file structure
     public Department(
             String departmentId, 
             String name, 
             String description, 
-            String medicalManagerId,
+            String medicalManager,
             boolean isDeleted){
-        super(medicalManagerId,isDeleted);
+        
         this.departmentId = departmentId;
         this.departmentName = name;
         this.departmentDescription = description;
+        this.medicalManagerId = medicalManager;
     }
+
+
     
     public String getDepartmentId(){
         return departmentId;
@@ -46,5 +48,21 @@ public class Department extends MedicalManager implements SoftDeletable{
     
     public void setDepartmentDescription(String description){
         this.departmentDescription = description;
+    }
+    
+    public String getMedicalManagerId(){
+        return medicalManagerId;
+    }
+    
+    public void setMedicalManagerId(String medicalManager){
+        this.medicalManagerId = medicalManager;
+    }
+    
+    public boolean isDeleted(){
+        return isDeleted;
+    }
+    
+    public void setDeleted(boolean isDeleted){
+        this.isDeleted = isDeleted;
     }
 }

@@ -15,6 +15,7 @@ public final class AppContext {
     private final DoctorPersistenceHandler doctorPersistenceHandler;
     private final MedicalManagerPersistenceHandler medicalManagerPersistenceHandler;
     private final DepartmentPersistenceHandler departmentPersistenceHandler;
+    private final RosterPersistenceHandler rosterPersistenceHandler;
 
     private final AuthenticationHandler authenticationHandler;
     private final IdCounterManager idCounterManager;
@@ -25,12 +26,14 @@ public final class AppContext {
         this.doctorPersistenceHandler = new DoctorPersistenceHandler(PersistenceFile.DOCTOR.getPersistenceFile());
         this.medicalManagerPersistenceHandler = new MedicalManagerPersistenceHandler(PersistenceFile.MEDICAL_MANAGER.getPersistenceFile());
         this.departmentPersistenceHandler = new DepartmentPersistenceHandler(PersistenceFile.DEPARTMENT.getPersistenceFile());
+        this.rosterPersistenceHandler = new RosterPersistenceHandler(PersistenceFile.ROSTER.getPersistenceFile());
 
         this.idCounterManager = new IdCounterManager(userPersistenceHandler, 
                 patientPersistenceHandler, 
                 doctorPersistenceHandler,
                 medicalManagerPersistenceHandler,
-                departmentPersistenceHandler);
+                departmentPersistenceHandler,
+                rosterPersistenceHandler);
         this.authenticationHandler = new AuthenticationHandler(userPersistenceHandler, patientPersistenceHandler);
     }
 
@@ -69,5 +72,9 @@ public final class AppContext {
     
     public DepartmentPersistenceHandler getDepartmentPersistenceHandler(){
         return departmentPersistenceHandler;
+    }
+    
+    public RosterPersistenceHandler getRosterPersistenceHandler(){
+        return rosterPersistenceHandler;
     }
 }
