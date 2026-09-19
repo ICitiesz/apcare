@@ -1,12 +1,6 @@
 package com.islandstudio.apcare.core;
 
-import com.islandstudio.apcare.persistence.AppointmentPersistenceHandler;
-import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
-import com.islandstudio.apcare.persistence.FeedbackPersistenceHandler;
-import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
-import com.islandstudio.apcare.persistence.PaymentPersistenceHandler;
-import com.islandstudio.apcare.persistence.UserPersistenceHandler;
-import com.islandstudio.apcare.persistence.MedicalManagerPersistenceHandler;
+import com.islandstudio.apcare.persistence.*;
 
 import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -16,19 +10,23 @@ public final class IdCounterManager {
 
     private static final String USER_ID_PREFIX = "USR";
     private static final String PATIENT_ID_PREFIX = "PAT";
-    private static final String DOCTOR_ID_PREFIX = "D";
+    private static final String DOCTOR_ID_PREFIX = "DOC";
     private static final String MEDICAL_MANAGER_ID_PREFIX = "MGR";
+    private static final String DEPARTMENT_ID_PREFIX = "DPT";
     private static final String APPOINTMENT_ID_PREFIX = "AP";
     private static final String FEEDBACK_ID_PREFIX = "FB";
     private static final String PAYMENT_ID_PREFIX = "PYM";
+    private static final String ROSTER_ID_PREFIX = "ROS";
 
     private final AtomicInteger userIdCounter = new AtomicInteger(1);
     private final AtomicInteger medicalManagerIdCounter = new AtomicInteger(1);
     private final AtomicInteger doctorIdCounter = new AtomicInteger(1);
     private final AtomicInteger patientIdCounter = new AtomicInteger(1);
+    private final AtomicInteger departmentIdCounter = new AtomicInteger(1);
     private final AtomicInteger appointmentIdCounter = new AtomicInteger(1);
     private final AtomicInteger feedbackIdCounter = new AtomicInteger(1);
     private final AtomicInteger paymentIdCounter = new AtomicInteger(1);
+    private final AtomicInteger rosterIdCounter = new AtomicInteger(1);
 
     /* Persistence Handlers */
     private final UserPersistenceHandler userPersistenceHandler;
@@ -38,6 +36,8 @@ public final class IdCounterManager {
     private final AppointmentPersistenceHandler appointmentPersistenceHandler;
     private final FeedbackPersistenceHandler feedbackPersistenceHandler;
     private final PaymentPersistenceHandler paymentPersistenceHandler;
+    private final DepartmentPersistenceHandler departmentPersistenceHandler;
+    private final RosterPersistenceHandler rosterPersistenceHandler;
 
     public IdCounterManager(
         UserPersistenceHandler userPersistenceHandler,
@@ -46,7 +46,9 @@ public final class IdCounterManager {
         MedicalManagerPersistenceHandler medicalManagerPersistenceHandler,
         AppointmentPersistenceHandler appointmentPersistenceHandler,
         FeedbackPersistenceHandler feedbackPersistenceHandler,
-        PaymentPersistenceHandler paymentPersistenceHandler
+        PaymentPersistenceHandler paymentPersistenceHandler,
+        DepartmentPersistenceHandler departmentPersistenceHandler,
+        RosterPersistenceHandler rosterPersistenceHandler
     ) {
         this.userPersistenceHandler = userPersistenceHandler;
         this.patientPersistenceHandler = patientPersistenceHandler;
@@ -55,6 +57,8 @@ public final class IdCounterManager {
         this.appointmentPersistenceHandler = appointmentPersistenceHandler;
         this.feedbackPersistenceHandler = feedbackPersistenceHandler;
         this.paymentPersistenceHandler = paymentPersistenceHandler;
+        this.departmentPersistenceHandler = departmentPersistenceHandler;
+        this.rosterPersistenceHandler = rosterPersistenceHandler;
 
         initializeCounter();
     }
@@ -85,6 +89,18 @@ public final class IdCounterManager {
                 .max(Comparator.naturalOrder())
                 .orElse(0) + 1;
 
+         int latestDepartmentNumericId = departmentPersistenceHandler.getAll().stream()
+                .filter(department -> department.getDepartmentId().startsWith(DEPARTMENT_ID_PREFIX))
+                .map(department -> extractNumericId(department.getDepartmentId(), DEPARTMENT_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
+         
+         int latestRosterNumericId = rosterPersistenceHandler.getAll().stream()
+                .filter(roster -> roster.getRosterId().startsWith(ROSTER_ID_PREFIX))
+                .map(roster -> extractNumericId(roster.getRosterId(), ROSTER_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
+
         int latestAppointmentNumericId = appointmentPersistenceHandler.getAll().stream()
                 .filter(appointmentData -> appointmentData.getAppointmentId().startsWith(APPOINTMENT_ID_PREFIX))
                 .map(appointmentData -> extractNumericId(appointmentData.getAppointmentId(), APPOINTMENT_ID_PREFIX))
@@ -111,6 +127,8 @@ public final class IdCounterManager {
         appointmentIdCounter.set(latestAppointmentNumericId);
         feedbackIdCounter.set(latestFeedbackNumericId);
         paymentIdCounter.set(latestPaymentNumericId);
+        departmentIdCounter.set(latestDepartmentNumericId);
+        rosterIdCounter.set(latestRosterNumericId);
     }
 
     public String getNextSequenceUserId() {
@@ -135,6 +153,18 @@ public final class IdCounterManager {
         int nextSequence = medicalManagerIdCounter.getAndIncrement();
 
         return formatIdSequence(MEDICAL_MANAGER_ID_PREFIX, nextSequence);
+    }
+
+    public String getNextSequenceDepartmentId() {
+        int nextSequence = departmentIdCounter.getAndIncrement();
+
+        return formatIdSequence(DEPARTMENT_ID_PREFIX, nextSequence);
+    }
+    
+    public String getNextSequenceRosterId() {
+        int nextSequence = rosterIdCounter.getAndIncrement();
+
+        return formatIdSequence(ROSTER_ID_PREFIX, nextSequence);
     }
 
     public String getNextSequenceAppointmentId() {

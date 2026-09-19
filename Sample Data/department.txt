@@ -1,0 +1,2 @@
+DPT001,Cardiology,Heart and cardiovascular system care,MGR001
+DPT002,General Medicine,General health consultation and treatment,MGR002

@@ -24,4 +24,6 @@ public final class PanelView {
 
     /* Medical Manager */
     public static final String MEDICAL_MANAGER_DEPARTMENT_VIEW = "MEDICAL_MANAGER_DEPARTMENT_VIEW";
+    public static final String STATISTICS_VIEW = "STATISTICS_VIEW";
+    public static final String SHIFT_ROSTER_VIEW = "SHIFT_ROSTER_VIEW";
 }
