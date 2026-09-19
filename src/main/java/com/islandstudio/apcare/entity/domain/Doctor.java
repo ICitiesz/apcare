@@ -18,17 +18,18 @@ public class Doctor extends User implements SoftDeletable {
         this.specialization = specialization;
         this.baseConsultationRate = baseConsultationRate;
         this.qualification = qualification;
+        this.isDeleted = isDeleted;
         this.medicalManagerId = medicalManagerId;
     }
-    
+
     public Doctor(Doctor doctor, User user) {
         super(user);
-        
+
         this.doctorId = doctor.getDoctorId();
-        this.specialization = specialization;
-        this.baseConsultationRate = baseConsultationRate;
-        this.qualification = qualification;
-        this.medicalManagerId = medicalManagerId;
+        this.specialization = doctor.getSpecialization();
+        this.baseConsultationRate = doctor.getBaseConsultationRate();
+        this.qualification = doctor.getQualification();
+        this.medicalManagerId = doctor.getMedicalManagerId();
     }
 
     @Override
@@ -72,11 +73,11 @@ public class Doctor extends User implements SoftDeletable {
     public void setQualification(String qualification) {
         this.qualification = qualification;
     }
-    
+
     public void setMedicalManagerId(String medicalMangerId) {
         this.medicalManagerId = medicalManagerId;
     }
-    
+
     public String getMedicalManagerId() {
         return medicalManagerId;
     }

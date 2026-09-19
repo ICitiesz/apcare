@@ -1,0 +1,2 @@
+FBK001,The doctor was very professional and the room was clean.,5,PAY001,FALSE
+FBK002,Good service, though the waiting time was a bit long.,4,PAY002,FALSE

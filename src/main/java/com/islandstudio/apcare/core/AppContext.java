@@ -14,6 +14,9 @@ public final class AppContext {
     private final PatientPersistenceHandler patientPersistenceHandler;
     private final DoctorPersistenceHandler doctorPersistenceHandler;
     private final MedicalManagerPersistenceHandler medicalManagerPersistenceHandler;
+    private final AppointmentPersistenceHandler appointmentPersistenceHandler;
+    private final FeedbackPersistenceHandler feedbackPersistenceHandler;
+    private final PaymentPersistenceHandler paymentPersistenceHandler;
     private final DepartmentPersistenceHandler departmentPersistenceHandler;
     private final RosterPersistenceHandler rosterPersistenceHandler;
 
@@ -25,6 +28,9 @@ public final class AppContext {
         this.patientPersistenceHandler = new PatientPersistenceHandler(PersistenceFile.PATIENT.getPersistenceFile());
         this.doctorPersistenceHandler = new DoctorPersistenceHandler(PersistenceFile.DOCTOR.getPersistenceFile());
         this.medicalManagerPersistenceHandler = new MedicalManagerPersistenceHandler(PersistenceFile.MEDICAL_MANAGER.getPersistenceFile());
+        this.appointmentPersistenceHandler = new AppointmentPersistenceHandler(PersistenceFile.APPOINTMENT.getPersistenceFile());
+        this.feedbackPersistenceHandler = new FeedbackPersistenceHandler(PersistenceFile.FEEDBACK.getPersistenceFile());
+        this.paymentPersistenceHandler = new PaymentPersistenceHandler(PersistenceFile.PAYMENT.getPersistenceFile());
         this.departmentPersistenceHandler = new DepartmentPersistenceHandler(PersistenceFile.DEPARTMENT.getPersistenceFile());
         this.rosterPersistenceHandler = new RosterPersistenceHandler(PersistenceFile.ROSTER.getPersistenceFile());
 
@@ -32,6 +38,9 @@ public final class AppContext {
                 patientPersistenceHandler, 
                 doctorPersistenceHandler,
                 medicalManagerPersistenceHandler,
+                appointmentPersistenceHandler,
+                feedbackPersistenceHandler,
+                paymentPersistenceHandler,
                 departmentPersistenceHandler,
                 rosterPersistenceHandler);
         this.authenticationHandler = new AuthenticationHandler(userPersistenceHandler, patientPersistenceHandler);
@@ -65,11 +74,23 @@ public final class AppContext {
     public DoctorPersistenceHandler getDoctorPersistenceHandler() {
         return doctorPersistenceHandler;
     }
-    
+
+    public AppointmentPersistenceHandler getAppointmentPersistenceHandler(){
+        return appointmentPersistenceHandler;
+    }
+
+    public FeedbackPersistenceHandler getFeedbackPersistenceHandler(){
+        return feedbackPersistenceHandler;
+    }
+
+    public PaymentPersistenceHandler getPaymentPersistenceHandler(){
+        return paymentPersistenceHandler;
+    }
+
     public MedicalManagerPersistenceHandler getMedicalManagerPersistenceHandler(){
         return medicalManagerPersistenceHandler;
     }
-    
+
     public DepartmentPersistenceHandler getDepartmentPersistenceHandler(){
         return departmentPersistenceHandler;
     }

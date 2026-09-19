@@ -11,7 +11,7 @@ import javax.swing.table.DefaultTableModel;
 public class DepartmentView extends javax.swing.JPanel {
     private DefaultTableModel model = new DefaultTableModel();
     private String columnName[] = {"Department", "Description"};
-    private DefaultTableModel doctors = new DefaultTableModel();
+    private DefaultTableModel doctor = new DefaultTableModel();
     private String columnDoctor[]= {"Name", "Specialization"};
     private int row = -1;
     
@@ -31,7 +31,7 @@ public class DepartmentView extends javax.swing.JPanel {
         
         model.setColumnIdentifiers(columnName);
         model.addRow(department);
-        doctors.setColumnIdentifiers(columnDoctor);
+        doctor.setColumnIdentifiers(columnDoctor);
         
         initComponents();
     }

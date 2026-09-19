@@ -1,6 +1,7 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
 import com.islandstudio.apcare.constant.view.ValidationHintType;
+import com.islandstudio.apcare.presentation.component.ResettableComponent;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -9,18 +10,21 @@ import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
-
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 
 import static com.islandstudio.apcare.presentation.component.shared.PasswordFieldComponent.MAX_CHAR_SIZE;
 
-public class ConfirmPasswordFieldComponent extends ValidatableFieldComponent<String> {
+public class ConfirmPasswordFieldComponent extends ValidatableFieldComponent<String> implements ResettableComponent {
     private PasswordFieldComponent passwordFieldComponent = null;
     private final JPasswordField confirmPasswordField;
 
     public ConfirmPasswordFieldComponent() {
-        this.confirmPasswordField = createPasswordField("Confirm Password", 280, 40);
+        this(280, 40);
+    }
+
+    public ConfirmPasswordFieldComponent(int width, int height) {
+        this.confirmPasswordField = createPasswordField("Confirm Password", width, height);
 
         AbstractDocument abstractDocument = (AbstractDocument) confirmPasswordField.getDocument();
 
@@ -38,6 +42,11 @@ public class ConfirmPasswordFieldComponent extends ValidatableFieldComponent<Str
 
             @Override
             public void replace(FilterBypass fb, int offset, int length, String incomingString, AttributeSet attrs) throws BadLocationException {
+                if (incomingString == null) {
+                    super.replace(fb, offset, length, null, attrs);
+                    return;
+                }
+
                 if (incomingString.isBlank()) return;
 
                 int currentStringLength = fb.getDocument().getLength();
@@ -112,7 +121,18 @@ public class ConfirmPasswordFieldComponent extends ValidatableFieldComponent<Str
     }
 
     @Override
+    public void setFieldValue(String value) {
+        confirmPasswordField.setText(value);
+    }
+
+    @Override
     public boolean isFieldValid() {
         return !getFieldValue().isBlank() && isHintEmpty();
+    }
+
+    @Override
+    public void resetComponent() {
+        confirmPasswordField.setText(null);
+        removeAllHint();
     }
 }
