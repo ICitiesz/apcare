@@ -9,6 +9,7 @@ import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.entity.domain.Payment;
 import com.islandstudio.apcare.entity.domain.User;
+import java.awt.HeadlessException;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.*;
@@ -30,7 +31,7 @@ public class PatientFeedback extends javax.swing.JPanel {
         
         model.setColumnIdentifiers(columnName);
         jTable1.setModel(model);
-        jTable1.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         btnSubmit.setEnabled(false);
         
@@ -239,7 +240,7 @@ public class PatientFeedback extends javax.swing.JPanel {
             
             clear();
             loadPaidPayments();
-        }catch (Exception e){
+        }catch (HeadlessException e){
             JOptionPane.showMessageDialog(this, "Submitted fail: " + e.getMessage());
         }
     }//GEN-LAST:event_btnSubmitActionPerformed

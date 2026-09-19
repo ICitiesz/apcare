@@ -37,11 +37,6 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
     public synchronized MedicalManager getByUserId(String userId) {
         List<User> allUsers = AppContext.getContext().getUserPersistenceHandler().getAll();
 
-        var s = getAll().stream()
-                .findFirst();
-
-        System.out.println();
-
         return getAll().stream()
                 .filter(medicalManager -> medicalManager.getUserId().equals(userId))
                 .findFirst()
@@ -86,14 +81,14 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
         return new MedicalManager(medicalManager, user);
     }
 
-    
+
     public synchronized MedicalManager getMedicalManagerByUserId(String userId) {
         return getAll().stream()
                 .filter(medicalManager -> medicalManager.getUserId().equals(userId))
                 .findFirst()
                 .orElse(null);
     }
-    
+
     @Override
     protected String getId(MedicalManager entity){
         return entity.getMedicalManagerId();
