@@ -1,3 +1,2 @@
-MGR001,Manager Robert,Male,robert@hospital.com,123334455,USR004
-MGR002,Manager Sarah,Female,sarah@hospital.com,123334466,USR005
-
+MGR00001,USR00004,FALSE
+MGR00002,USR00005,FALSE

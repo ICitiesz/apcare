@@ -7,6 +7,9 @@ import com.islandstudio.apcare.presentation.view.admin.AdminHomeView;
 import com.islandstudio.apcare.presentation.view.admin.DoctorManagementView;
 import com.islandstudio.apcare.presentation.view.admin.PatientManagementView;
 import com.islandstudio.apcare.presentation.view.admin.UserManagementView;
+import com.islandstudio.apcare.presentation.view.medicalmanager.DepartmentView;
+import com.islandstudio.apcare.presentation.view.medicalmanager.SatisticsView;
+import com.islandstudio.apcare.presentation.view.medicalmanager.ShiftRosterView;
 
 import javax.swing.*;
 import java.awt.*;
@@ -55,7 +58,6 @@ public class ContentDisplayComponent {
                 mainContentPanel.add(new PatientManagementView(mainPanelView), PanelView.PATIENT_MANAGEMENT_VIEW);
 
                 switchContentView(PanelView.ADMIN_HOME_VIEW); // Switch to your default view
-                break;
             }
 
             case DOCTOR -> {
@@ -67,9 +69,11 @@ public class ContentDisplayComponent {
             }
 
             case MEDICAL_MANAGER -> {
-                //mainContentPanel.add(new MMDepartmentView(), PanelView.MEDICAL_MANAGER_DEPARTMENT_VIEW);
+                mainContentPanel.add(new SatisticsView(), PanelView.STATISTICS_VIEW);
+                mainContentPanel.add(new DepartmentView(), PanelView.MEDICAL_MANAGER_DEPARTMENT_VIEW);
+                mainContentPanel.add(new ShiftRosterView(), PanelView.SHIFT_ROSTER_VIEW);
 
-                //switchContentView(PanelView.MEDICAL_MANAGER_DEPARTMENT_VIEW); // Switch to your default view
+                switchContentView(PanelView.STATISTICS_VIEW); // Switch to your default view
             }
         }
 

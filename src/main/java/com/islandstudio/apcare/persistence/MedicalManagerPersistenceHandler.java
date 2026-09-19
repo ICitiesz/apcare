@@ -35,11 +35,21 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
     }
 
     public synchronized MedicalManager getByUserId(String userId) {
+        List<User> allUsers = AppContext.getContext().getUserPersistenceHandler().getAll();
+
+        var s = getAll().stream()
+                .findFirst();
+
+        System.out.println();
+
         return getAll().stream()
                 .filter(medicalManager -> medicalManager.getUserId().equals(userId))
                 .findFirst()
                 .map(medicalManager -> {
-                    User user = AppContext.getContext().getUserPersistenceHandler().getById(medicalManager.getUserId());
+                    User user = allUsers.stream()
+                            .filter(u -> u.getUserId().equals(medicalManager.getUserId()))
+                            .findFirst()
+                            .orElse(null);
 
                     if (user == null) return null;
 

@@ -144,7 +144,7 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
                 );
 
                 navDrawerButtons.add(new NavigationDrawerButton("Medical Managers", "resources/icons/medical-kit-outline.svg")
-                        .onNavContentButtonPressed(ActionCommand.RENDER_MEDICAL_MANAGER_MANAGEMENT_VIEW, (_)
+                        .onNavContentButtonPressed(ActionCommand.RENDER_MEDICAL_MANAGER_DEPARTMENT_VIEW, (_)
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.MEDICAL_MANAGER_MANAGEMENT_VIEW))
                 );
 
@@ -170,10 +170,30 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
             }
 
             case MEDICAL_MANAGER -> {
-                 navDrawerButtons.add(new NavigationDrawerButton("Home", "resources/icons/home6-outline.svg")
+                navDrawerButtons.add(new NavigationDrawerButton("Home", "resources/icons/home6-outline.svg")
                         .onNavContentButtonPressed(ActionCommand.RENDER_ADMIN_HOME_VIEW, (_)
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.ADMIN_HOME_VIEW))
-                );               
+                );
+
+                navDrawerButtons.add(new NavigationDrawerButton("Statistics", "resources/icons/chart-square-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_STATISTICS_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.STATISTICS_VIEW)
+                        )
+                );
+
+                navDrawerButtons.add(new NavigationDrawerButton("Departments", "resources/icons/buildings-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_MEDICAL_MANAGER_DEPARTMENT_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.MEDICAL_MANAGER_DEPARTMENT_VIEW)
+                        )
+                );
+
+                navDrawerButtons.add(new NavigationDrawerButton("Shift Roster", "resources/icons/calendar-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_SHIFT_ROSTER_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.SHIFT_ROSTER_VIEW)
+                        )
+                );
+
+
                 break;
             }
         }

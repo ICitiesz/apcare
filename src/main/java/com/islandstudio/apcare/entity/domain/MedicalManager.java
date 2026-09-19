@@ -35,7 +35,7 @@ public class MedicalManager extends User {
     }
     
     // Text file structure
-    public MedicalManager(String userId, String medicalManagerId, Boolean isDeleted){
+    public MedicalManager(String medicalManagerId, String userId, Boolean isDeleted){
         super(userId,isDeleted);
         this.medicalManagerId = medicalManagerId;
         this.isDeleted = isDeleted;
@@ -45,16 +45,6 @@ public class MedicalManager extends User {
         super(user);
         this.medicalManagerId = medicalManager.getMedicalManagerId();
         this.isDeleted = medicalManager.isDeleted();
-    }
-
-    @Override
-    public boolean isDeleted() {
-        return isDeleted;
-    }
-
-    @Override
-    public void setDeleted(boolean deleted) {
-        this.isDeleted = deleted;
     }
     
     // Construct relation between two objects in persistenceHandler
