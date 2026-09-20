@@ -6,9 +6,11 @@ import com.islandstudio.apcare.persistence.AppointmentPersistenceHandler;
 import com.islandstudio.apcare.persistence.LabRequestPersistenceHandler;
 import com.islandstudio.apcare.persistence.LeavePersistenceHandler;
 import com.islandstudio.apcare.persistence.MedicalRecordPersistenceHandler;
+import com.islandstudio.apcare.persistence.MedicinePersistenceHandler;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.MedicalManagerPersistenceHandler;
 import com.islandstudio.apcare.persistence.PrescriptionPersistenceHandler;
+import com.islandstudio.apcare.persistence.PrescriptionDetailPersistenceHandler;
 import com.islandstudio.apcare.persistence.TestTypePersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
 
@@ -28,6 +30,8 @@ public final class AppContext {
     private final LeavePersistenceHandler leavePersistenceHandler;
     private final MedicalRecordPersistenceHandler medicalRecordPersistenceHandler;
     private final PrescriptionPersistenceHandler prescriptionPersistenceHandler;
+    private final PrescriptionDetailPersistenceHandler prescriptionDetailPersistenceHandler;
+    private final MedicinePersistenceHandler medicinePersistenceHandler;
     private final TestTypePersistenceHandler testTypePersistenceHandler;
 
     private final AuthenticationHandler authenticationHandler;
@@ -43,6 +47,8 @@ public final class AppContext {
         this.leavePersistenceHandler = new LeavePersistenceHandler(PersistenceFile.LEAVE.getPersistenceFile());
         this.medicalRecordPersistenceHandler = new MedicalRecordPersistenceHandler(PersistenceFile.MEDICAL_RECORD.getPersistenceFile());
         this.prescriptionPersistenceHandler = new PrescriptionPersistenceHandler(PersistenceFile.PRESCRIPTION.getPersistenceFile());
+        this.prescriptionDetailPersistenceHandler = new PrescriptionDetailPersistenceHandler(PersistenceFile.PRESCRIPTION_DETAIL.getPersistenceFile());
+        this.medicinePersistenceHandler = new MedicinePersistenceHandler(PersistenceFile.MEDICINE.getPersistenceFile());
         this.testTypePersistenceHandler = new TestTypePersistenceHandler(PersistenceFile.TEST_TYPE.getPersistenceFile());
 
         this.idCounterManager = new IdCounterManager(userPersistenceHandler, patientPersistenceHandler, doctorPersistenceHandler,medicalManagerPersistenceHandler);
@@ -105,6 +111,16 @@ public final class AppContext {
     public PrescriptionPersistenceHandler getPrescriptionPersistenceHandler()
     {
         return prescriptionPersistenceHandler;
+    }
+
+    public PrescriptionDetailPersistenceHandler getPrescriptionDetailPersistenceHandler()
+    {
+        return prescriptionDetailPersistenceHandler;
+    }
+
+    public MedicinePersistenceHandler getMedicinePersistenceHandler()
+    {
+        return medicinePersistenceHandler;
     }
 
     public TestTypePersistenceHandler getTestTypePersistenceHandler()

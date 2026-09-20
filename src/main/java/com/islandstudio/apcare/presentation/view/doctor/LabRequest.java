@@ -2,12 +2,12 @@ package com.islandstudio.apcare.presentation.view.doctor;
 
 import java.awt.BorderLayout;
 
-public class LeaveRequestView extends javax.swing.JPanel
+public class LabRequest extends javax.swing.JPanel
 {
-    public LeaveRequestView()
+    public LabRequest()
     {
         initComponents();
-        formBodyPanel.add(createInputRows("Leave Start Date", "Leave End Date", "Leave Type", "Leave Reason"), BorderLayout.CENTER);
+        formBodyPanel.add(createInputRows("Patient ID", "Medical Record ID", "Test Type ID", "Room ID", "Priority", "Reason"), BorderLayout.CENTER);
     }
 
     private javax.swing.JPanel createInputRows(String... fieldNames)
@@ -21,14 +21,14 @@ public class LeaveRequestView extends javax.swing.JPanel
     private void initComponents()
     {
         titleLabel = new javax.swing.JLabel(); descriptionLabel = new javax.swing.JLabel(); formBodyPanel = new javax.swing.JPanel(); submitButton = new javax.swing.JButton(); dashboardButton = new javax.swing.JButton();
-        titleLabel.setFont(new java.awt.Font("Segoe UI", 1, 28)); titleLabel.setText("Request Leave");
-        descriptionLabel.setText("Submit a leave request for medical manager review.");
-        formBodyPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Leave Request Details")); formBodyPanel.setLayout(new BorderLayout());
-        submitButton.setText("Submit Leave Request");
+        titleLabel.setFont(new java.awt.Font("Segoe UI", 1, 28)); titleLabel.setText("Issue Lab Request");
+        descriptionLabel.setText("Create a laboratory request for a patient medical record.");
+        formBodyPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Lab Request Details")); formBodyPanel.setLayout(new BorderLayout());
+        submitButton.setText("Submit Lab Request");
         dashboardButton.setVisible(false);
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this); setLayout(layout);
         layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(40, 40, 40).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addComponent(titleLabel).addComponent(descriptionLabel).addComponent(formBodyPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE).addGroup(layout.createSequentialGroup().addComponent(dashboardButton).addGap(18, 18, 18).addComponent(submitButton))).addContainerGap(100, Short.MAX_VALUE)));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(35, 35, 35).addComponent(titleLabel).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(descriptionLabel).addGap(25, 25, 25).addComponent(formBodyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE).addGap(20, 20, 20).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(dashboardButton).addComponent(submitButton)).addContainerGap(120, Short.MAX_VALUE)));
+        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(35, 35, 35).addComponent(titleLabel).addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED).addComponent(descriptionLabel).addGap(25, 25, 25).addComponent(formBodyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE).addGap(20, 20, 20).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE).addComponent(dashboardButton).addComponent(submitButton)).addContainerGap(60, Short.MAX_VALUE)));
     }// </editor-fold>//GEN-END:initComponents
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

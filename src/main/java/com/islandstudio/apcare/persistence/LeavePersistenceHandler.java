@@ -46,7 +46,7 @@ public final class LeavePersistenceHandler extends BasePersistenceHandler<Leave>
                 getValueFromString(dataRow[3]), // leaveType
                 getValueFromString(dataRow[4]), // leaveReason
                 getValueFromString(dataRow[5]), // leaveStatus
-                getValueFromString(dataRow[6]), // managerId
+                getValueFromString(dataRow[6]), // medicalManagerId
                 getValueFromString(dataRow[7]) // doctorId
         );
         leave.setDeleted(getValueFromString(dataRow[8], false, Boolean::parseBoolean)); // isDeleted
@@ -64,7 +64,7 @@ public final class LeavePersistenceHandler extends BasePersistenceHandler<Leave>
                 getValueAsString(entity.getLeaveType()),
                 getValueAsString(entity.getLeaveReason()),
                 getValueAsString(entity.getLeaveStatus()),
-                getValueAsString(entity.getManagerId()),
+                getValueAsString(entity.getMedicalManagerId()),
                 getValueAsString(entity.getDoctorId()),
                 getValueAsString(entity.isDeleted())
         );

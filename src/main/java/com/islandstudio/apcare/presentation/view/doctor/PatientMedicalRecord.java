@@ -1,8 +1,8 @@
 package com.islandstudio.apcare.presentation.view.doctor;
 
-public class PatientMedicalRecordView extends javax.swing.JPanel
+public class PatientMedicalRecord extends javax.swing.JPanel
 {
-    public PatientMedicalRecordView()
+    public PatientMedicalRecord()
     {
         initComponents();
     }

@@ -20,12 +20,12 @@ public class Leave implements SoftDeletable
     private String leaveStatus;
 
     /* Foreign keys */
-    private final String managerId;
+    private final String medicalManagerId;
     private final String doctorId;
     private boolean isDeleted;
 
     public Leave(String leaveId, LocalDate startDate, LocalDate endDate, String leaveType,
-                 String leaveReason, String leaveStatus, String managerId, String doctorId) 
+                 String leaveReason, String leaveStatus, String medicalManagerId, String doctorId) 
     {
         this.leaveId = leaveId;
         this.startDate = startDate;
@@ -33,7 +33,7 @@ public class Leave implements SoftDeletable
         this.leaveType = leaveType;
         this.leaveReason = leaveReason;
         this.leaveStatus = leaveStatus;
-        this.managerId = managerId;
+        this.medicalManagerId = medicalManagerId;
         this.doctorId = doctorId;
         this.isDeleted = false;
     }
@@ -68,9 +68,9 @@ public class Leave implements SoftDeletable
         return leaveStatus;
     }
 
-    public String getManagerId()
+    public String getMedicalManagerId()
     {
-        return managerId;
+        return medicalManagerId;
     }
 
     public String getDoctorId()

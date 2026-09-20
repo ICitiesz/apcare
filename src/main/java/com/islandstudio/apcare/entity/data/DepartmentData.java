@@ -11,16 +11,16 @@ public final class DepartmentData {
     private String description;
 
     /* Foreign Key */
-    private String managerId; // Nullable
+    private String medicalManagerId; // Nullable
 
     /* Foreign Object */
     private MedicalManagerData medicalManagerData;
 
-    public DepartmentData(String departmentId, String name, String description, String managerId) {
+    public DepartmentData(String departmentId, String name, String description, String medicalManagerId) {
         this.departmentId = departmentId;
         this.name = name;
         this.description = description;
-        this.managerId = managerId;
+        this.medicalManagerId = medicalManagerId;
     }
 
     public String getDepartmentId() {
@@ -47,12 +47,12 @@ public final class DepartmentData {
         this.description = description;
     }
 
-    public String getManagerId() {
-        return managerId;
+    public String getMedicalManagerId() {
+        return medicalManagerId;
     }
 
-    public void setManagerId(String managerId) {
-        this.managerId = managerId;
+    public void setMedicalManagerId(String medicalManagerId) {
+        this.medicalManagerId = medicalManagerId;
     }
 
     public MedicalManagerData getManagerData() {
@@ -85,7 +85,7 @@ public final class DepartmentData {
                     getValueAsString(dataEntity.departmentId),
                     getValueAsString(dataEntity.name),
                     getValueAsString(dataEntity.description),
-                    getValueAsString(dataEntity.managerId)
+                    getValueAsString(dataEntity.medicalManagerId)
             );
         }
 

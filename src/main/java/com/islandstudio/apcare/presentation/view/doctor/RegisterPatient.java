@@ -1,8 +1,8 @@
 package com.islandstudio.apcare.presentation.view.doctor;
 
-public class RegisterPatientView extends javax.swing.JPanel
+public class RegisterPatient extends javax.swing.JPanel
 {
-    public RegisterPatientView()
+    public RegisterPatient()
     {
         initComponents();
     }

@@ -16,6 +16,8 @@ public enum PersistenceFile {
     LEAVE(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "leave.txt")),
     MEDICAL_RECORD(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "medical_record.txt")),
     PRESCRIPTION(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "prescription.txt")),
+    PRESCRIPTION_DETAIL(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "prescription_detail.txt")),
+    MEDICINE(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "medicine.txt")),
     TEST_TYPE(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "test_type.txt"))
     ;
 
@@ -34,6 +36,10 @@ public enum PersistenceFile {
             if (persistenceFile.getPersistenceFile().exists()) continue;
 
             try {
+                File parentDirectory = persistenceFile.getPersistenceFile().getParentFile();
+                if (parentDirectory != null && !parentDirectory.exists()) {
+                    parentDirectory.mkdirs();
+                }
                 persistenceFile.getPersistenceFile().createNewFile();
             } catch (IOException e) {
                 System.out.println("There was a error while creating the persistence file");

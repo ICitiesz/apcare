@@ -9,7 +9,7 @@ public class Doctor extends User implements SoftDeletable
     private double baseConsultationRate;
     private String qualification;
     private String departmentId;
-    private String managerId;
+    private String medicalManagerId;
 
     private boolean isDeleted;
 
@@ -22,7 +22,7 @@ public class Doctor extends User implements SoftDeletable
 
     public Doctor(String doctorId, String specialization, double baseConsultationRate,
                   String qualification, String userId, String departmentId,
-                  String managerId, boolean isDeleted)
+                  String medicalManagerId, boolean isDeleted)
     {
         super(userId);
 
@@ -31,12 +31,12 @@ public class Doctor extends User implements SoftDeletable
         this.baseConsultationRate = baseConsultationRate;
         this.qualification = qualification;
         this.departmentId = departmentId;
-        this.managerId = managerId;
+        this.medicalManagerId = medicalManagerId;
         this.isDeleted = isDeleted;
     }
 
     public Doctor(String doctorId, String specialization, double baseConsultationRate,
-                  String qualification, String departmentId, String managerId,
+                  String qualification, String departmentId, String medicalManagerId,
                   User user, boolean isDeleted)
     {
         super(user);
@@ -46,7 +46,7 @@ public class Doctor extends User implements SoftDeletable
         this.baseConsultationRate = baseConsultationRate;
         this.qualification = qualification;
         this.departmentId = departmentId;
-        this.managerId = managerId;
+        this.medicalManagerId = medicalManagerId;
         this.isDeleted = isDeleted;
     }
 
@@ -59,7 +59,7 @@ public class Doctor extends User implements SoftDeletable
         this.baseConsultationRate = doctor.baseConsultationRate;
         this.qualification = doctor.qualification;
         this.departmentId = doctor.departmentId;
-        this.managerId = doctor.managerId;
+        this.medicalManagerId = doctor.medicalManagerId;
         this.isDeleted = doctor.isDeleted;
     }
 
@@ -125,13 +125,13 @@ public class Doctor extends User implements SoftDeletable
         this.departmentId = departmentId;
     }
 
-    public String getManagerId()
+    public String getMedicalManagerId()
     {
-        return managerId;
+        return medicalManagerId;
     }
 
-    public void setManagerId(String managerId)
+    public void setMedicalManagerId(String medicalManagerId)
     {
-        this.managerId = managerId;
+        this.medicalManagerId = medicalManagerId;
     }
 }
