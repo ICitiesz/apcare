@@ -46,7 +46,13 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
 
     public UserManagementView(MainPanel mainPanel) {
         this.mainPanel = mainPanel;
-        this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Users", () -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW));
+        this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Users", () -> {
+            int value = JOptionPane.showConfirmDialog(mainPanel, "Are you sure you want to leave this page? Unsaved changes will be lost.", "Back to User Management", JOptionPane.YES_NO_OPTION);
+
+            if (value == JOptionPane.NO_OPTION) return;
+
+            mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW);
+        });
 
         initComponents();
         configureCustomComponent();
@@ -71,12 +77,18 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         navSectionDisplayPanel.add(navigationSectionComponent);
 
         userSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search User");
+        userSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
         userAddBtn.setIcon(userAddBtnIcon);
+        userAddBtn.setForeground(ColorPalette.POWER_SKY);
+        userAddBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        userAddBtn.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        userTabHeading.setForeground(ColorPalette.POWER_SKY);
+        userTabDesc.setForeground(ColorPalette.POWER_SKY);
         setBackground(ColorPalette.DARK_NAVY_BLUE);
 
         userTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
-        searchUserPanel.setBackground(new Color(255, 0, 242));
-        userListContentPanel.setBackground(new Color(253, 253, 253));
+        userListContentPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        userListContentPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
         configureUserListTable();
         configureUserStatisticPanel();
@@ -129,17 +141,25 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         totalMedicalManagerCountPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
         totalPatientCountPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
 
-        totalUserCountPanel.setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
-        totalUserCountLabel.setForeground(ColorPalette.LIGHTER_FOREST_GRAPHITE);
-        totalUserCount.setForeground(ColorPalette.LIGHTER_FOREST_GRAPHITE);
+        totalUserCountPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        totalUserCountLabel.setForeground(ColorPalette.POWER_SKY);
+        totalUserCount.setForeground(ColorPalette.POWER_SKY);
 
-        totalAdminCountPanel.setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
+        totalAdminCountPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        totalAdminCountLabel.setForeground(ColorPalette.POWER_SKY);
+        totalAdminCount.setForeground(ColorPalette.POWER_SKY);
 
-        totalDoctorCountPanel.setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
+        totalDoctorCountPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        totalDoctorCountLabel.setForeground(ColorPalette.POWER_SKY);
+        totalDoctorCount.setForeground(ColorPalette.POWER_SKY);
 
-        totalMedicalManagerCountPanel.setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
+        totalMedicalManagerCountPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        totalMedicalManagerCountLabel.setForeground(ColorPalette.POWER_SKY);
+        totalMedicalManagerCount.setForeground(ColorPalette.POWER_SKY);
 
-        totalPatientCountPanel.setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
+        totalPatientCountPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        totalPatientCountLabel.setForeground(ColorPalette.POWER_SKY);
+        totalPatientCount.setForeground(ColorPalette.POWER_SKY);
 
         totalUserCountLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
         totalUserCount.setFont(FontManager.getGoogleSansSemiBold().deriveFont(22f));
@@ -171,6 +191,8 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
         userListTable.getTableHeader().setPreferredSize(userListTableHeaderPrefSize);
         userListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        userListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
+        userListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
     }
 
     private void updateUserListTable(String searchQuery) {
@@ -259,7 +281,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
                 .addGroup(userTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userTabDesc)
                     .addComponent(userTabHeading, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(571, Short.MAX_VALUE))
             .addGroup(userTabTitlePanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -347,6 +369,8 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
 
         userStatisticPanel.add(totalPatientCountPanel);
 
+        searchUserPanel.setOpaque(false);
+
         userSearchField.setToolTipText("Search");
         userSearchField.addActionListener(this::userSearchFieldActionPerformed);
 
@@ -363,15 +387,15 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
                 .addComponent(userSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(userAddBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGap(17, 17, 17))
         );
         searchUserPanelLayout.setVerticalGroup(
             searchUserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(searchUserPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(searchUserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(userAddBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(userSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(searchUserPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(userSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(userAddBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -410,15 +434,23 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userListContentPanel.setLayout(userListContentPanelLayout);
         userListContentPanelLayout.setHorizontalGroup(
             userListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(userListScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 872, Short.MAX_VALUE)
-            .addComponent(searchUserPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(userListContentPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(searchUserPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, userListContentPanelLayout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(userListScrollPane)
+                .addGap(17, 17, 17))
         );
         userListContentPanelLayout.setVerticalGroup(
             userListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userListContentPanelLayout.createSequentialGroup()
+                .addContainerGap()
                 .addComponent(searchUserPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(userListScrollPane))
+                .addComponent(userListScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 402, Short.MAX_VALUE)
+                .addGap(15, 15, 15))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -428,10 +460,12 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
             .addComponent(userTabTitlePanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(userStatisticPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                    .addComponent(userListContentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(userStatisticPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                 .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(userListContentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(30, 30, 30))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -441,7 +475,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
                 .addComponent(userStatisticPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(userListContentPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addGap(14, 14, 14))
         );
     }// </editor-fold>//GEN-END:initComponents
 

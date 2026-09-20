@@ -11,7 +11,7 @@ public class Doctor extends User implements SoftDeletable {
 
     private boolean isDeleted;
 
-    public Doctor(String doctorId, String specialization, double baseConsultationRate, String qualification, String userId, String medicalManagerId, boolean isDeleted) {
+    public Doctor(String doctorId, String specialization, double baseConsultationRate, String qualification, String medicalManagerId, String userId, boolean isDeleted) {
         super(userId);
 
         this.doctorId = doctorId;

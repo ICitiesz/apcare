@@ -4,10 +4,11 @@
  */
 package com.islandstudio.apcare.presentation.component.navigation;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.*;
+import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.presentation.MainFrame;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
@@ -17,6 +18,9 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
 
 /**
  *
@@ -61,17 +65,22 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
     public void configureCustomComponent() {
         setBorder(BorderFactory.createMatteBorder(0, 0, 0, 0, Color.BLACK));
 
-        navBrandPanel.setBackground(Color.RED);
-        navDrawerPanel.setBackground(ColorPalette.FOREST_GRAPHITE);
+        navBrandPanel.setBackground(ColorPalette.COSMIC_NAVY);
+        navDrawerPanel.setBackground(ColorPalette.COSMIC_NAVY);
         navContentScrollPane.getViewport().setOpaque(false);
 
-        userFullNameField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
-        userFullNameField.setIcon(new FlatSVGIcon("resources/icons/profile-circle-filled.svg", 40, 40));
-        userFullNameField.setIconTextGap(20);
-        userFullNameField.setForeground(ColorPalette.ACID_MINT);
-        userFullNameField.setBorder(BorderFactory.createEmptyBorder(0, 7, 0,0));
+        userFullNameField.setFont(FontManager.getGoogleSansSemiBold().deriveFont(15f));
+        userRoleLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
 
-        logoutButton.setForeground(ColorPalette.ACID_MINT);
+        profileIconLabel.setIcon(new FlatSVGIcon("resources/icons/profile-circle-filled.svg", 50, 50));
+        profileIconLabel.setForeground(ColorPalette.PASTEL_VIOLET);
+        userRoleLabel.setForeground(ColorPalette.PASTEL_VIOLET);
+        userRoleLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 8,0));
+        userFullNameField.setIconTextGap(20);
+        userFullNameField.setForeground(ColorPalette.PASTEL_VIOLET);
+        userFullNameField.setBorder(BorderFactory.createEmptyBorder(8, 0, 0,0));
+
+        logoutButton.setForeground(ColorPalette.PASTEL_VIOLET);
 
         navDrawerToggleBtn.onToggle(this::toggleNavDrawer);
         mainPanel.getNavMenuOptionBar().setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
@@ -79,11 +88,12 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
         navContentPanel.setPreferredSize(new Dimension(COLLAPSED_WIDTH - 6, mainPanel.getMainLayeredPane().getHeight()));
 
         /* Configure brand label */
-        navBrandLabel.setIcon(new FlatSVGIcon("resources/icons/hospital.svg", 38, 38));
-        navBrandLabel.setBorder(BorderFactory.createEmptyBorder(10, 5, 0, 30));
-        navBrandLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(30f));
+        navBrandLabel.setIcon(new ImageIcon(Objects.requireNonNull(this.getClass().getClassLoader().getResource("resources/icons/brand_logo.png"))));
+        navBrandLabel.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 30));
+        navBrandLabel.setForeground(ColorPalette.POWER_SKY);
+        navBrandLabel.setFont(FontManager.getGendyRegular().deriveFont(36f));
         navBrandLabel.setHorizontalAlignment(SwingConstants.LEFT);
-        navBrandLabel.setIconTextGap(20);
+        navBrandLabel.setIconTextGap(30);
 
         /* Configure nav shade properties */
         navShadedPanel.setBackground(new Color(0, 0, 0, 128));
@@ -96,6 +106,42 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
                 toggleNavDrawer();
             }
         });
+
+        userProfilePanel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_PROFILE_VIEW);
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                userProfilePanel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+                highlightUserProfile(true);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                userProfilePanel.setCursor(Cursor.getDefaultCursor());
+                highlightUserProfile(false);
+            }
+        });
+    }
+
+    private void highlightUserProfile(boolean highlight) {
+        Map<String, Object> userProfileStyleMap = new HashMap<>(Map.ofEntries(
+                Map.entry("background", ColorPalette.LIGHT_COSMIC_NAVY),
+                Map.entry("arc", 15)
+        ));
+
+        if (!highlight) {
+            userProfileStyleMap.remove("background");
+            userProfileStyleMap.put("background", ColorPalette.COSMIC_NAVY);
+        }
+
+        userProfilePanel.putClientProperty(FlatClientProperties.STYLE, userProfileStyleMap);
+
+        userProfilePanel.revalidate();
+        userProfilePanel.repaint();
     }
 
     private void toggleNavDrawer() {
@@ -109,6 +155,8 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
             navDrawerPanel.setBounds(0, 0, COLLAPSED_WIDTH,  mainLayeredPaneHeight);
             navDrawerPanel.setPreferredSize(new Dimension(COLLAPSED_WIDTH, mainLayeredPaneHeight));
             navContentPanel.setPreferredSize(new Dimension(COLLAPSED_WIDTH - 6, navContentPanel.getHeight()));
+            userProfileSectionPanel.setPreferredSize(new Dimension(COLLAPSED_WIDTH - 6, userProfilePanel.getHeight()));
+            userProfileSubPanel.setVisible(false);
             navShadedPanel.setVisible(false);
         } else {
             isNavDrawerToggle = true;
@@ -117,6 +165,8 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
             navDrawerPanel.setBounds(0, 0, mainLayeredPaneWidth, mainLayeredPaneHeight);
             navDrawerPanel.setPreferredSize(new Dimension(EXPANDED_WIDTH, mainLayeredPaneHeight));
             navContentPanel.setPreferredSize(new Dimension(EXPANDED_WIDTH - 6, navContentPanel.getHeight()));
+            userProfileSectionPanel.setPreferredSize(new Dimension(EXPANDED_WIDTH - 6, userProfilePanel.getHeight()));
+            userProfileSubPanel.setVisible(true);
             navShadedPanel.setVisible(true);
         }
 
@@ -124,8 +174,9 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
         repaint();
     }
 
-    public void updateProfileSectionName() {
+    public void updateProfileSectionDetail() {
         userFullNameField.setText(UserContext.getInstance().getCurrentActiveUser().getFullName());
+        userRoleLabel.setText(UserContext.getInstance().getCurrentActiveUser().getRole().toString());
     }
 
     public void registerNavigation(Role role) {
@@ -222,7 +273,10 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
         navContentPanel = new javax.swing.JPanel();
         userProfileSectionPanel = new javax.swing.JPanel();
         userProfilePanel = new javax.swing.JPanel();
+        profileIconLabel = new javax.swing.JLabel();
+        userProfileSubPanel = new javax.swing.JPanel();
         userFullNameField = new javax.swing.JLabel();
+        userRoleLabel = new javax.swing.JLabel();
         logoutButton = new com.islandstudio.apcare.presentation.component.auth.LogoutButton(mainFrame);
         navShadedPanel = new javax.swing.JPanel();
 
@@ -237,6 +291,7 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
         navBrandPanel.setMinimumSize(new java.awt.Dimension(0, 60));
         navBrandPanel.setPreferredSize(new java.awt.Dimension(50, 60));
 
+        navBrandLabel.setBackground(new java.awt.Color(204, 204, 204));
         navBrandLabel.setText("APCare");
 
         javax.swing.GroupLayout navBrandPanelLayout = new javax.swing.GroupLayout(navBrandPanel);
@@ -278,10 +333,27 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
 
         userProfilePanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
         userProfilePanel.setOpaque(false);
-        userProfilePanel.setLayout(new java.awt.BorderLayout());
+        userProfilePanel.setLayout(new javax.swing.BoxLayout(userProfilePanel, javax.swing.BoxLayout.LINE_AXIS));
 
+        profileIconLabel.setBackground(new java.awt.Color(0, 0, 0));
+        profileIconLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        profileIconLabel.setMaximumSize(new java.awt.Dimension(55, 55));
+        profileIconLabel.setMinimumSize(new java.awt.Dimension(55, 55));
+        profileIconLabel.setPreferredSize(new java.awt.Dimension(55, 55));
+        userProfilePanel.add(profileIconLabel);
+
+        userProfileSubPanel.setOpaque(false);
+        userProfileSubPanel.setLayout(new java.awt.BorderLayout());
+
+        userFullNameField.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         userFullNameField.setText("John Doe");
-        userProfilePanel.add(userFullNameField, java.awt.BorderLayout.CENTER);
+        userProfileSubPanel.add(userFullNameField, java.awt.BorderLayout.PAGE_START);
+
+        userRoleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        userRoleLabel.setText("Admin");
+        userProfileSubPanel.add(userRoleLabel, java.awt.BorderLayout.PAGE_END);
+
+        userProfilePanel.add(userProfileSubPanel);
 
         userProfileSectionPanel.add(userProfilePanel);
         userProfileSectionPanel.add(logoutButton);
@@ -314,8 +386,11 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
     private javax.swing.JScrollPane navContentScrollPane;
     private javax.swing.JPanel navDrawerPanel;
     private javax.swing.JPanel navShadedPanel;
+    private javax.swing.JLabel profileIconLabel;
     private javax.swing.JLabel userFullNameField;
     private javax.swing.JPanel userProfilePanel;
     private javax.swing.JPanel userProfileSectionPanel;
+    private javax.swing.JPanel userProfileSubPanel;
+    private javax.swing.JLabel userRoleLabel;
     // End of variables declaration//GEN-END:variables
 }

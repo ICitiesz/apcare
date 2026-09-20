@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 
@@ -57,6 +58,8 @@ public class ConfirmPasswordFieldComponent extends ValidatableFieldComponent<Str
                 }
             }
         });
+
+        confirmPasswordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true");
 
         confirmPasswordField.getDocument().addDocumentListener(new DocumentListener() {
             @Override

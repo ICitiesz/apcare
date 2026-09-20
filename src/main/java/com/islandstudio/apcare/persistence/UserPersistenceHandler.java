@@ -4,6 +4,7 @@ import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.result.UserResult;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
@@ -14,7 +15,7 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
         super(persistenceFile);
     }
 
-    public synchronized User createUser(
+    public synchronized UserResult.CreateUserResult createUser(
             String fullName,
             String nationalId,
             Gender gender,
@@ -33,11 +34,11 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
                 .anyMatch(user -> user.getNationalId().equals(nationalId));
 
         if (isExistByEmail) {
-            throw new IllegalArgumentException("User already exist with the given email");
+            return new UserResult.CreateUserResult.UserAlreadyExistByEmail("User already exist with the given email!");
         }
 
         if (isExistByNationalId) {
-            throw new IllegalArgumentException("User already exist with the given national Id");
+            return new UserResult.CreateUserResult.UserAlreadyExistByNationalId("User already exist with the given national Id!");
         }
 
         String userId = AppContext.getContext().getIdCounterManager().getNextSequenceUserId();
@@ -57,7 +58,7 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
 
         save(user, false);
 
-        return user;
+        return new UserResult.CreateUserResult.Success(user);
     }
 
     public synchronized User getUserByEmail(String email) {
@@ -92,11 +93,11 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
                 getValueFromString(dataRow[0]), // userId
                 getValueFromString(dataRow[1]), // fullName
                 getValueFromString(dataRow[2]), // nationalId
-                getValueFromString(dataRow[3], null, Gender::valueOf), // gender
+                getValueFromString(dataRow[3], null, value -> Gender.valueOf(value.replace(' ', '_').toUpperCase())), // gender
                 getValueFromString(dataRow[4]), // contactNum
                 getValueFromString(dataRow[5]), // email
                 getValueFromString(dataRow[6]), // password
-                getValueFromString(dataRow[7], null, Role::valueOf), // role
+                getValueFromString(dataRow[7], null, value -> Role.valueOf(value.replace(' ', '_').toUpperCase())), // role
                 getValueFromString(dataRow[8], false, Boolean::parseBoolean), // isActive
                 getValueFromString(dataRow[9], false, Boolean::parseBoolean)
         );

@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 import com.islandstudio.apcare.utils.DataUtil;
@@ -62,6 +63,8 @@ public class PasswordFieldComponent extends ValidatableFieldComponent<String> im
             }
         });
 
+        passwordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true");
+
         passwordField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) {
@@ -109,7 +112,7 @@ public class PasswordFieldComponent extends ValidatableFieldComponent<String> im
         String password = getFieldValue();
 
         if (password.isBlank()) {
-            addHint(ValidationHintType.EMPTY_VALUE, "Password required");
+            addHint(ValidationHintType.EMPTY_VALUE, "Password is required");
         } else {
             removeHint(ValidationHintType.EMPTY_VALUE);
         }
