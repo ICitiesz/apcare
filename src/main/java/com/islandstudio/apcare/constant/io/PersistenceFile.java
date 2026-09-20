@@ -13,7 +13,9 @@ public enum PersistenceFile {
     FEEDBACK(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "feedback.txt")),
     DEPARTMENT(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "department.txt")),
     PAYMENT(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(),"payment.txt")),
-    ROSTER(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "roster.txt"))
+    ROSTER(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "roster.txt")),
+    ROOM(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "room.txt")),
+    INSURANCE_COMPANY(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "insurance_company.txt"))
     ;
 
     private final File persistenceFile;

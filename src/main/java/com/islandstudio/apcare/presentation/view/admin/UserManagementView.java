@@ -82,6 +82,8 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userAddBtn.setForeground(ColorPalette.POWER_SKY);
         userAddBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         userAddBtn.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        userTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
+        userTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
         userTabHeading.setForeground(ColorPalette.POWER_SKY);
         userTabDesc.setForeground(ColorPalette.POWER_SKY);
         setBackground(ColorPalette.DARK_NAVY_BLUE);
@@ -277,11 +279,11 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userTabTitlePanelLayout.setHorizontalGroup(
             userTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userTabTitlePanelLayout.createSequentialGroup()
-                .addGap(26, 26, 26)
+                .addGap(30, 30, 30)
                 .addGroup(userTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userTabDesc)
                     .addComponent(userTabHeading, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(571, Short.MAX_VALUE))
+                .addContainerGap(567, Short.MAX_VALUE))
             .addGroup(userTabTitlePanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -372,7 +374,6 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         searchUserPanel.setOpaque(false);
 
         userSearchField.setToolTipText("Search");
-        userSearchField.addActionListener(this::userSearchFieldActionPerformed);
 
         userAddBtn.setText("Add User");
         userAddBtn.setIconTextGap(8);
@@ -478,10 +479,6 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
                 .addGap(14, 14, 14))
         );
     }// </editor-fold>//GEN-END:initComponents
-
-    private void userSearchFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_userSearchFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_userSearchFieldActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

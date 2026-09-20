@@ -9,4 +9,16 @@ public interface UserResult {
         record UserAlreadyExistByNationalId(String message) implements CreateUserResult {}
         record Error(String errorMessage) implements CreateUserResult {}
     }
+
+    sealed interface UpdateUserResult {
+        record Success(User user) implements UpdateUserResult {}
+        record UserNotFound(String message) implements UpdateUserResult {}
+        record Error(String errorMessage) implements UpdateUserResult {}
+    }
+
+    sealed interface DeleteUserResult {
+        record Success(String userId) implements DeleteUserResult {}
+        record UserNotFound(String message) implements DeleteUserResult {}
+        record Error(String errorMessage) implements DeleteUserResult {}
+    }
 }

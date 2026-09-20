@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 
@@ -21,6 +22,8 @@ public class NationalIdFieldComponent extends ValidatableFieldComponent<String> 
 
     public NationalIdFieldComponent(int width, int height) {
         this.nationalIdField = createTextField("National ID (IC)", width, height);
+
+        nationalIdField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
 
         AbstractDocument abstractDocument = (AbstractDocument) nationalIdField.getDocument();
 

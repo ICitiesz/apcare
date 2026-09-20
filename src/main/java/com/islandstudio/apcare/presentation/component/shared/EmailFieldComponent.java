@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 import com.islandstudio.apcare.utils.DataUtil;
@@ -27,6 +28,8 @@ public class EmailFieldComponent extends ValidatableFieldComponent<String> imple
 
     public EmailFieldComponent(int width, int height) {
         this.emailField = createTextField("Email", width, height);
+
+        emailField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
 
         AbstractDocument abstractDocument = (AbstractDocument) emailField.getDocument();
 

@@ -4,8 +4,10 @@
  */
 package com.islandstudio.apcare.presentation.view.admin;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
+import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.core.AppContext;
@@ -20,6 +22,7 @@ import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldCom
 import com.islandstudio.apcare.result.UserResult;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
@@ -59,6 +62,17 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
         navSectionDisplayPanel.add(navigationSectionComponent);
         emailFieldComponent.setRoleComboBoxFieldComponent(roleComboBoxFieldComponent);
         addUserButton.setFont(FontManager.getGoogleSansMedium().deriveFont(15f));
+
+        userCreationTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
+        userCreationTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
+        userCreationTabHeading.setForeground(ColorPalette.POWER_SKY);
+        userCreationTabDesc.setForeground(ColorPalette.POWER_SKY);
+        userCreationTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
+
+        userInformationPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        userInformationPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
+
+        setBackground(ColorPalette.DARK_NAVY_BLUE);
 
         addComponentListener(new ComponentAdapter() {
             @Override
@@ -115,17 +129,15 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
             switch (result) {
                 case UserResult.CreateUserResult.Success(User user) -> {
                     switch (user.getRole()) {
-                        case ADMIN -> {
-                            JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Admin created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
-                        }
+                        case ADMIN -> JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Admin created successfully!", "User Creation Success", JOptionPane.INFORMATION_MESSAGE);
 
                         case MEDICAL_MANAGER -> {
                             MedicalManager medicalManager = AppContext.getContext().getMedicalManagerPersistenceHandler().createMedicalManager(user.getUserId());
 
                             if (medicalManager != null) {
-                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Medical Manager created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Medical Manager created successfully!", "User Creation Success", JOptionPane.INFORMATION_MESSAGE);
                             } else {
-                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Error while creating Medical Manager!", "Error", JOptionPane.ERROR_MESSAGE);
+                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Error while creating Medical Manager!", "User Creation Error", JOptionPane.ERROR_MESSAGE);
                             }
                         }
 
@@ -138,9 +150,9 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
                             );
 
                             if (doctor != null) {
-                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Doctor created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Doctor created successfully!", "User Creation Success", JOptionPane.INFORMATION_MESSAGE);
                             } else {
-                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Error while creating Doctor!", "Error", JOptionPane.ERROR_MESSAGE);
+                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Error while creating Doctor!", "User Creation Error", JOptionPane.ERROR_MESSAGE);
                             }
                         }
 
@@ -148,9 +160,9 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
                             Patient patient = AppContext.getContext().getPatientPersistenceHandler().createPatient(user.getUserId(), null);
 
                             if (patient != null) {
-                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Patient created successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Patient created successfully!", "User Creation Success", JOptionPane.INFORMATION_MESSAGE);
                             } else {
-                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Error while creating Patient!", "Error", JOptionPane.ERROR_MESSAGE);
+                                JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Error while creating Patient!", "User Creation Error", JOptionPane.ERROR_MESSAGE);
                             }
                         }
                     }
@@ -194,7 +206,7 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
         jPanel1 = new javax.swing.JPanel();
         isActiveCheckbox = new javax.swing.JCheckBox();
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 15), new java.awt.Dimension(0, 15), new java.awt.Dimension(32767, 15));
-        addUserButton = new com.islandstudio.apcare.presentation.component.admin.AddUserButton(mainPanel.getMainFrame());
+        addUserButton = new com.islandstudio.apcare.presentation.component.admin.AddUserButton(mainPanel);
 
         navSectionDisplayPanel.setOpaque(false);
         navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
@@ -211,11 +223,11 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
         userCreationTabTitlePanelLayout.setHorizontalGroup(
             userCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userCreationTabTitlePanelLayout.createSequentialGroup()
-                .addGap(26, 26, 26)
+                .addGap(30, 30, 30)
                 .addGroup(userCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userCreationTabDesc)
                     .addComponent(userCreationTabHeading))
-                .addContainerGap(746, Short.MAX_VALUE))
+                .addContainerGap(742, Short.MAX_VALUE))
             .addGroup(userCreationTabTitlePanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -233,6 +245,8 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        userInformationPanelContainer.setOpaque(false);
+
         fullNameFieldComponent.setMaximumSize(new java.awt.Dimension(300, 40));
         fullNameFieldComponent.setMinimumSize(new java.awt.Dimension(300, 40));
         fullNameFieldComponent.setPreferredSize(new java.awt.Dimension(300, 42));
@@ -241,6 +255,7 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
         passwordFieldComponent.setMinimumSize(new java.awt.Dimension(300, 40));
         passwordFieldComponent.setPreferredSize(new java.awt.Dimension(300, 42));
 
+        jPanel1.setOpaque(false);
         jPanel1.setLayout(new javax.swing.BoxLayout(jPanel1, javax.swing.BoxLayout.PAGE_AXIS));
 
         isActiveCheckbox.setText("Activate Account");
@@ -260,8 +275,8 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
         userInformationPanelLayout.setHorizontalGroup(
             userInformationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userInformationPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(userInformationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                .addGap(25, 25, 25)
+                .addGroup(userInformationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(userInformationPanelLayout.createSequentialGroup()
                         .addGroup(userInformationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -275,12 +290,12 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
                             .addComponent(confirmPasswordFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(roleComboBoxFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(nationalIdFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(303, Short.MAX_VALUE))
+                .addGap(25, 25, 25))
         );
         userInformationPanelLayout.setVerticalGroup(
             userInformationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userInformationPanelLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(25, 25, 25)
                 .addGroup(userInformationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(nationalIdFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(fullNameFieldComponent, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -298,27 +313,26 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
                         .addComponent(emailFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(confirmPasswordFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(50, 50, 50)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(183, Short.MAX_VALUE))
+                .addContainerGap(38, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout userInformationPanelContainerLayout = new javax.swing.GroupLayout(userInformationPanelContainer);
         userInformationPanelContainer.setLayout(userInformationPanelContainerLayout);
         userInformationPanelContainerLayout.setHorizontalGroup(
             userInformationPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 982, Short.MAX_VALUE)
-            .addGroup(userInformationPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(userInformationPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(userInformationPanelContainerLayout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addComponent(userInformationPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         userInformationPanelContainerLayout.setVerticalGroup(
             userInformationPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 515, Short.MAX_VALUE)
-            .addGroup(userInformationPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(userInformationPanelContainerLayout.createSequentialGroup()
-                    .addContainerGap()
-                    .addComponent(userInformationPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addContainerGap()))
+            .addGroup(userInformationPanelContainerLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(userInformationPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(170, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

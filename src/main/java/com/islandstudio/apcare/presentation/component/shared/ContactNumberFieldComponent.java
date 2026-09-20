@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 
@@ -23,6 +24,8 @@ public class ContactNumberFieldComponent extends ValidatableFieldComponent<Strin
 
     public ContactNumberFieldComponent(int width, int height, boolean isRequired) {
         this.contactNumberField = createTextField("Contact No. (Phone)", width, height);
+
+        contactNumberField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
 
         AbstractDocument abstractDocument = (AbstractDocument) contactNumberField.getDocument();
 

@@ -17,6 +17,8 @@ public final class IdCounterManager {
     private static final String FEEDBACK_ID_PREFIX = "FB";
     private static final String PAYMENT_ID_PREFIX = "PYM";
     private static final String ROSTER_ID_PREFIX = "ROS";
+    private static final String ROOM_ID_PREFIX = "RMM";
+    private static final String INSURANCE_COMPANY_ID_PREFIX = "INS";
 
     private final AtomicInteger userIdCounter = new AtomicInteger(1);
     private final AtomicInteger medicalManagerIdCounter = new AtomicInteger(1);
@@ -27,6 +29,8 @@ public final class IdCounterManager {
     private final AtomicInteger feedbackIdCounter = new AtomicInteger(1);
     private final AtomicInteger paymentIdCounter = new AtomicInteger(1);
     private final AtomicInteger rosterIdCounter = new AtomicInteger(1);
+    private final AtomicInteger roomIdCounter = new AtomicInteger(1);
+    private final AtomicInteger insuranceCompanyIdCounter = new AtomicInteger(1);
 
     /* Persistence Handlers */
     private final UserPersistenceHandler userPersistenceHandler;
@@ -38,6 +42,8 @@ public final class IdCounterManager {
     private final PaymentPersistenceHandler paymentPersistenceHandler;
     private final DepartmentPersistenceHandler departmentPersistenceHandler;
     private final RosterPersistenceHandler rosterPersistenceHandler;
+    private final RoomPersistenceHandler roomPersistenceHandler;
+    private final InsuranceCompanyPersistenceHandler insuranceCompanyPersistenceHandler;
 
     public IdCounterManager(
         UserPersistenceHandler userPersistenceHandler,
@@ -48,7 +54,9 @@ public final class IdCounterManager {
         FeedbackPersistenceHandler feedbackPersistenceHandler,
         PaymentPersistenceHandler paymentPersistenceHandler,
         DepartmentPersistenceHandler departmentPersistenceHandler,
-        RosterPersistenceHandler rosterPersistenceHandler
+        RosterPersistenceHandler rosterPersistenceHandler,
+        RoomPersistenceHandler roomPersistenceHandler,
+        InsuranceCompanyPersistenceHandler insuranceCompanyPersistenceHandler
     ) {
         this.userPersistenceHandler = userPersistenceHandler;
         this.patientPersistenceHandler = patientPersistenceHandler;
@@ -59,6 +67,8 @@ public final class IdCounterManager {
         this.paymentPersistenceHandler = paymentPersistenceHandler;
         this.departmentPersistenceHandler = departmentPersistenceHandler;
         this.rosterPersistenceHandler = rosterPersistenceHandler;
+        this.roomPersistenceHandler = roomPersistenceHandler;
+        this.insuranceCompanyPersistenceHandler = insuranceCompanyPersistenceHandler;
 
         initializeCounter();
     }
@@ -119,6 +129,18 @@ public final class IdCounterManager {
                 .max(Comparator.naturalOrder())
                 .orElse(0) + 1;
 
+        int latestRoomNumericId = roomPersistenceHandler.getAll().stream()
+                .filter(room -> room.getRoomId().startsWith(ROOM_ID_PREFIX))
+                .map(room -> extractNumericId(room.getRoomId(), ROOM_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
+
+        int latestInsuranceCompanyNumericId = insuranceCompanyPersistenceHandler.getAll().stream()
+                .filter(insuranceCompanyData -> insuranceCompanyData.getInsuranceCompanyId().startsWith(INSURANCE_COMPANY_ID_PREFIX))
+                .map(insuranceCompanyData -> extractNumericId(insuranceCompanyData.getInsuranceCompanyId(), INSURANCE_COMPANY_ID_PREFIX))
+                .max(Comparator.naturalOrder())
+                .orElse(0) + 1;
+
         /* Assign the numeric id based on the latest value */
         userIdCounter.set(latestUserNumericId);
         patientIdCounter.set(latestPatientNumericId);
@@ -129,6 +151,8 @@ public final class IdCounterManager {
         paymentIdCounter.set(latestPaymentNumericId);
         departmentIdCounter.set(latestDepartmentNumericId);
         rosterIdCounter.set(latestRosterNumericId);
+        roomIdCounter.set(latestRoomNumericId);
+        insuranceCompanyIdCounter.set(latestInsuranceCompanyNumericId);
     }
 
     public String getNextSequenceUserId() {
@@ -169,17 +193,32 @@ public final class IdCounterManager {
 
     public String getNextSequenceAppointmentId() {
         int nextSequence = appointmentIdCounter.getAndIncrement();
+
         return formatIdSequence(APPOINTMENT_ID_PREFIX, nextSequence);
     }
 
     public String getNextSequenceFeedbackId() {
         int nextSequence = feedbackIdCounter.getAndIncrement();
+
         return formatIdSequence(FEEDBACK_ID_PREFIX, nextSequence);
     }
 
     public String getNextSequencePaymentId(){
         int nextSequence = paymentIdCounter.getAndIncrement();
+
         return formatIdSequence(PAYMENT_ID_PREFIX, nextSequence);
+    }
+
+    public String getNextSequenceRoomId() {
+        int nextSequence = roomIdCounter.getAndIncrement();
+
+        return formatIdSequence(ROOM_ID_PREFIX, nextSequence);
+    }
+
+    public String getNextSequenceInsuranceCompanyId(){
+        int nextSequence = insuranceCompanyIdCounter.getAndIncrement();
+
+        return formatIdSequence(INSURANCE_COMPANY_ID_PREFIX, nextSequence);
     }
 
     private String formatIdSequence(String prefix, int nextSequence) {

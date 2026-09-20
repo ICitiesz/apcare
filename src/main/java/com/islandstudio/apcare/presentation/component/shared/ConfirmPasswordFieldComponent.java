@@ -27,6 +27,8 @@ public class ConfirmPasswordFieldComponent extends ValidatableFieldComponent<Str
     public ConfirmPasswordFieldComponent(int width, int height) {
         this.confirmPasswordField = createPasswordField("Confirm Password", width, height);
 
+        confirmPasswordField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
+
         AbstractDocument abstractDocument = (AbstractDocument) confirmPasswordField.getDocument();
 
         abstractDocument.setDocumentFilter(new DocumentFilter() {

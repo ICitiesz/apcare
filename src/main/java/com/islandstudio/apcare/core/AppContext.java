@@ -19,6 +19,8 @@ public final class AppContext {
     private final PaymentPersistenceHandler paymentPersistenceHandler;
     private final DepartmentPersistenceHandler departmentPersistenceHandler;
     private final RosterPersistenceHandler rosterPersistenceHandler;
+    private final RoomPersistenceHandler roomPersistenceHandler;
+    private final InsuranceCompanyPersistenceHandler insuranceCompanyPersistenceHandler;
 
     private final AuthenticationHandler authenticationHandler;
     private final IdCounterManager idCounterManager;
@@ -33,6 +35,8 @@ public final class AppContext {
         this.paymentPersistenceHandler = new PaymentPersistenceHandler(PersistenceFile.PAYMENT.getPersistenceFile());
         this.departmentPersistenceHandler = new DepartmentPersistenceHandler(PersistenceFile.DEPARTMENT.getPersistenceFile());
         this.rosterPersistenceHandler = new RosterPersistenceHandler(PersistenceFile.ROSTER.getPersistenceFile());
+        this.roomPersistenceHandler = new RoomPersistenceHandler(PersistenceFile.ROOM.getPersistenceFile());
+        this.insuranceCompanyPersistenceHandler = new InsuranceCompanyPersistenceHandler(PersistenceFile.INSURANCE_COMPANY.getPersistenceFile());
 
         this.idCounterManager = new IdCounterManager(userPersistenceHandler, 
                 patientPersistenceHandler, 
@@ -42,7 +46,10 @@ public final class AppContext {
                 feedbackPersistenceHandler,
                 paymentPersistenceHandler,
                 departmentPersistenceHandler,
-                rosterPersistenceHandler);
+                rosterPersistenceHandler,
+                roomPersistenceHandler,
+                insuranceCompanyPersistenceHandler
+        );
         this.authenticationHandler = new AuthenticationHandler(userPersistenceHandler, patientPersistenceHandler);
     }
 
@@ -87,7 +94,7 @@ public final class AppContext {
         return paymentPersistenceHandler;
     }
 
-    public MedicalManagerPersistenceHandler getMedicalManagerPersistenceHandler(){
+    public MedicalManagerPersistenceHandler getMedicalManagerPersistenceHandler() {
         return medicalManagerPersistenceHandler;
     }
 
@@ -95,7 +102,15 @@ public final class AppContext {
         return departmentPersistenceHandler;
     }
     
-    public RosterPersistenceHandler getRosterPersistenceHandler(){
+    public RosterPersistenceHandler getRosterPersistenceHandler() {
         return rosterPersistenceHandler;
+    }
+
+    public RoomPersistenceHandler getRoomPersistenceHandler() {
+        return roomPersistenceHandler;
+    }
+
+    public InsuranceCompanyPersistenceHandler getInsuranceCompanyPersistenceHandler() {
+        return insuranceCompanyPersistenceHandler;
     }
 }

@@ -29,6 +29,8 @@ public class PasswordFieldComponent extends ValidatableFieldComponent<String> im
     public PasswordFieldComponent(int width, int height) {
         this.passwordField = createPasswordField("Password", width, height);
 
+        passwordField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
+
         AbstractDocument abstractDocument = (AbstractDocument) passwordField.getDocument();
 
         abstractDocument.setDocumentFilter(new DocumentFilter() {
