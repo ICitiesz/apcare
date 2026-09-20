@@ -11,4 +11,12 @@ public enum Gender {
                 s.replace(s.charAt(0), Character.toUpperCase(s.charAt(0)))
         ).replace('_', ' ');
     }
+
+    public static Gender fromString(String gender) {
+        if (gender == null) {
+            return null;
+        }
+
+        return Gender.valueOf(gender.toUpperCase().replace(' ', '_'));
+    }
 }

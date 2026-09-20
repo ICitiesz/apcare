@@ -7,6 +7,7 @@ package com.islandstudio.apcare.presentation.view.shared;
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.MainFrame;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
@@ -47,6 +48,8 @@ public class LandingView extends javax.swing.JPanel implements ComponentConfigur
         authLayoutPanel.setBackground(ColorPalette.COSMIC_NAVY);
         headingPanel.setBackground(new Color(202, 248, 210, 128));
         headingPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20");
+        versionLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f).deriveFont(Font.BOLD));
+        versionLabel.setForeground(ColorPalette.FOREST_GRAPHITE);
 
         authDisplayPanel.add(registrationComponent, PanelView.REGISTRATION_VIEW);
     }
@@ -106,6 +109,7 @@ public class LandingView extends javax.swing.JPanel implements ComponentConfigur
         headline1 = new javax.swing.JLabel();
         headline2 = new javax.swing.JLabel();
         headline3 = new javax.swing.JLabel();
+        versionLabel = new javax.swing.JLabel();
         authLayoutPanel = new javax.swing.JPanel();
         authDisplayPanel = new javax.swing.JPanel();
         authenticationComponent = new AuthenticationComponent(mainFrame, this);
@@ -160,6 +164,9 @@ public class LandingView extends javax.swing.JPanel implements ComponentConfigur
                 .addContainerGap(14, Short.MAX_VALUE))
         );
 
+        versionLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        versionLabel.setText("APCare v1.0.0");
+
         javax.swing.GroupLayout landingImagePanelLayout = new javax.swing.GroupLayout(landingImagePanel);
         landingImagePanel.setLayout(landingImagePanelLayout);
         landingImagePanelLayout.setHorizontalGroup(
@@ -174,7 +181,10 @@ public class LandingView extends javax.swing.JPanel implements ComponentConfigur
                             .addComponent(subHeadline3)))
                     .addGroup(landingImagePanelLayout.createSequentialGroup()
                         .addGap(16, 16, 16)
-                        .addComponent(headingPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(headingPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(landingImagePanelLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(versionLabel)))
                 .addContainerGap(338, Short.MAX_VALUE))
         );
         landingImagePanelLayout.setVerticalGroup(
@@ -188,7 +198,9 @@ public class LandingView extends javax.swing.JPanel implements ComponentConfigur
                 .addComponent(subHeadline2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(subHeadline3)
-                .addContainerGap(342, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(versionLabel)
+                .addContainerGap())
         );
 
         authLayoutPanel.setLayout(new java.awt.GridBagLayout());
@@ -229,6 +241,7 @@ public class LandingView extends javax.swing.JPanel implements ComponentConfigur
     private javax.swing.JLabel subHeadline1;
     private javax.swing.JLabel subHeadline2;
     private javax.swing.JLabel subHeadline3;
+    private javax.swing.JLabel versionLabel;
     // End of variables declaration//GEN-END:variables
 
 

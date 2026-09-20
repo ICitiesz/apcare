@@ -2,7 +2,7 @@ package com.islandstudio.apcare.presentation.component.admin;
 
 import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.constant.view.FontManager;
-import com.islandstudio.apcare.presentation.MainFrame;
+import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
 
 import javax.swing.*;
@@ -12,14 +12,14 @@ import java.util.Arrays;
 public class AddUserButton extends JButton {
     private static final String ADD_USER_TEXT = "Add User";
 
-    private final MainFrame mainFrame;
+    private final MainPanel mainPanel;
 
     public AddUserButton() {
-        this.mainFrame = null;
+        this.mainPanel = null;
     }
 
-    public AddUserButton(MainFrame mainFrame) {
-        this.mainFrame = mainFrame;
+    public AddUserButton(MainPanel mainPanel) {
+        this.mainPanel = mainPanel;
 
         setText(ADD_USER_TEXT);
         setActionCommand(ActionCommand.ADD_USER);
@@ -38,7 +38,7 @@ public class AddUserButton extends JButton {
             boolean isAllFieldValid = Arrays.stream(validatableFieldComponents).allMatch(ValidatableFieldComponent::isFieldValid);
 
             if (!isAllFieldValid) {
-                JOptionPane.showMessageDialog(mainFrame, "Please review the user information again!", "Incomplete Information", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(mainPanel, "Please review the user information again!", "Incomplete Information", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 

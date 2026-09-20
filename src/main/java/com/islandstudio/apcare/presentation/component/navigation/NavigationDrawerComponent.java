@@ -209,7 +209,16 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_MANAGEMENT_VIEW))
                 );
 
-                break;
+                navDrawerButtons.add(new NavigationDrawerButton("Insurance Companies", "resources/icons/shield-plus-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_INSURANCE_COMPANY_MANAGEMENT_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.INSURANCE_COMPANY_MANAGEMENT_VIEW))
+                );
+
+                navDrawerButtons.add(new NavigationDrawerButton("Rooms", "resources/icons/bed-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_ROOM_MANAGEMENT_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.ROOM_MANAGEMENT_VIEW))
+                );
+
             }
 
             case DOCTOR -> {
@@ -245,7 +254,6 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
                 );
 
 
-                break;
             }
         }
 

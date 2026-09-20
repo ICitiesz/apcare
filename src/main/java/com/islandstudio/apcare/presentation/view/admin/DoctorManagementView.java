@@ -71,8 +71,10 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         navigationSectionComponent = navSectionComponentHandler.createNavSectionComponent();
         navSectionDisplayPanel.add(navigationSectionComponent);
 
-        doctorSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search User");
+        doctorSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Doctor");
         doctorSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
+        doctorTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
+        doctorTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
         doctorTabHeading.setForeground(ColorPalette.POWER_SKY);
         doctorTabDesc.setForeground(ColorPalette.POWER_SKY);
         setBackground(ColorPalette.DARK_NAVY_BLUE);
@@ -81,7 +83,7 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         doctorListContentPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
         doctorListContentPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
-        configureUserListTable();
+        configureDoctorListTable();
 
         //mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, this, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
         doctorListTable.addMouseListener(new MouseAdapter() {
@@ -120,13 +122,13 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         return selectedDoctor;
     }
 
-    private void configureUserListTable() {
-        Dimension userListTableHeaderPrefSize = doctorListTable.getTableHeader().getPreferredSize();
+    private void configureDoctorListTable() {
+        Dimension doctorListTableHeaderPrefSize = doctorListTable.getTableHeader().getPreferredSize();
 
-        userListTableHeaderPrefSize.height = 35;
+        doctorListTableHeaderPrefSize.height = 35;
 
         doctorListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
-        doctorListTable.getTableHeader().setPreferredSize(userListTableHeaderPrefSize);
+        doctorListTable.getTableHeader().setPreferredSize(doctorListTableHeaderPrefSize);
         doctorListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         doctorListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         doctorListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
@@ -141,7 +143,9 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
             if (searchQuery != null && !searchQuery.isBlank()) {
                 allDoctors = allDoctors.stream()
                         .filter(doctor -> doctor.getFullName().toLowerCase().contains(searchQuery.toLowerCase()) ||
-                                (doctor.getEmail() != null && doctor.getEmail().toLowerCase().contains(searchQuery.toLowerCase())))
+                                (doctor.getEmail() != null && doctor.getEmail().toLowerCase().contains(searchQuery.toLowerCase())) ||
+                                (doctor.getSpecialization() != null && doctor.getSpecialization().toLowerCase().contains(searchQuery.toLowerCase())) ||
+                                (doctor.getQualification() != null && doctor.getQualification().toLowerCase().contains(searchQuery.toLowerCase())))
                         .toList();
             }
 
@@ -177,7 +181,7 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         doctorTabHeading = new javax.swing.JLabel();
         doctorTabDesc = new javax.swing.JLabel();
         doctorListContentPanel = new javax.swing.JPanel();
-        searchDoctorrPanel = new javax.swing.JPanel();
+        searchDoctorPanel = new javax.swing.JPanel();
         doctorSearchField = new javax.swing.JTextField();
         doctorListScrollPane = new javax.swing.JScrollPane();
         doctorListTable = new javax.swing.JTable();
@@ -197,11 +201,11 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         doctorTabTitlePanelLayout.setHorizontalGroup(
             doctorTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(doctorTabTitlePanelLayout.createSequentialGroup()
-                .addGap(26, 26, 26)
-                .addGroup(doctorTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(doctorTabDesc)
-                    .addComponent(doctorTabHeading, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(674, Short.MAX_VALUE))
+                .addGap(30, 30, 30)
+                .addGroup(doctorTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(doctorTabDesc, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(doctorTabHeading, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(670, Short.MAX_VALUE))
             .addGroup(doctorTabTitlePanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -219,23 +223,23 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        searchDoctorrPanel.setOpaque(false);
+        searchDoctorPanel.setOpaque(false);
 
         doctorSearchField.setToolTipText("Search");
         doctorSearchField.addActionListener(this::doctorSearchFieldActionPerformed);
 
-        javax.swing.GroupLayout searchDoctorrPanelLayout = new javax.swing.GroupLayout(searchDoctorrPanel);
-        searchDoctorrPanel.setLayout(searchDoctorrPanelLayout);
-        searchDoctorrPanelLayout.setHorizontalGroup(
-            searchDoctorrPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(searchDoctorrPanelLayout.createSequentialGroup()
+        javax.swing.GroupLayout searchDoctorPanelLayout = new javax.swing.GroupLayout(searchDoctorPanel);
+        searchDoctorPanel.setLayout(searchDoctorPanelLayout);
+        searchDoctorPanelLayout.setHorizontalGroup(
+            searchDoctorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(searchDoctorPanelLayout.createSequentialGroup()
                 .addGap(15, 15, 15)
                 .addComponent(doctorSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(525, Short.MAX_VALUE))
         );
-        searchDoctorrPanelLayout.setVerticalGroup(
-            searchDoctorrPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(searchDoctorrPanelLayout.createSequentialGroup()
+        searchDoctorPanelLayout.setVerticalGroup(
+            searchDoctorPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(searchDoctorPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(doctorSearchField, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -275,7 +279,7 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
             doctorListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(doctorListContentPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(searchDoctorrPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(searchDoctorPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, doctorListContentPanelLayout.createSequentialGroup()
                 .addGap(17, 17, 17)
@@ -286,7 +290,7 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
             doctorListContentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(doctorListContentPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(searchDoctorrPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(searchDoctorPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(doctorListScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 522, Short.MAX_VALUE)
                 .addGap(15, 15, 15))
@@ -326,6 +330,6 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
     private javax.swing.JLabel doctorTabHeading;
     private javax.swing.JPanel doctorTabTitlePanel;
     private javax.swing.JPanel navSectionDisplayPanel;
-    private javax.swing.JPanel searchDoctorrPanel;
+    private javax.swing.JPanel searchDoctorPanel;
     // End of variables declaration//GEN-END:variables
 }

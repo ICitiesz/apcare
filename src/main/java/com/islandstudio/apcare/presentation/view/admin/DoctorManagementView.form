@@ -42,12 +42,12 @@
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="doctorTabDesc" min="-2" max="-2" attributes="0"/>
-                      <Component id="doctorTabHeading" alignment="0" min="-2" pref="105" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                      <Component id="doctorTabDesc" max="32767" attributes="0"/>
+                      <Component id="doctorTabHeading" max="32767" attributes="0"/>
                   </Group>
-                  <EmptySpace pref="674" max="32767" attributes="0"/>
+                  <EmptySpace pref="670" max="32767" attributes="0"/>
               </Group>
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
@@ -106,7 +106,7 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="searchDoctorrPanel" max="32767" attributes="0"/>
+                  <Component id="searchDoctorPanel" max="32767" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
               </Group>
               <Group type="102" alignment="1" attributes="0">
@@ -120,7 +120,7 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace min="-2" max="-2" attributes="0"/>
-                  <Component id="searchDoctorrPanel" min="-2" max="-2" attributes="0"/>
+                  <Component id="searchDoctorPanel" min="-2" max="-2" attributes="0"/>
                   <EmptySpace min="-2" max="-2" attributes="0"/>
                   <Component id="doctorListScrollPane" pref="522" max="32767" attributes="0"/>
                   <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
@@ -129,7 +129,7 @@
         </DimensionLayout>
       </Layout>
       <SubComponents>
-        <Container class="javax.swing.JPanel" name="searchDoctorrPanel">
+        <Container class="javax.swing.JPanel" name="searchDoctorPanel">
           <Properties>
             <Property name="opaque" type="boolean" value="false"/>
           </Properties>

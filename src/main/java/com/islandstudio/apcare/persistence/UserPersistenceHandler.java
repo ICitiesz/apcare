@@ -41,24 +41,51 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
             return new UserResult.CreateUserResult.UserAlreadyExistByNationalId("User already exist with the given national Id!");
         }
 
-        String userId = AppContext.getContext().getIdCounterManager().getNextSequenceUserId();
+        try {
+            String userId = AppContext.getContext().getIdCounterManager().getNextSequenceUserId();
 
-        User user = new User(
-                userId,
-                fullName,
-                nationalId,
-                gender,
-                contactNum,
-                email,
-                password,
-                role,
-                activate,
-                false
-        );
+            User user = new User(
+                    userId,
+                    fullName,
+                    nationalId,
+                    gender,
+                    contactNum,
+                    email,
+                    password,
+                    role,
+                    activate,
+                    false
+            );
 
-        save(user, false);
+            save(user, false);
 
-        return new UserResult.CreateUserResult.Success(user);
+            return new UserResult.CreateUserResult.Success(user);
+        } catch (Exception e) {
+            return new UserResult.CreateUserResult.Error("Error occurred while creating the user!");
+        }
+    }
+
+    public synchronized UserResult.UpdateUserResult updateUser(User user) {
+        User userByEmail = AppContext.getContext().getUserPersistenceHandler().getUserByEmail(user.getEmail());
+        User userByNationalId = AppContext.getContext().getUserPersistenceHandler().getUserByNationalId(user.getNationalId());
+
+        if (userByEmail != null && !userByEmail.getUserId().equals(user.getUserId())) {
+            return new UserResult.UpdateUserResult.Error("Another user already exists with the given email!");
+        }
+
+        if (userByNationalId != null && !userByNationalId.getUserId().equals(user.getUserId())) {
+            return new UserResult.UpdateUserResult.Error("Another user already exists with the given national Id!");
+        }
+
+        User existingUser = getById(user.getUserId());
+
+        if (existingUser == null) {
+            return new UserResult.UpdateUserResult.UserNotFound("User not found with the given user id!");
+        }
+
+        save(user, true);
+
+        return new UserResult.UpdateUserResult.Success(user);
     }
 
     public synchronized User getUserByEmail(String email) {
@@ -121,7 +148,6 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
 
     @Override
     protected void validate(User entity) {
-
     }
 
 }
