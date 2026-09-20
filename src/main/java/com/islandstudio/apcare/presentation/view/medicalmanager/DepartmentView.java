@@ -5,33 +5,38 @@
 package com.islandstudio.apcare.presentation.view.medicalmanager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.Department;
+import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
+import java.util.List;
 import javax.swing.table.DefaultTableModel;
 
 public class DepartmentView extends javax.swing.JPanel {
     private DefaultTableModel model = new DefaultTableModel();
     private String columnName[] = {"Department", "Description"};
-    private DefaultTableModel doctor = new DefaultTableModel();
+    private DefaultTableModel doctorTable = new DefaultTableModel();
     private String columnDoctor[]= {"Name", "Specialization"};
     private int row = -1;
-    
-    public DepartmentView() {
-        MedicalManager medicalManager = AppContext.
+    private MedicalManager medicalManager = AppContext.
                 getContext().
                 getMedicalManagerPersistenceHandler().
                 getMedicalManagerByUserId(UserContext.
                         getInstance().
                         getCurrentActiveUser().
                         getUserId());
-        
-        String department[] = AppContext.
+    private List<Department> allDepartment = AppContext.
                 getContext().
                 getDepartmentPersistenceHandler().
-                getAllDepartmentByMedicalManagerId(medicalManager.getMedicalManagerId());
-        
+                getAllDepartmentsByMedicalManagerId(medicalManager.getMedicalManagerId());
+                
+    
+    public DepartmentView() {
         model.setColumnIdentifiers(columnName);
-        model.addRow(department);
-        doctor.setColumnIdentifiers(columnDoctor);
+        for(Department d : allDepartment){
+            String value[] = {d.getDepartmentName(),d.getDepartmentDescription()};
+            model.addRow(value);
+        }
+        doctorTable.setColumnIdentifiers(columnDoctor);
         
         initComponents();
     }
@@ -57,6 +62,12 @@ public class DepartmentView extends javax.swing.JPanel {
         jTable1 = new javax.swing.JTable();
         jLabel3 = new javax.swing.JLabel();
 
+        addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                formMouseReleased(evt);
+            }
+        });
+
         createBtn.setText("Create Department");
         createBtn.addActionListener(this::createBtnActionPerformed);
 
@@ -71,7 +82,7 @@ public class DepartmentView extends javax.swing.JPanel {
 
         jLabel2.setText("Department Description: ");
 
-        jTable1.setModel(doctor);
+        jTable1.setModel(doctorTable);
         jScrollPane1.setViewportView(jTable1);
 
         jLabel3.setText("Doctors Assigned: ");
@@ -140,6 +151,25 @@ public class DepartmentView extends javax.swing.JPanel {
     private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_createBtnActionPerformed
+
+    private void formMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_formMouseReleased
+       row = jTable1.getSelectedRow();
+       if(row != -1){
+           nameTf.setText(allDepartment.get(row).getDepartmentName());
+           descriptionTf.setText(allDepartment.get(row).getDepartmentDescription());
+           
+        List<Doctor> doctors = AppContext.
+                getContext().
+                getDoctorPersistenceHandler().
+                getDoctorsByDepartmentId(allDepartment.get(row).getDepartmentId());  
+        
+        for(Doctor d : doctors){
+            String value[] = {d.getFullName(),d.getSpecialization()};
+            doctorTable.addRow(value);
+            }
+       }
+      
+    }//GEN-LAST:event_formMouseReleased
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

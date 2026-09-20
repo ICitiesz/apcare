@@ -6,9 +6,9 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.Department;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
 import com.islandstudio.apcare.utils.DataUtil;
 import java.io.File;
+import java.util.List;
 
 /**
  *
@@ -36,12 +36,12 @@ public class DepartmentPersistenceHandler extends BasePersistenceHandler<Departm
         return department;
     }
     
-    public synchronized String[] getAllDepartmentByMedicalManagerId(String medicalManagerId) {
+    public synchronized List<Department> getAllDepartmentsByMedicalManagerId(String medicalManagerId) {
         return getAll().stream()
-                .filter(department -> department.getMedicalManagerId() != null && department.getMedicalManagerId().equals(medicalManagerId))
-                .map(department -> department.getDepartmentName())
-                .toArray(String[]::new);
+                .filter(department -> department.getMedicalManagerId().equals(medicalManagerId))
+                .toList();
     }
+   
     
     @Override
     protected String getId(Department entity){

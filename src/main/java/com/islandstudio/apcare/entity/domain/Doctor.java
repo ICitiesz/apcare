@@ -7,17 +7,19 @@ public class Doctor extends User implements SoftDeletable {
     private String specialization;
     private double baseConsultationRate;
     private String qualification;
+    private String departmentId;
     private String medicalManagerId; // Foreign key
 
     private boolean isDeleted;
 
-    public Doctor(String doctorId, String specialization, double baseConsultationRate, String qualification, String userId, String medicalManagerId, boolean isDeleted) {
+    public Doctor(String doctorId, String specialization, double baseConsultationRate, String qualification, String departmentId, String userId, String medicalManagerId, boolean isDeleted) {
         super(userId);
 
         this.doctorId = doctorId;
         this.specialization = specialization;
         this.baseConsultationRate = baseConsultationRate;
         this.qualification = qualification;
+        this.departmentId = departmentId;
         this.isDeleted = isDeleted;
         this.medicalManagerId = medicalManagerId;
     }
@@ -29,6 +31,7 @@ public class Doctor extends User implements SoftDeletable {
         this.specialization = doctor.getSpecialization();
         this.baseConsultationRate = doctor.getBaseConsultationRate();
         this.qualification = doctor.getQualification();
+        this.departmentId = doctor.getDepartmentId();
         this.medicalManagerId = doctor.getMedicalManagerId();
     }
 
@@ -74,6 +77,15 @@ public class Doctor extends User implements SoftDeletable {
         this.qualification = qualification;
     }
 
+    
+    public String getDepartmentId(){
+        return departmentId;
+    }
+    
+    public void setDepartmentId(){
+        this.departmentId = departmentId;
+    }
+    
     public void setMedicalManagerId(String medicalMangerId) {
         this.medicalManagerId = medicalManagerId;
     }

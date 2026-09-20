@@ -13,7 +13,7 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
         super(persistenceFile);
     }
 
-    public synchronized Doctor createDoctor(String userId,  String specialization, double baseConsultationRate, String qualification) {
+    public synchronized Doctor createDoctor(String userId,  String specialization, double baseConsultationRate, String qualification, String departmentId) {
         boolean isDoctorExistByUserId = getAll().stream()
                 .anyMatch(doctor -> doctor.getUserId().equals(userId));
 
@@ -28,6 +28,7 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 specialization,
                 baseConsultationRate,
                 qualification,
+                departmentId,
                 userId,
                 null,
                 false
@@ -73,6 +74,12 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 .map(doctor -> doctor.getFullName())
                 .toArray(String[]::new);
     }
+    
+    public synchronized List<Doctor> getDoctorsByDepartmentId(String departmentId){
+        return getAll().stream()
+                .filter(doctor -> doctor.getDepartmentId() != null && doctor.getDepartmentId().equals(departmentId))
+                .toList();
+    }
 
     @Override
     protected String getId(Doctor entity) {
@@ -93,9 +100,10 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 getValueFromString(dataRow[1]), // specialization
                 getValueFromString(dataRow[2], 0.0, Double::parseDouble), // baseConsultantRate
                 getValueFromString(dataRow[3]), // qualification
-                getValueFromString(dataRow[4]), // userId
-                getValueFromString(dataRow[5]), // medicalManagerId
-                getValueFromString(dataRow[6], false, Boolean::parseBoolean)
+                getValueFromString(dataRow[4]),
+                getValueFromString(dataRow[5]), // userId
+                getValueFromString(dataRow[6]), // medicalManagerId
+                getValueFromString(dataRow[7], false, Boolean::parseBoolean)
         );
     }
 
