@@ -162,7 +162,11 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
             }
 
             case DOCTOR -> {
-                // TODO: Define your nav drawer buttons here
+                navDrawerButtons.add(new NavigationDrawerButton("My Profile", "resources/icons/profile-circle-filled.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_DOCTOR_EDIT_PROFILE_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.DOCTOR_EDIT_PROFILE_VIEW))
+                );
+
             }
 
             case PATIENT -> {

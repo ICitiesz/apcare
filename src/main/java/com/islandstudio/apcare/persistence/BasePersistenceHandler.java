@@ -142,7 +142,7 @@ public abstract class BasePersistenceHandler<T extends SoftDeletable> {
 
     /* Internal write to file function */
     private synchronized void writeToFile(List<T> entities) {
-        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(persistenceFile, true))) {
+        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(persistenceFile))) {
             for (T entity : entities) {
                 String dataRow = toDataRow(entity);
 

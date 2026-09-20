@@ -6,7 +6,6 @@ package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.persistence.SoftDeletable;
 import java.time.LocalDate;
-import java.time.LocalTime;
 
 /**
  * JJ
@@ -15,7 +14,6 @@ public class MedicalRecord implements SoftDeletable
 {
     private final String recordId;
     private LocalDate recordDate;
-    private LocalTime recordTime;
     private String vitalSigns;
     private String diagnosis;
     private String consultationNotes;
@@ -26,13 +24,12 @@ public class MedicalRecord implements SoftDeletable
     private final String doctorId;
     private boolean isDeleted;
 
-    public MedicalRecord(String recordId, LocalDate recordDate, LocalTime recordTime,
+    public MedicalRecord(String recordId, LocalDate recordDate,
                          String vitalSigns, String diagnosis, String consultationNotes,
-                         String appointmentId, String patientId, String doctorId) 
+                         String appointmentId, String patientId, String doctorId)
     {
         this.recordId = recordId;
         this.recordDate = recordDate;
-        this.recordTime = recordTime;
         this.vitalSigns = vitalSigns;
         this.diagnosis = diagnosis;
         this.consultationNotes = consultationNotes;
@@ -50,11 +47,6 @@ public class MedicalRecord implements SoftDeletable
     public LocalDate getRecordDate()
     {
         return recordDate;
-    }
-
-    public LocalTime getRecordTime()
-    {
-        return recordTime;
     }
 
     public String getVitalSigns()
@@ -90,11 +82,6 @@ public class MedicalRecord implements SoftDeletable
     public void setRecordDate(LocalDate recordDate)
     {
         this.recordDate = recordDate;
-    }
-
-    public void setRecordTime(LocalTime recordTime)
-    {
-        this.recordTime = recordTime;
     }
 
     public void setVitalSigns(String vitalSigns)

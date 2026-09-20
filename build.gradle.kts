@@ -21,11 +21,12 @@ dependencies {
     implementation(libs.flatlaf)
     implementation(libs.flatlaf.extras)
     implementation(libs.jfreechart)
+    implementation("com.toedter:jcalendar:1.4")
 }
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
+        languageVersion = JavaLanguageVersion.of(26)
     }
 }
 
@@ -59,4 +60,3 @@ tasks.processResources {
 
     from("src/main/resources/log4j2.xml")
 }
-

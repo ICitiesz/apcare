@@ -14,6 +14,9 @@ public final class ActionCommand {
     public static final String RENDER_MEDICAL_MANAGER_MANAGEMENT_VIEW = "render-medical-manager-management-view";
     public static final String RENDER_PATIENT_MANAGEMENT_VIEW = "render-patient-management-view";
 
+    /* Doctor */
+    public static final String RENDER_DOCTOR_EDIT_PROFILE_VIEW = "render-doctor-edit-profile-view";
+
     public static boolean validateAction(String receivedAction, String targetAction) {
         return receivedAction.equals(targetAction);
     }

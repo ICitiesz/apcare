@@ -5,10 +5,8 @@
 package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.utils.DataUtil;
 import java.io.File;
 import java.time.LocalDate;
-import java.time.LocalTime;
 
 /**
  * Handles MedicalRecord records in a text file.
@@ -29,13 +27,13 @@ public final class MedicalRecordPersistenceHandler extends BasePersistenceHandle
     @Override
     protected int getDataColumnLength()
     {
-        return 10;
+        return 9;
     }
 
     @Override
     protected MedicalRecord fromDataRow(String[] dataRow)
     {
-        if (!DataUtil.isValidDataColumnLength(dataRow, getDataColumnLength()))
+        if (dataRow.length != getDataColumnLength())
         {
             return null;
         }
@@ -43,15 +41,14 @@ public final class MedicalRecordPersistenceHandler extends BasePersistenceHandle
         MedicalRecord medicalRecord = new MedicalRecord(
                 getValueFromString(dataRow[0]), // recordId
                 getValueFromString(dataRow[1], null, LocalDate::parse), // recordDate
-                getValueFromString(dataRow[2], null, LocalTime::parse), // recordTime
-                getValueFromString(dataRow[3]), // vitalSigns
-                getValueFromString(dataRow[4]), // diagnosis
-                getValueFromString(dataRow[5]), // consultationNotes
-                getValueFromString(dataRow[6]), // appointmentId
-                getValueFromString(dataRow[7]), // patientId
-                getValueFromString(dataRow[8]) // doctorId
+                getValueFromString(dataRow[2]), // vitalSigns
+                getValueFromString(dataRow[3]), // diagnosis
+                getValueFromString(dataRow[4]), // consultationNotes
+                getValueFromString(dataRow[5]), // appointmentId
+                getValueFromString(dataRow[6]), // patientId
+                getValueFromString(dataRow[7]) // doctorId
         );
-        medicalRecord.setDeleted(getValueFromString(dataRow[9], false, Boolean::parseBoolean)); // isDeleted
+        medicalRecord.setDeleted(getValueFromString(dataRow[8], false, Boolean::parseBoolean)); // isDeleted
 
         return medicalRecord;
     }
@@ -62,7 +59,6 @@ public final class MedicalRecordPersistenceHandler extends BasePersistenceHandle
         return constructDataRow(
                 getValueAsString(entity.getRecordId()),
                 getValueAsString(entity.getRecordDate()),
-                getValueAsString(entity.getRecordTime()),
                 getValueAsString(entity.getVitalSigns()),
                 getValueAsString(entity.getDiagnosis()),
                 getValueAsString(entity.getConsultationNotes()),

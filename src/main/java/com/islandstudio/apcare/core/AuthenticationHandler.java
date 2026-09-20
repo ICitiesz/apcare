@@ -44,7 +44,11 @@ public final class AuthenticationHandler {
                     case DOCTOR -> {
                         if (!user.getPassword().equals(password)) yield new AuthenticationResult.InvalidCredentials();
 
-                        // TODO: Pending implementation
+                        if (AppContext.getContext().getDoctorPersistenceHandler().getDoctorByUserId(user.getUserId()) == null) {
+                            yield new AuthenticationResult.InvalidCredentials();
+                        }
+
+                        UserContext.getInstance().createContext(user);
 
                         yield new AuthenticationResult.Success(Role.DOCTOR);
                     }

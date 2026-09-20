@@ -73,7 +73,8 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 getValueAsString(entity.getSpecialization()),
                 getValueAsString(entity.getBaseConsultationRate()),
                 getValueAsString(entity.getQualification()),
-                getValueAsString(entity.getUserId())
+                getValueAsString(entity.getUserId()),
+                getValueAsString(entity.isDeleted())
         );
     }
 

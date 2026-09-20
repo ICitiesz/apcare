@@ -7,6 +7,7 @@ import com.islandstudio.apcare.presentation.view.admin.AdminHomeView;
 import com.islandstudio.apcare.presentation.view.admin.DoctorManagementView;
 import com.islandstudio.apcare.presentation.view.admin.PatientManagementView;
 import com.islandstudio.apcare.presentation.view.admin.UserManagementView;
+import com.islandstudio.apcare.presentation.view.doctor.EditProfile;
 
 import javax.swing.*;
 import java.awt.*;
@@ -59,7 +60,8 @@ public class ContentDisplayComponent {
             }
 
             case DOCTOR -> {
-                // TODO: Define your panel here
+                mainContentPanel.add(new EditProfile(), PanelView.DOCTOR_EDIT_PROFILE_VIEW);
+                switchContentView(PanelView.DOCTOR_EDIT_PROFILE_VIEW);
             }
 
             case PATIENT -> {
