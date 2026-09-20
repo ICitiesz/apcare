@@ -7,6 +7,7 @@ import com.islandstudio.apcare.utils.DataUtil;
 import java.util.List;
 
 import java.io.File;
+import java.util.Objects;
 
 public final class DoctorPersistenceHandler extends BasePersistenceHandler<Doctor> {
     public DoctorPersistenceHandler(File persistenceFile) {
@@ -48,7 +49,6 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
     public synchronized List<Doctor> getAllWithUserDetail() {
         List<Doctor> allDoctors = getAll();
         List<User> allUsers = AppContext.getContext().getUserPersistenceHandler().getAll();
-       
         
         return allDoctors.stream()
                 .map(doctor -> {
@@ -61,7 +61,7 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                     
                     return new Doctor(doctor, user);
                 })
-                .filter(doctor -> doctor != null)
+                .filter(Objects::nonNull)
                 .toList();
     }
                         
@@ -93,8 +93,8 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 getValueFromString(dataRow[1]), // specialization
                 getValueFromString(dataRow[2], 0.0, Double::parseDouble), // baseConsultantRate
                 getValueFromString(dataRow[3]), // qualification
-                getValueFromString(dataRow[4]), // userId
-                getValueFromString(dataRow[5]), // medicalManagerId
+                getValueFromString(dataRow[4]), // medicalManagerId
+                getValueFromString(dataRow[5]), // userId
                 getValueFromString(dataRow[6], false, Boolean::parseBoolean)
         );
     }
@@ -106,7 +106,9 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 getValueAsString(entity.getSpecialization()),
                 getValueAsString(entity.getBaseConsultationRate()),
                 getValueAsString(entity.getQualification()),
-                getValueAsString(entity.getUserId())
+                getValueFromString(entity.getMedicalManagerId()),
+                getValueAsString(entity.getUserId()),
+                getValueAsString(entity.isDeleted())
         );
     }
 

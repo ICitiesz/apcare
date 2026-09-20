@@ -113,4 +113,8 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
     public NavigationDrawerComponent getNavigationDrawerNewComponent() {
         return navigationDrawerComponent;
     }
+
+    public MainFrame getMainFrame() {
+        return mainFrame;
+    }
 }

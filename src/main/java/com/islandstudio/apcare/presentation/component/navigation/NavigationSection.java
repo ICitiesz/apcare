@@ -2,6 +2,7 @@ package com.islandstudio.apcare.presentation.component.navigation;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 
 import javax.swing.*;
@@ -24,10 +25,12 @@ public class NavigationSection extends JPanel {
         this.arrowIconLabel = new JLabel(arrowIcon);
         this.sectionLabel = new JLabel(sectionName);
 
-        this.sectionLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(Integer.valueOf(NavigationSectionComponent.FONT_SIZE).floatValue()));
-        this.sectionLabel.setOpaque(false);
-        this.sectionLabel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
-        this.arrowIconLabel.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
+        sectionLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(Integer.valueOf(NavigationSectionComponent.FONT_SIZE).floatValue()));
+        sectionLabel.setForeground(ColorPalette.POWER_SKY);
+        sectionLabel.setOpaque(false);
+        sectionLabel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        arrowIconLabel.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
+        arrowIconLabel.setForeground(ColorPalette.POWER_SKY);
 
         BoxLayout boxLayout = new BoxLayout(this, BoxLayout.LINE_AXIS);
         setLayout(boxLayout);

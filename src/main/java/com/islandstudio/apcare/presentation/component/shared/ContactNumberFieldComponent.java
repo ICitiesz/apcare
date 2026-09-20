@@ -6,16 +6,14 @@ import com.islandstudio.apcare.presentation.component.ResettableComponent;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import javax.swing.text.AbstractDocument;
-import javax.swing.text.AttributeSet;
-import javax.swing.text.BadLocationException;
-import javax.swing.text.DocumentFilter;
+import javax.swing.text.*;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.util.regex.Pattern;
 
 public class ContactNumberFieldComponent extends ValidatableFieldComponent<String> implements ResettableComponent {
-    public static final int MAX_CHAR_SIZE = 10;
+    public static final int MAX_CHAR_SIZE = 12;
+    public static final int MIN_CHAR_SIZE = 9;
 
     private final JTextField contactNumberField;
 
@@ -31,14 +29,7 @@ public class ContactNumberFieldComponent extends ValidatableFieldComponent<Strin
         abstractDocument.setDocumentFilter(new DocumentFilter() {
             @Override
             public void insertString(FilterBypass fb, int offset, String incomingString, AttributeSet attr) throws BadLocationException {
-                if (incomingString.isBlank()) return;
-
-                int currentStringLength = fb.getDocument().getLength();
-
-                /* Allow exceed 1 char to trigger the validation error */
-                if ((currentStringLength + incomingString.length()) <= MAX_CHAR_SIZE + 1) {
-                    super.insertString(fb, offset, incomingString, attr);
-                }
+                this.replace(fb, offset, offset, incomingString, attr);
             }
 
             @Override
@@ -50,13 +41,75 @@ public class ContactNumberFieldComponent extends ValidatableFieldComponent<Strin
 
                 if (incomingString.isBlank() || !validateNumeric(incomingString)) return;
 
-                int currentStringLength = fb.getDocument().getLength();
-                int totalCalculatedLength = currentStringLength - length + incomingString.length();
+                Document document = fb.getDocument();
+                int currentStringLength = document.getLength();
+                String currentString = document.getText(0, currentStringLength);
 
-                /* Allow exceed 1 char to trigger the validation error */
-                if (totalCalculatedLength <= MAX_CHAR_SIZE + 1) {
-                    super.replace(fb, offset, length, incomingString, attrs);
+                if (currentStringLength == 0 || offset == 0 && length == currentStringLength) {
+                    if (!incomingString.startsWith("6")) {
+                        incomingString = "6" + incomingString; // Prepend '6' to the first digit
+                    }
+                } else if (offset < 2) {
+                    length = Math.max(0, length - (2 - offset)); // Adjust length to avoid removing the first two digits
+                    offset = 2;
                 }
+
+                StringBuilder currentStringBuilder = new StringBuilder(currentString);
+                currentStringBuilder.replace(offset, offset + length, incomingString); // Combine the current string with the incoming string
+
+                String filteredDigits = filterDigits(currentStringBuilder.toString());
+                String formattedString = formatVisual(filteredDigits.substring(0, Math.min(filteredDigits.length(), MAX_CHAR_SIZE + 1))); // Format the string for visual representation
+
+                super.replace(fb, 0, currentStringLength, formattedString, attrs);
+            }
+
+            @Override
+            public void remove(FilterBypass fb, int offset, int length) throws BadLocationException {
+                Document document = fb.getDocument();
+                String currentString = document.getText(0, document.getLength());
+
+                if (currentString.charAt(offset) == '-' || currentString.charAt(offset) == ' ') {
+                    super.remove(fb, offset - 1, length);
+                } else if (currentString.length() <= 3) {
+                    super.remove(fb, 0, currentString.length());
+                } else if (offset < 2 && length < currentString.length()) {
+                    return;
+                } else {
+                    super.remove(fb, offset, length);
+                }
+
+                currentString = document.getText(0, document.getLength()).replaceAll("[^0-9]", "");
+
+                this.replace(fb, 0, document.getLength(), currentString, null);
+            }
+
+            private String filterDigits(String inputValue) {
+                return inputValue.replaceAll("[^0-9]", "");
+            }
+
+            private String formatVisual(String value) {
+                /* Format for visual: +60 1#-#### #### */
+                StringBuilder formattedStringBuilder = new StringBuilder(value);
+
+                int valueLength = value.length();
+
+                if (valueLength > 0) {
+                    formattedStringBuilder.insert(0, "+");
+                }
+
+                if (valueLength > 2) {
+                    formattedStringBuilder.insert(3, " ");
+                }
+
+                if (valueLength > 4) {
+                    formattedStringBuilder.insert(6, "-");
+                }
+
+                if (valueLength > 8) {
+                    formattedStringBuilder.insert(11, " ");
+                }
+
+                return formattedStringBuilder.toString();
             }
         });
 
@@ -81,7 +134,6 @@ public class ContactNumberFieldComponent extends ValidatableFieldComponent<Strin
 
             @Override
             public void changedUpdate(DocumentEvent e) {
-
             }
         });
 
@@ -98,10 +150,16 @@ public class ContactNumberFieldComponent extends ValidatableFieldComponent<Strin
     private void validateLength() {
         String contactNumber = getFieldValue();
 
-        if (contactNumber.length() > MAX_CHAR_SIZE) {
+        if (contactNumber.length() >= MAX_CHAR_SIZE) {
             addHint(ValidationHintType.INVALID_MAX_VALUE_LENGTH, "Maximum contact number length reached");
         } else {
             removeHint(ValidationHintType.INVALID_MAX_VALUE_LENGTH);
+        }
+
+        if (contactNumber.length() < MIN_CHAR_SIZE) {
+            addHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH, "Contact number should be minimum 9 digits");
+        } else {
+            removeHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH);
         }
     }
 
@@ -121,7 +179,13 @@ public class ContactNumberFieldComponent extends ValidatableFieldComponent<Strin
 
     @Override
     public String getFieldValue() {
-        return contactNumberField.getText();
+        String filteredDigits = contactNumberField.getText().replaceAll("[^0-9]", "").trim();
+
+        if (filteredDigits.length() > 2) {
+            filteredDigits = filteredDigits.substring(1);
+        }
+
+        return filteredDigits;
     }
 
     @Override

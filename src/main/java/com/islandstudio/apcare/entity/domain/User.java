@@ -7,7 +7,7 @@ import com.islandstudio.apcare.persistence.SoftDeletable;
 public class User implements SoftDeletable {
     protected final String userId;
     protected String fullName;
-    protected String nationalId; // TODO: May need to decide the formating
+    protected String nationalId;
     protected Gender gender;
     protected String contactNum;
     protected String email; // Nullable for patient

@@ -2,6 +2,7 @@ package com.islandstudio.apcare.presentation.component.navigation;
 
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.islandstudio.apcare.constant.view.ActionCommand;
+import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.ComponentProperty;
 
 import javax.swing.*;
@@ -19,7 +20,8 @@ public class NavigationDrawerToggleButton extends JButton {
         setFocusPainted(false);
         setPreferredSize(maxSize);
         setMaximumSize(maxSize);
-        setBackground(new Color(0x2D2D2D));
+        setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        setForeground(ColorPalette.PASTEL_VIOLET);
     }
 
     public void onToggle(Runnable executionFuc) {

@@ -13,6 +13,7 @@ public final class ActionCommand {
     public static final String RENDER_DOCTOR_MANAGEMENT_VIEW = "render-doctor-management-view";
     public static final String RENDER_MEDICAL_MANAGER_MANAGEMENT_VIEW = "render-medical-manager-management-view";
     public static final String RENDER_PATIENT_MANAGEMENT_VIEW = "render-patient-management-view";
+    public static final String ADD_USER = "add-user";
 
     /* Medical Manager */
     public static final String RENDER_MEDICAL_MANAGER_DEPARTMENT_VIEW = "render-medical-manager-department-view";

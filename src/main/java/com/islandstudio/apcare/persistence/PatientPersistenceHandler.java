@@ -67,11 +67,15 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
     }
 
     public synchronized List<Patient> getAllWithUserDetail() {
-        List<Patient> patients = getAll();
+        List<Patient> allPatients = getAll();
+        List<User> allUsers = AppContext.getContext().getUserPersistenceHandler().getAll();
 
-        return patients.stream()
+        return allPatients.stream()
                 .map(patient -> {
-                    User user = AppContext.getContext().getUserPersistenceHandler().getById(patient.getUserId());
+                    User user = allUsers.stream()
+                            .filter(u -> u.getUserId().equals(patient.getUserId()))
+                            .findFirst()
+                            .orElse(null);
 
                     if (user == null) return null;
 

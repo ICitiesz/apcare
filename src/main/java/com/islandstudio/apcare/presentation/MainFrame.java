@@ -12,6 +12,7 @@ import com.islandstudio.apcare.presentation.view.shared.LandingView;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Objects;
 
 /**
  *
@@ -36,6 +37,7 @@ public class MainFrame extends javax.swing.JFrame {
 
         getContentPane().add(PanelView.LANDING_VIEW, landingView);
         getContentPane().add(PanelView.MAIN_PANEL, mainPanel);
+        setIconImage(new ImageIcon(Objects.requireNonNull(this.getClass().getClassLoader().getResource("resources/icons/brand_logo.png"))).getImage());
     }
 
     public CardLayout getMainFrameLayout() {
