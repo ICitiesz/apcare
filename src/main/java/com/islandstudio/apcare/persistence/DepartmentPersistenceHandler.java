@@ -19,11 +19,12 @@ public class DepartmentPersistenceHandler extends BasePersistenceHandler<Departm
     public DepartmentPersistenceHandler(File persistenceFile){
         super(persistenceFile);
     }
-        
+   
+    
     public synchronized Department createDepartment(String name, String description, String medicalManagerId){      
-        boolean isExistByMedicalManagerId = getAll().stream()
-                .anyMatch(medicalmanager -> medicalmanager.getMedicalManagerId().equals(medicalManagerId));
-        if(isExistByMedicalManagerId){
+        boolean isExistByName = getAll().stream()
+                .anyMatch(department -> department.getDepartmentName().equals(name));
+        if(isExistByName){
             throw new IllegalArgumentException("Department already exist with the given medical manager id! ");
             }
         
@@ -36,7 +37,7 @@ public class DepartmentPersistenceHandler extends BasePersistenceHandler<Departm
         return department;
     }
     
-    public synchronized List<Department> getAllDepartmentsByMedicalManagerId(String medicalManagerId) {
+    public List<Department> getAllDepartmentsByMedicalManagerId(String medicalManagerId) {
         return getAll().stream()
                 .filter(department -> department.getMedicalManagerId().equals(medicalManagerId))
                 .toList();

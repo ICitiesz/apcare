@@ -52,7 +52,7 @@ public final class AuthenticationHandler {
                     case MEDICAL_MANAGER -> {
                         if (!user.getPassword().equals(password)) yield new AuthenticationResult.InvalidCredentials();
 
-                        MedicalManager medicalManager = AppContext.getContext().getMedicalManagerPersistenceHandler().getByUserId(user.getUserId());
+                        MedicalManager medicalManager = AppContext.getContext().getMedicalManagerPersistenceHandler().getMedicalManagerByUserId(user.getUserId());
 
                         UserContext.getInstance().createContext(medicalManager);
 

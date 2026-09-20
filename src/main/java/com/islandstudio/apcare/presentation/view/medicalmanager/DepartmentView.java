@@ -1,14 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package com.islandstudio.apcare.presentation.view.medicalmanager;
+
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.entity.domain.Department;
 import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
 import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 public class DepartmentView extends javax.swing.JPanel {
@@ -16,7 +15,7 @@ public class DepartmentView extends javax.swing.JPanel {
     private String columnName[] = {"Department", "Description"};
     private DefaultTableModel doctorTable = new DefaultTableModel();
     private String columnDoctor[]= {"Name", "Specialization"};
-    private int row = -1;
+    private DefaultComboBoxModel doctorWithoutDepartment = new DefaultComboBoxModel();
     private MedicalManager medicalManager = AppContext.
                 getContext().
                 getMedicalManagerPersistenceHandler().
@@ -24,20 +23,37 @@ public class DepartmentView extends javax.swing.JPanel {
                         getInstance().
                         getCurrentActiveUser().
                         getUserId());
-    private List<Department> allDepartment = AppContext.
+    private List<Department> allDepartments = getDepartments();
+    
+    private List<Department> getDepartments(){
+        return AppContext.
                 getContext().
                 getDepartmentPersistenceHandler().
                 getAllDepartmentsByMedicalManagerId(medicalManager.getMedicalManagerId());
-                
+    }
+    
+    private String[] getDoctorsWithoutDepartment(){
+        return AppContext.
+                getContext().
+                getDoctorPersistenceHandler().
+                getDoctorNamesWithoutDepartment(medicalManager.getMedicalManagerId());
+    }
+    
+    public static String capitalize(String s) {
+        if (s == null || s.isEmpty()) return s;
+        return Character.toUpperCase(s.charAt(0)) + s.substring(1).toLowerCase();
+    }
     
     public DepartmentView() {
         model.setColumnIdentifiers(columnName);
-        for(Department d : allDepartment){
+        for(Department d : getDepartments()){
             String value[] = {d.getDepartmentName(),d.getDepartmentDescription()};
             model.addRow(value);
         }
         doctorTable.setColumnIdentifiers(columnDoctor);
-        
+        for(String s : getDoctorsWithoutDepartment()){
+        doctorWithoutDepartment.addElement(s);
+            }
         initComponents();
     }
 
@@ -61,6 +77,10 @@ public class DepartmentView extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jLabel3 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        doctorCmb = new javax.swing.JComboBox<>();
+        jLabel4 = new javax.swing.JLabel();
+        assignBtn = new javax.swing.JButton();
 
         addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseReleased(java.awt.event.MouseEvent evt) {
@@ -87,42 +107,61 @@ public class DepartmentView extends javax.swing.JPanel {
 
         jLabel3.setText("Doctors Assigned: ");
 
+        jButton1.setText("Delete Department");
+
+        doctorCmb.setModel(doctorWithoutDepartment);
+
+        jLabel4.setText("Assign Doctor: ");
+
+        assignBtn.setText("Assign Doctor");
+        assignBtn.addActionListener(this::assignBtnActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(91, 91, 91)
-                .addComponent(createBtn)
-                .addGap(405, 405, 405)
-                .addComponent(updateBtn)
-                .addGap(33, 33, 33))
-            .addGroup(layout.createSequentialGroup()
                 .addGap(28, 28, 28)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 63, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel3)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(58, 58, 58))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(72, 72, 72)
+                        .addComponent(createBtn)
+                        .addGap(43, 43, 43)
+                        .addComponent(updateBtn)
+                        .addGap(44, 44, 44)
+                        .addComponent(jButton1)
+                        .addGap(151, 151, 151)
+                        .addComponent(assignBtn)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(75, 75, 75)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel2))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(nameTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(descriptionTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(51, 51, 51))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel1)
+                                    .addComponent(jLabel2))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(nameTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(descriptionTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(48, 48, 48))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel3)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(jLabel4)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(doctorCmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGap(0, 46, Short.MAX_VALUE))))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(28, 28, 28)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel1)
@@ -131,37 +170,81 @@ public class DepartmentView extends javax.swing.JPanel {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel2)
                             .addComponent(descriptionTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(55, 55, 55)
+                        .addGap(32, 32, 32)
                         .addComponent(jLabel3)
                         .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 208, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel4)
+                            .addComponent(doctorCmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(createBtn)
-                    .addComponent(updateBtn))
+                    .addComponent(updateBtn)
+                    .addComponent(jButton1)
+                    .addComponent(assignBtn))
                 .addGap(38, 38, 38))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    
     private void updateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateBtnActionPerformed
-        // TODO add your handling code here:
+        try{
+        String name = capitalize(nameTf.getText());
+        String description = capitalize(descriptionTf.getText());
+        //Update department invalid
+        }catch(NullPointerException e){
+            JOptionPane.showMessageDialog(null, "Invalid information! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }finally{
+            for(Department d : getDepartments()){
+                String value[] = {d.getDepartmentName(),d.getDepartmentDescription()};
+                model.addRow(value);
+            }
+        }
+        
     }//GEN-LAST:event_updateBtnActionPerformed
 
     private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
-        // TODO add your handling code here:
+        try{
+        String name = capitalize(nameTf.getText());
+        String description = capitalize(descriptionTf.getText());
+        AppContext.
+                getContext().
+                getDepartmentPersistenceHandler().
+                createDepartment(name, description, medicalManager.getMedicalManagerId());
+        }catch(NullPointerException e){
+            JOptionPane.showMessageDialog(null, "Invalid information! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }finally{
+            for(Department d : getDepartments()){
+                String value[] = {d.getDepartmentName(),d.getDepartmentDescription()};
+                model.addRow(value);
+            }
+        }
     }//GEN-LAST:event_createBtnActionPerformed
 
     private void formMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_formMouseReleased
-       row = jTable1.getSelectedRow();
+       int row = jTable1.getSelectedRow();
        if(row != -1){
-           nameTf.setText(allDepartment.get(row).getDepartmentName());
-           descriptionTf.setText(allDepartment.get(row).getDepartmentDescription());
+           nameTf.setText(allDepartments.get(row).getDepartmentName());
+           descriptionTf.setText(allDepartments.get(row).getDepartmentDescription());
            
         List<Doctor> doctors = AppContext.
                 getContext().
                 getDoctorPersistenceHandler().
-                getDoctorsByDepartmentId(allDepartment.get(row).getDepartmentId());  
+                getDoctorsByDepartmentId(allDepartments.get(row).getDepartmentId());  
         
         for(Doctor d : doctors){
             String value[] = {d.getFullName(),d.getSpecialization()};
@@ -171,13 +254,34 @@ public class DepartmentView extends javax.swing.JPanel {
       
     }//GEN-LAST:event_formMouseReleased
 
+    private void assignBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_assignBtnActionPerformed
+        // Incomplete
+        String doctor = doctorWithoutDepartment.getSelectedItem().toString();
+        if (doctor != null){
+            Doctor d = AppContext.
+                getContext().
+                getDoctorPersistenceHandler().
+                updateDoctorForDepartment(AppContext.getContext().getDoctorPersistenceHandler().getIdByName(doctorWithoutDepartment.getSelectedItem().toString()),
+                        getDepartments().get(jTable1.getSelectedRow()).getDepartmentId(),
+                        medicalManager.getMedicalManagerId());
+        }else{
+            JOptionPane.showMessageDialog(null, "Please select a doctor to assign! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_assignBtnActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton assignBtn;
     private javax.swing.JButton createBtn;
     private javax.swing.JTextField descriptionTf;
+    private javax.swing.JComboBox<String> doctorCmb;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
