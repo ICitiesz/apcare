@@ -52,8 +52,8 @@ public class DepartmentView extends javax.swing.JPanel {
         }
         doctorTable.setColumnIdentifiers(columnDoctor);
         for(String s : getDoctorsWithoutDepartment()){
-        doctorWithoutDepartment.addElement(s);
-            }
+            doctorWithoutDepartment.addElement(s);
+        }
         initComponents();
     }
 
@@ -69,24 +69,18 @@ public class DepartmentView extends javax.swing.JPanel {
         createBtn = new javax.swing.JButton();
         updateBtn = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        jTable1 = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         nameTf = new javax.swing.JTextField();
         descriptionTf = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        jTable2 = new javax.swing.JTable();
         jLabel3 = new javax.swing.JLabel();
         deleteBtn = new javax.swing.JButton();
         doctorCmb = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
         assignBtn = new javax.swing.JButton();
-
-        addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseReleased(java.awt.event.MouseEvent evt) {
-                formMouseReleased(evt);
-            }
-        });
 
         createBtn.setText("Create Department");
         createBtn.addActionListener(this::createBtnActionPerformed);
@@ -94,16 +88,21 @@ public class DepartmentView extends javax.swing.JPanel {
         updateBtn.setText("Update Department");
         updateBtn.addActionListener(this::updateBtnActionPerformed);
 
-        jTable2.setModel(model
+        jTable1.setModel(model
         );
-        jScrollPane2.setViewportView(jTable2);
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                jTable1MouseReleased(evt);
+            }
+        });
+        jScrollPane2.setViewportView(jTable1);
 
         jLabel1.setText("Department Name: ");
 
         jLabel2.setText("Department Description: ");
 
-        jTable1.setModel(doctorTable);
-        jScrollPane1.setViewportView(jTable1);
+        jTable2.setModel(doctorTable);
+        jScrollPane1.setViewportView(jTable2);
 
         jLabel3.setText("Doctors Assigned: ");
 
@@ -131,31 +130,28 @@ public class DepartmentView extends javax.swing.JPanel {
                         .addGap(44, 44, 44)
                         .addComponent(deleteBtn)
                         .addGap(151, 151, 151)
-                        .addComponent(assignBtn)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addComponent(assignBtn))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(75, 75, 75)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel1)
-                                    .addComponent(jLabel2))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(nameTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(descriptionTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(48, 48, 48))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel3)
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                        .addGroup(layout.createSequentialGroup()
-                                            .addComponent(jLabel4)
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                            .addComponent(doctorCmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addGap(0, 46, Short.MAX_VALUE))))))
+                            .addComponent(jLabel3)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(jLabel1)
+                                        .addComponent(jLabel2))
+                                    .addGap(26, 26, 26)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(descriptionTf, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(nameTf, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel4)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(doctorCmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                .addGap(0, 42, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -195,25 +191,28 @@ public class DepartmentView extends javax.swing.JPanel {
             int row = jTable1.getSelectedRow();
             if (row == -1){
                 throw new NullPointerException();
-            }else{
+            }
             String name = capitalize(nameTf.getText());
             String description = capitalize(descriptionTf.getText());
-        Department department = AppContext.
+            if(name.trim().isEmpty() || description.trim().isEmpty()){
+                throw new NullPointerException();
+            }
+            Department department = AppContext.
                 getContext().
                 getDepartmentPersistenceHandler().
-                updateDepartment(getDepartments().get(jTable1.getSelectedRow()).getDepartmentId(), name, description, medicalManager.getMedicalManagerId());
-        if (department != null){
+                updateDepartment(getDepartments().get(jTable1.
+                            getSelectedRow()).getDepartmentId(), 
+                        name, description, medicalManager.getMedicalManagerId());
+            
+            String value[] = {name, description};
+            model.removeRow(row);
+            model.insertRow(row, value);
+            
             JOptionPane.showMessageDialog(null, "Department updated! \nName: " + 
                         department.getDepartmentName() + "\nDescription: " + 
                         department.getDepartmentDescription(),
                     "Error",
                     JOptionPane.INFORMATION_MESSAGE);
-        }else{
-             JOptionPane.showMessageDialog(null, "Update failed! ",
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE);           
-        }
-            }
         }catch(NullPointerException e){
             JOptionPane.showMessageDialog(null, "Invalid information! ",
                     "Error",
@@ -232,23 +231,22 @@ public class DepartmentView extends javax.swing.JPanel {
 
     private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
         try{
-        String name = capitalize(nameTf.getText());
-        String description = capitalize(descriptionTf.getText());
-        Department department = AppContext.
-                getContext().
-                getDepartmentPersistenceHandler().
-                createDepartment(name, description, medicalManager.getMedicalManagerId());
-        if (department != null){
+            String name = capitalize(nameTf.getText());
+            String description = capitalize(descriptionTf.getText());
+            if(name.trim().isEmpty() || description.trim().isEmpty()){
+                throw new NullPointerException();
+            }
+            Department department = AppContext.
+                    getContext().
+                    getDepartmentPersistenceHandler().
+                    createDepartment(name, description, medicalManager.getMedicalManagerId());
+            String value[] = {name,description};
+            model.addRow(value);
             JOptionPane.showMessageDialog(null, "Department created! \nName: " + 
-                        department.getDepartmentName() + "\nDescription: " + 
-                        department.getDepartmentDescription(),
-                    "Error",
-                    JOptionPane.INFORMATION_MESSAGE);
-        }else{
-             JOptionPane.showMessageDialog(null, "Create failed! ",
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE);           
-        }
+                            department.getDepartmentName() + "\nDescription: " + 
+                            department.getDepartmentDescription(),
+                        "Error",
+                        JOptionPane.INFORMATION_MESSAGE);
         }catch(NullPointerException e){
             JOptionPane.showMessageDialog(null, "Invalid information! ",
                     "Error",
@@ -257,61 +255,31 @@ public class DepartmentView extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
-        }finally{
-            for(Department d : getDepartments()){
-                String value[] = {d.getDepartmentName(),d.getDepartmentDescription()};
-                model.addRow(value);
-            }
         }
     }//GEN-LAST:event_createBtnActionPerformed
 
-    private void formMouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_formMouseReleased
-       int row = jTable1.getSelectedRow();
-       if(row != -1){
-           nameTf.setText(allDepartments.get(row).getDepartmentName());
-           descriptionTf.setText(allDepartments.get(row).getDepartmentDescription());
-           
-        List<Doctor> doctors = AppContext.
-                getContext().
-                getDoctorPersistenceHandler().
-                getDoctorsByDepartmentId(allDepartments.get(row).getDepartmentId());  
-        
-        for(Doctor d : doctors){
-            String value[] = {d.getFullName(),d.getSpecialization()};
-            doctorTable.addRow(value);
-            }
-       }
-      
-    }//GEN-LAST:event_formMouseReleased
-
     private void assignBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_assignBtnActionPerformed
         int row = jTable1.getSelectedRow();
-        if (row != -1){
-            String doctor = doctorWithoutDepartment.getSelectedItem().toString();
-            if (doctor != null){
-                Doctor d = AppContext.
-                    getContext().
-                    getDoctorPersistenceHandler().
-                    updateDoctorForDepartment(AppContext.getContext().getDoctorPersistenceHandler().getIdByName(doctorWithoutDepartment.getSelectedItem().toString()),
-                            getDepartments().get(row).getDepartmentId(),
-                            medicalManager.getMedicalManagerId());
-                if(d != null){
-                JOptionPane.showMessageDialog(null, "Doctor assigned! \nName: " + 
-                            d.getFullName(),
-                        "Error",
-                        JOptionPane.INFORMATION_MESSAGE);            
-                }else{
-                     JOptionPane.showMessageDialog(null, "Assign failed! ",
-                            "Error",
-                            JOptionPane.ERROR_MESSAGE);           
-                }
-            }else{
-                JOptionPane.showMessageDialog(null, "Please select a doctor to assign! ",
-                        "Error",
-                        JOptionPane.ERROR_MESSAGE);
+        String doctor = doctorCmb.getSelectedItem().toString();
+        if (doctor != null){
+            AppContext.
+                getContext().
+                getDoctorPersistenceHandler().
+                updateDoctorForDepartment(AppContext.
+                          getContext().
+                          getDoctorPersistenceHandler().
+                          getIdByName(doctor),
+                        getDepartments().get(row).getDepartmentId());
+            doctorWithoutDepartment.removeAllElements();
+            for(String s : getDoctorsWithoutDepartment()){
+                doctorWithoutDepartment.addElement(s);
             }
+            JOptionPane.showMessageDialog(null, "Doctor assigned! \nName: " + 
+                        doctor,
+                    "Error",
+                    JOptionPane.INFORMATION_MESSAGE);            
         }else{
-            JOptionPane.showMessageDialog(null, "Invalid information! ",
+            JOptionPane.showMessageDialog(null, "Please select a doctor to assign! ",
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
         }
@@ -328,12 +296,15 @@ public class DepartmentView extends javax.swing.JPanel {
                 getDoctorPersistenceHandler().
                 getDoctorsByDepartmentId(allDepartments.get(row).getDepartmentId());
             for(Doctor d : doctors){
-                AppContext.getContext().getDoctorPersistenceHandler().updateDoctorForDepartment(d.getDoctorId(),null,d.getMedicalManagerId());
+                AppContext.getContext().getDoctorPersistenceHandler().updateDoctorForDepartment(d.getDoctorId(),null);
             }
+            
             AppContext.
                 getContext().
                 getDepartmentPersistenceHandler().
-                softDeleteById(getDepartments().get(jTable1.getSelectedRow()).getDepartmentId());
+                softDeleteById(getDepartments().get(jTable2.getSelectedRow()).getDepartmentId());
+            
+            model.removeRow(row);
             JOptionPane.showMessageDialog(null, "Department deleted!",
                     "Info",
                     JOptionPane.INFORMATION_MESSAGE);
@@ -346,13 +317,27 @@ public class DepartmentView extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
-        }finally{
-            for(Department d : getDepartments()){
-                String value[] = {d.getDepartmentName(),d.getDepartmentDescription()};
-                model.addRow(value);
-            }
         }
     }//GEN-LAST:event_deleteBtnActionPerformed
+
+    private void jTable1MouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseReleased
+        int row = jTable1.getSelectedRow();
+        
+        String name = String.valueOf(model.getValueAt(row, 0));
+        String description = String.valueOf(model.getValueAt(row, 1));
+        nameTf.setText(name);
+        descriptionTf.setText(description);
+           
+        List<Doctor> doctors = AppContext.
+                getContext().
+                getDoctorPersistenceHandler().
+                getDoctorsByDepartmentId(allDepartments.get(row).getDepartmentId());  
+        
+        for(Doctor d : doctors){
+            String value[] = {d.getFullName(),d.getSpecialization()};
+            doctorTable.addRow(value);
+        }
+    }//GEN-LAST:event_jTable1MouseReleased
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

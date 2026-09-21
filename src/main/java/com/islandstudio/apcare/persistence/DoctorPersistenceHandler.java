@@ -41,12 +41,10 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
     }
 
     public synchronized Doctor updateDoctorForDepartment(String doctorId,
-            String departmentId,
-            String medicalManagerId) {
+            String departmentId) {
         Doctor doctor = new Doctor(
                 doctorId,
-                departmentId,
-                medicalManagerId
+                departmentId
         );
 
         save(doctor, true);
