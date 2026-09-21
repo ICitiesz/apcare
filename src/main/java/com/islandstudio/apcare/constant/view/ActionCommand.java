@@ -30,6 +30,11 @@ public final class ActionCommand {
     public static final String RENDER_LOG_VITAL_SIGNS_VIEW = "render-log-vital-signs-view";
     public static final String RENDER_PATIENT_MEDICAL_RECORD_VIEW = "render-patient-medical-record-view";
 
+    /* Patient */
+    public static final String RENDER_PATIENT_APPOINTMENT_VIEW = "render-patient-appointment-view";
+    public static final String RENDER_PATIENT_FEEDBACK_VIEW = "render-patient-feedback-view";
+    public static final String RENDER_PATIENT_PAYMENT_VIEW = "render-patient-payment-view";
+
     public static boolean validateAction(String receivedAction, String targetAction) {
         return receivedAction.equals(targetAction);
     }
