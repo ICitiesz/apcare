@@ -2,12 +2,15 @@ package com.islandstudio.apcare.presentation.view.doctor;
 
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.constant.io.PersistenceFile;
 import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.entity.domain.Medicine;
 import com.islandstudio.apcare.entity.domain.Prescription;
 import com.islandstudio.apcare.entity.domain.PrescriptionDetail;
 import com.islandstudio.apcare.entity.domain.User;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -78,12 +81,44 @@ public class DigitalPrescription extends javax.swing.JPanel
     {
         DefaultTableModel model = (DefaultTableModel) medicineTable.getModel();
         model.setRowCount(0);
-        AppContext.getContext().getMedicinePersistenceHandler().getAll().stream()
-                .filter(medicine -> !medicine.isDeleted())
-                .forEach(medicine -> model.addRow(new Object[]{
-                    medicine.getMedicineId(), medicine.getName(), medicine.getFunction(),
-                    medicine.getDosage(), medicine.getFrequency(), medicine.getDuration()
-                }));
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(
+                PersistenceFile.MEDICINE.getPersistenceFile())))
+        {
+            String dataRow;
+            while ((dataRow = reader.readLine()) != null)
+            {
+                String[] medicineData = dataRow.split(",", -1);
+                if (medicineData.length < 6)
+                {
+                    continue;
+                }
+                if (medicineData.length >= 9
+                        && Boolean.parseBoolean(medicineData[8].trim()))
+                {
+                    continue;
+                }
+
+                model.addRow(new Object[]{
+                    getMedicineValue(medicineData[0]),
+                    getMedicineValue(medicineData[1]),
+                    getMedicineValue(medicineData[2]),
+                    getMedicineValue(medicineData[3]),
+                    getMedicineValue(medicineData[4]),
+                    getMedicineValue(medicineData[5])
+                });
+            }
+        }
+        catch (IOException exception)
+        {
+            showMessage("Unable to read medicine.txt.", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private String getMedicineValue(String value)
+    {
+        String trimmedValue = value.trim();
+        return trimmedValue.equalsIgnoreCase("NULL") ? "" : trimmedValue;
     }
 
     private void selectButtonActionPerformed(java.awt.event.ActionEvent evt)

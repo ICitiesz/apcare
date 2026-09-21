@@ -4,9 +4,7 @@ import com.islandstudio.apcare.constant.io.PersistenceFile;
 import com.islandstudio.apcare.persistence.DoctorPersistenceHandler;
 import com.islandstudio.apcare.persistence.AppointmentPersistenceHandler;
 import com.islandstudio.apcare.persistence.LabRequestPersistenceHandler;
-import com.islandstudio.apcare.persistence.LeavePersistenceHandler;
 import com.islandstudio.apcare.persistence.MedicalRecordPersistenceHandler;
-import com.islandstudio.apcare.persistence.MedicinePersistenceHandler;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.MedicalManagerPersistenceHandler;
 import com.islandstudio.apcare.persistence.PrescriptionPersistenceHandler;
@@ -27,11 +25,9 @@ public final class AppContext {
     private final AppointmentPersistenceHandler appointmentPersistenceHandler;
     private final MedicalManagerPersistenceHandler medicalManagerPersistenceHandler;
     private final LabRequestPersistenceHandler labRequestPersistenceHandler;
-    private final LeavePersistenceHandler leavePersistenceHandler;
     private final MedicalRecordPersistenceHandler medicalRecordPersistenceHandler;
     private final PrescriptionPersistenceHandler prescriptionPersistenceHandler;
     private final PrescriptionDetailPersistenceHandler prescriptionDetailPersistenceHandler;
-    private final MedicinePersistenceHandler medicinePersistenceHandler;
     private final TestTypePersistenceHandler testTypePersistenceHandler;
 
     private final AuthenticationHandler authenticationHandler;
@@ -44,11 +40,9 @@ public final class AppContext {
         this.appointmentPersistenceHandler = new AppointmentPersistenceHandler(PersistenceFile.APPOINTMENT.getPersistenceFile());
         this.medicalManagerPersistenceHandler = new MedicalManagerPersistenceHandler(PersistenceFile.MEDICAL_MANAGER.getPersistenceFile());
         this.labRequestPersistenceHandler = new LabRequestPersistenceHandler(PersistenceFile.LAB_REQUEST.getPersistenceFile());
-        this.leavePersistenceHandler = new LeavePersistenceHandler(PersistenceFile.LEAVE.getPersistenceFile());
         this.medicalRecordPersistenceHandler = new MedicalRecordPersistenceHandler(PersistenceFile.MEDICAL_RECORD.getPersistenceFile());
         this.prescriptionPersistenceHandler = new PrescriptionPersistenceHandler(PersistenceFile.PRESCRIPTION.getPersistenceFile());
         this.prescriptionDetailPersistenceHandler = new PrescriptionDetailPersistenceHandler(PersistenceFile.PRESCRIPTION_DETAIL.getPersistenceFile());
-        this.medicinePersistenceHandler = new MedicinePersistenceHandler(PersistenceFile.MEDICINE.getPersistenceFile());
         this.testTypePersistenceHandler = new TestTypePersistenceHandler(PersistenceFile.TEST_TYPE.getPersistenceFile());
 
         this.idCounterManager = new IdCounterManager(userPersistenceHandler, patientPersistenceHandler, doctorPersistenceHandler,medicalManagerPersistenceHandler);
@@ -98,11 +92,6 @@ public final class AppContext {
         return labRequestPersistenceHandler;
     }
 
-    public LeavePersistenceHandler getLeavePersistenceHandler()
-    {
-        return leavePersistenceHandler;
-    }
-
     public MedicalRecordPersistenceHandler getMedicalRecordPersistenceHandler()
     {
         return medicalRecordPersistenceHandler;
@@ -116,11 +105,6 @@ public final class AppContext {
     public PrescriptionDetailPersistenceHandler getPrescriptionDetailPersistenceHandler()
     {
         return prescriptionDetailPersistenceHandler;
-    }
-
-    public MedicinePersistenceHandler getMedicinePersistenceHandler()
-    {
-        return medicinePersistenceHandler;
     }
 
     public TestTypePersistenceHandler getTestTypePersistenceHandler()

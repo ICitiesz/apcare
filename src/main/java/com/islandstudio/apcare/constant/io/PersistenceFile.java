@@ -13,7 +13,6 @@ public enum PersistenceFile {
     FEEDBACK(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "feedback.txt")),
     DEPARTMENT(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "department.txt")),
     LAB_REQUEST(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "lab_request.txt")),
-    LEAVE(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "leave.txt")),
     MEDICAL_RECORD(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "medical_record.txt")),
     PRESCRIPTION(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "prescription.txt")),
     PRESCRIPTION_DETAIL(new File(DataDirectory.PERSISTENCE_DIRECTORY.getDirectory(), "prescription_detail.txt")),
