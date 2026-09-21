@@ -7,29 +7,58 @@ public class Doctor extends User implements SoftDeletable {
     private String specialization;
     private double baseConsultationRate;
     private String qualification;
-    private String medicalManagerId; // Foreign key
+    private String departmentId;  // Foreign key
+    private String medicalManagerId;  // Foreign key
 
     private boolean isDeleted;
 
-    public Doctor(String doctorId, String specialization, double baseConsultationRate, String qualification, String medicalManagerId, String userId, boolean isDeleted) {
+    public Doctor(
+            String doctorId,
+            String specialization,
+            double baseConsultationRate,
+            String qualification,
+            String departmentId,
+            String medicalManagerId,
+            String userId,
+            boolean isDeleted
+    ) {
         super(userId);
 
         this.doctorId = doctorId;
         this.specialization = specialization;
         this.baseConsultationRate = baseConsultationRate;
         this.qualification = qualification;
-        this.isDeleted = isDeleted;
+        this.departmentId = departmentId;
         this.medicalManagerId = medicalManagerId;
+        this.isDeleted = isDeleted;
     }
 
-    public Doctor(Doctor doctor, User user) {
+    public Doctor(String doctorId, String specialization, double baseConsultationRate,
+                  String qualification, String departmentId, String medicalManagerId,
+                  User user, boolean isDeleted)
+    {
         super(user);
 
-        this.doctorId = doctor.getDoctorId();
-        this.specialization = doctor.getSpecialization();
-        this.baseConsultationRate = doctor.getBaseConsultationRate();
-        this.qualification = doctor.getQualification();
-        this.medicalManagerId = doctor.getMedicalManagerId();
+        this.doctorId = doctorId;
+        this.specialization = specialization;
+        this.baseConsultationRate = baseConsultationRate;
+        this.qualification = qualification;
+        this.departmentId = departmentId;
+        this.medicalManagerId = medicalManagerId;
+        this.isDeleted = isDeleted;
+    }
+
+    public Doctor(Doctor doctor, User user)
+    {
+        super(user);
+
+        this.doctorId = doctor.doctorId;
+        this.specialization = doctor.specialization;
+        this.baseConsultationRate = doctor.baseConsultationRate;
+        this.qualification = doctor.qualification;
+        this.departmentId = doctor.departmentId;
+        this.medicalManagerId = doctor.medicalManagerId;
+        this.isDeleted = doctor.isDeleted;
     }
 
     @Override
@@ -80,5 +109,15 @@ public class Doctor extends User implements SoftDeletable {
 
     public String getMedicalManagerId() {
         return medicalManagerId;
+    }
+
+    public String getDepartmentId()
+    {
+        return departmentId;
+    }
+
+    public void setDepartmentId(String departmentId)
+    {
+        this.departmentId = departmentId;
     }
 }

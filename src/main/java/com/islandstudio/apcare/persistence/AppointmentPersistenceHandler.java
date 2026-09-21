@@ -20,9 +20,9 @@ public final class AppointmentPersistenceHandler extends BasePersistenceHandler<
         super(persistenceFile);
     }
 
-    public synchronized Appointment createAppointment(LocalDateTime date, AppointmentStatus status, 
+    public synchronized Appointment createAppointment(LocalDateTime date, AppointmentStatus status,
                                                        String patientId, String doctorId) {
-        
+
         String appointmentId = AppContext.getContext().getIdCounterManager().getNextSequenceAppointmentId();
 
         Appointment appointment = new Appointment(
@@ -50,6 +50,17 @@ public final class AppointmentPersistenceHandler extends BasePersistenceHandler<
         return getAll().stream()
                 .filter(appointment -> !appointment.isDeleted() && appointment.getDoctorId().equals(doctorId))
                 .collect(Collectors.toList());
+    }
+
+    public synchronized Appointment updateAppointmentStatus(String appointmentId, AppointmentStatus newStatus) {
+        Appointment appointment = getById(appointmentId);
+
+        if (appointment == null) return null;
+
+        appointment.setStatus(newStatus);
+        save(appointment, true);
+
+        return appointment;
     }
 
     @Override

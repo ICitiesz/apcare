@@ -6,7 +6,7 @@ import com.islandstudio.apcare.utils.DataUtil;
 import java.util.Optional;
 
 public final class MedicalManagerData {
-    private String managerId;
+    private String medicalManagerId;
 
     /* Foreign Key */
     private String userId;
@@ -14,17 +14,17 @@ public final class MedicalManagerData {
     /* Foreign Object */
     private UserData userData;
 
-    public MedicalManagerData(String managerId, String userId) {
-        this.managerId = managerId;
+    public MedicalManagerData(String medicalManagerId, String userId) {
+        this.medicalManagerId = medicalManagerId;
         this.userId = userId;
     }
 
-    public String getManagerId() {
-        return managerId;
+    public String getMedicalManagerId() {
+        return medicalManagerId;
     }
 
-    public void setManagerId(String managerId) {
-        this.managerId = managerId;
+    public void setMedicalManagerId(String medicalManagerId) {
+        this.medicalManagerId = medicalManagerId;
     }
 
     public String getUserId() {
@@ -60,7 +60,7 @@ public final class MedicalManagerData {
         @Override
         public String toDataRow(MedicalManagerData dataEntity) {
             return constructDataRow(
-                    getValueAsString(dataEntity.managerId),
+                    getValueAsString(dataEntity.medicalManagerId),
                     getValueAsString(dataEntity.userId)
             );
         }

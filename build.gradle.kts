@@ -21,6 +21,7 @@ dependencies {
     implementation(libs.flatlaf)
     implementation(libs.flatlaf.extras)
     implementation(libs.jfreechart)
+    implementation(libs.jcalandar)
 }
 
 java {
@@ -59,4 +60,3 @@ tasks.processResources {
 
     from("src/main/resources/log4j2.xml")
 }
-
