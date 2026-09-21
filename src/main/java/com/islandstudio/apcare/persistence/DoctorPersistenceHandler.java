@@ -40,6 +40,27 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
         return doctor;
     }
 
+    public synchronized Doctor updateDoctorForDepartment(String doctorId,
+            String departmentId,
+            String medicalManagerId) {
+        Doctor doctor = new Doctor(
+                doctorId,
+                departmentId,
+                medicalManagerId
+        );
+
+        save(doctor, true);
+
+        return doctor;
+    }
+
+    public synchronized String getIdByName(String name) {
+        return getAllWithUserDetail().stream()
+                .filter(doctor -> doctor.getFullName().equals(name))
+                .findAny()
+                .toString();
+    }
+
     public synchronized Doctor getDoctorByUserId(String userId) {
         return getAll().stream()
                 .filter(doctor -> doctor.getUserId().equals(userId))
@@ -68,11 +89,26 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
 
 
 
+
     public String[] getDoctorNamesByMedicalManagerId(String medicalManagerId) {
         return getAllWithUserDetail().stream()
-                .filter(doctor -> doctor.getMedicalManagerId() != null && doctor.getMedicalManagerId().equals(medicalManagerId))
+                .filter(doctor -> doctor.getMedicalManagerId() != null && doctor.getMedicalManagerId().equals(medicalManagerId) && doctor.isDeleted() == false)
                 .map(doctor -> doctor.getFullName())
                 .toArray(String[]::new);
+    }
+
+    public String[] getDoctorNamesWithoutDepartment(String medicalManagerId){
+        return getAllWithUserDetail().stream()
+                .filter(doctor -> doctor.getMedicalManagerId() != null && doctor.getMedicalManagerId().equals(medicalManagerId))
+                .filter(doctor -> doctor.getDepartmentId() == null && doctor.isDeleted() == false)
+                .map(doctor -> doctor.getFullName())
+                .toArray(String[]::new);
+    }
+
+    public synchronized List<Doctor> getDoctorsByDepartmentId(String departmentId){
+        return getAll().stream()
+                .filter(doctor -> doctor.getDepartmentId() != null && doctor.getDepartmentId().equals(departmentId) && doctor.isDeleted() == false)
+                .toList();
     }
 
     @Override

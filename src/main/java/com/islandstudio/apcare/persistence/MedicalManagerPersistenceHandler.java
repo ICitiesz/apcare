@@ -20,7 +20,7 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
     
     public synchronized MedicalManager createMedicalManager(String userId){      
         boolean isExistByUserId = getAll().stream()
-                .anyMatch(medicalmanager -> medicalmanager.getUserId().equals(userId));
+                .anyMatch(medicalManager -> medicalManager.getUserId().equals(userId) && medicalManager.isDeleted() == false);
         if(isExistByUserId){
             throw new IllegalArgumentException("User already exist with the given user id! ");
         }
@@ -32,25 +32,6 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
         save(medicalmanager, false);
         
         return medicalmanager;
-    }
-
-    public synchronized MedicalManager getByUserId(String userId) {
-        List<User> allUsers = AppContext.getContext().getUserPersistenceHandler().getAll();
-
-        return getAll().stream()
-                .filter(medicalManager -> medicalManager.getUserId().equals(userId))
-                .findFirst()
-                .map(medicalManager -> {
-                    User user = allUsers.stream()
-                            .filter(u -> u.getUserId().equals(medicalManager.getUserId()))
-                            .findFirst()
-                            .orElse(null);
-
-                    if (user == null) return null;
-
-                    return new MedicalManager(medicalManager, user);
-                })
-                .orElse(null);
     }
 
     public synchronized List<MedicalManager> getAllWithUserDetail() {
@@ -68,23 +49,9 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
                 .toList();
     }
 
-    @Override
-    public synchronized MedicalManager getById(String id) {
-        MedicalManager medicalManager = super.getById(id);
-
-        if (medicalManager == null) return null;
-
-        User user = AppContext.getContext().getUserPersistenceHandler().getById(medicalManager.getUserId());
-
-        if (user == null) return null;
-
-        return new MedicalManager(medicalManager, user);
-    }
-
-
     public synchronized MedicalManager getMedicalManagerByUserId(String userId) {
-        return getAll().stream()
-                .filter(medicalManager -> medicalManager.getUserId().equals(userId))
+        return getAllWithUserDetail().stream()
+                .filter(medicalManager -> medicalManager.getUserId().equals(userId) && medicalManager.isDeleted() == false)
                 .findFirst()
                 .orElse(null);
     }
