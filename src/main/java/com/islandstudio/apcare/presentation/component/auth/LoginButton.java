@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.presentation.component.auth;
 
+import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.constant.AuthIdentifier;
 import com.islandstudio.apcare.constant.view.ActionCommand;
@@ -33,6 +34,8 @@ public class LoginButton extends JButton {
         this.authenticationComponent = authenticationComponent;
 
         setText(PATIENT_LOGIN_TEXT);
+        setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        setForeground(ColorPalette.PASTEL_VIOLET);
         setActionCommand(ActionCommand.LOGIN_AS_PATIENT); // Default
         addActionListener(this::executeLogin);
 

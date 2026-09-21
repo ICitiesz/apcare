@@ -6,6 +6,8 @@ public final class ActionCommand {
     public static final String LOGIN_AS_STAFF = "login-as-staff";
     public static final String REGISTER_AS_PATIENT = "register-as-patient";
     public static final String LOGOUT = "logout";
+    public static final String UPDATE_GENERAL_USER_INFO = "update-general-user-info";
+    public static final String UPDATE_PASSWORD = "update-password";
 
     /* Admin */
     public static final String RENDER_ADMIN_HOME_VIEW = "render-admin-home-view";
@@ -13,6 +15,14 @@ public final class ActionCommand {
     public static final String RENDER_DOCTOR_MANAGEMENT_VIEW = "render-doctor-management-view";
     public static final String RENDER_MEDICAL_MANAGER_MANAGEMENT_VIEW = "render-medical-manager-management-view";
     public static final String RENDER_PATIENT_MANAGEMENT_VIEW = "render-patient-management-view";
+    public static final String RENDER_INSURANCE_COMPANY_MANAGEMENT_VIEW = "render-insurance-company-management-view";
+    public static final String RENDER_ROOM_MANAGEMENT_VIEW = "render-room-management-view";
+    public static final String ADD_USER = "add-user";
+
+    /* Medical Manager */
+    public static final String RENDER_MEDICAL_MANAGER_DEPARTMENT_VIEW = "render-medical-manager-department-view";
+    public static final String RENDER_STATISTICS_VIEW = "render-statistics-view";
+    public static final String RENDER_SHIFT_ROSTER_VIEW = "render-shift-roster-view";
 
     /* Doctor */
     public static final String RENDER_DOCTOR_EDIT_PROFILE_VIEW = "render-doctor-edit-profile-view";

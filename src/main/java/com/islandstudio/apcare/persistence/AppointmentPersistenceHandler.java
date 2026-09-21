@@ -1,72 +1,100 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.constant.AppointmentStatus;
-import com.islandstudio.apcare.entity.data.AppointmentData;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.utils.DataUtil;
-import java.io.BufferedReader;
+
 import java.io.File;
+import java.time.LocalDateTime;
 import java.io.FileReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
-public final class AppointmentPersistenceHandler
-{
-    private final File persistenceFile;
+public final class AppointmentPersistenceHandler extends BasePersistenceHandler<Appointment> {
 
-    public AppointmentPersistenceHandler(File persistenceFile)
-    {
-        this.persistenceFile = persistenceFile;
+    public AppointmentPersistenceHandler(File persistenceFile) {
+        super(persistenceFile);
     }
 
-    public synchronized List<AppointmentData> getAll()
-    {
-        List<AppointmentData> appointments = new ArrayList<>();
-        AppointmentData.DataEntityConfig config = new AppointmentData.DataEntityConfig();
+    public synchronized Appointment createAppointment(LocalDateTime date, AppointmentStatus status,
+                                                       String patientId, String doctorId) {
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(persistenceFile)))
-        {
-            reader.lines().map(DataUtil::splitDataColumn).map(config::toDataEntity)
-                    .filter(java.util.Optional::isPresent).map(java.util.Optional::get)
-                    .forEach(appointments::add);
-        }
-        catch (IOException exception)
-        {
-            throw new IllegalStateException("Unable to read appointments", exception);
-        }
-        return appointments;
+        String appointmentId = AppContext.getContext().getIdCounterManager().getNextSequenceAppointmentId();
+
+        Appointment appointment = new Appointment(
+                appointmentId,
+                date,
+                status,
+                patientId,
+                doctorId,
+                false
+        );
+
+        save(appointment, false);
+        return appointment;
     }
 
-    public synchronized boolean updateStatus(String appointmentId, AppointmentStatus status)
-    {
-        try
-        {
-            List<String> rows = Files.readAllLines(persistenceFile.toPath(), StandardCharsets.UTF_8);
-            boolean updated = false;
 
-            for (int index = 0; index < rows.size(); index++)
-            {
-                String[] columns = DataUtil.splitDataColumn(rows.get(index));
-                if (columns.length == 5 && appointmentId.equals(columns[0]))
-                {
-                    columns[2] = status.name();
-                    rows.set(index, String.join(DataUtil.DATA_DELIMITER, columns));
-                    updated = true;
-                    break;
-                }
-            }
+    public synchronized List<Appointment> getAppointmentsByPatientId(String patientId) {
+        return getAll().stream()
+                .filter(appointment -> !appointment.isDeleted() && appointment.getPatientId().equals(patientId))
+                .collect(Collectors.toList());
+    }
 
-            if (updated)
-            {
-                Files.write(persistenceFile.toPath(), rows, StandardCharsets.UTF_8);
-            }
-            return updated;
-        }
-        catch (IOException exception)
-        {
-            throw new IllegalStateException("Unable to update appointment status", exception);
-        }
+
+    public synchronized List<Appointment> getAppointmentsByDoctorId(String doctorId) {
+        return getAll().stream()
+                .filter(appointment -> !appointment.isDeleted() && appointment.getDoctorId().equals(doctorId))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    protected String getId(Appointment entity) {
+        return entity.getAppointmentId();
+    }
+
+    @Override
+    protected int getDataColumnLength() {
+        return 6;
+    }
+
+    @Override
+    protected Appointment fromDataRow(String[] dataRow) {
+        if (!DataUtil.isValidDataColumnLength(dataRow, getDataColumnLength())) return null;
+
+        return new Appointment(
+                getValueFromString(dataRow[0]),                           // appointmentId (String)
+                getValueFromString(dataRow[1], null, LocalDateTime::parse),// date (LocalDateTime)
+                getValueFromString(dataRow[2], null, AppointmentStatus::valueOf), // status (AppointmentStatus)
+                getValueFromString(dataRow[3]),                           // patientId (String)
+                getValueFromString(dataRow[4]),                           // doctorId (String)
+                getValueFromString(dataRow[5], false, Boolean::parseBoolean) // isDeleted (boolean)
+        );
+    }
+
+    @Override
+    protected String toDataRow(Appointment entity) {
+        return constructDataRow(
+                getValueAsString(entity.getAppointmentId()),
+                getValueAsString(entity.getDate()),
+                getValueAsString(entity.getStatus()),
+                getValueAsString(entity.getPatientId()),
+                getValueAsString(entity.getDoctorId()),
+                getValueAsString(entity.isDeleted())
+        );
+    }
+
+    @Override
+    protected void validate(Appointment entity) {
+
     }
 }

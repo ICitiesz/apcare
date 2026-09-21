@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.persistence;
 
+import com.islandstudio.apcare.constant.BloodType;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.Patient;
 import com.islandstudio.apcare.entity.domain.User;
@@ -66,11 +67,15 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
     }
 
     public synchronized List<Patient> getAllWithUserDetail() {
-        List<Patient> patients = getAll();
+        List<Patient> allPatients = getAll();
+        List<User> allUsers = AppContext.getContext().getUserPersistenceHandler().getAll();
 
-        return patients.stream()
+        return allPatients.stream()
                 .map(patient -> {
-                    User user = AppContext.getContext().getUserPersistenceHandler().getById(patient.getUserId());
+                    User user = allUsers.stream()
+                            .filter(u -> u.getUserId().equals(patient.getUserId()))
+                            .findFirst()
+                            .orElse(null);
 
                     if (user == null) return null;
 
@@ -97,7 +102,7 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
         return new Patient(
                 getValueFromString(dataRow[0]),
                 getValueFromString(dataRow[1]),
-                getValueFromString(dataRow[2]),
+                getValueFromString(dataRow[2], null, BloodType::valueOf),
                 getValueFromString(dataRow[3]),
                 getValueFromString(dataRow[4]),
                 getValueFromString(dataRow[5], false, Boolean::parseBoolean)

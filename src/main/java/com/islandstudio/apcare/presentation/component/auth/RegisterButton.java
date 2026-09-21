@@ -1,6 +1,7 @@
 package com.islandstudio.apcare.presentation.component.auth;
 
 import com.islandstudio.apcare.constant.view.ActionCommand;
+import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.presentation.MainFrame;
 
@@ -23,8 +24,9 @@ public class RegisterButton extends JButton {
 
         setText(REGISTER_TEXT);
         setActionCommand(ActionCommand.REGISTER_AS_PATIENT);
-
-        EventQueue.invokeLater(() -> setFont(FontManager.getGoogleSansMedium().deriveFont(15f)));
+        setFont(FontManager.getGoogleSansMedium().deriveFont(15f));
+        setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        setForeground(ColorPalette.PASTEL_VIOLET);
     }
 
     public void onRegister(Function<RegisterButton, Boolean[]> fieldValidationStatus) {

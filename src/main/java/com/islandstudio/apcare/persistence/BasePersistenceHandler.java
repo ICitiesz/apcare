@@ -66,7 +66,7 @@ public abstract class BasePersistenceHandler<T extends SoftDeletable> {
     public synchronized void save(T entity, boolean isUpdate) {
         validate(entity);
 
-        List<T> allData = getAll();
+        ArrayList<T> allData = new ArrayList<>(getAll());
 
         Optional<T> result =  allData.stream()
                 .filter(innerEntity -> getId(innerEntity).equals(getId(entity)))

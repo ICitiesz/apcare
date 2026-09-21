@@ -8,6 +8,7 @@ public final class PanelView {
     public static final String REGISTRATION_VIEW = "REGISTRATION_VIEW";
     public static final String LANDING_VIEW = "LANDING_VIEW";
     public static final String MAIN_PANEL = "MAIN_PANEL";
+    public static final String USER_PROFILE_VIEW = "USER_PROFILE_VIEW";
 
     /* Admin */
     public static final String ADMIN_HOME_VIEW = "ADMIN_HOME_VIEW";
@@ -20,10 +21,18 @@ public final class PanelView {
     public static final String MEDICAL_MANAGER_DETAIL_VIEW = "MEDICAL_MANAGER_DETAIL_VIEW";
     public static final String PATIENT_MANAGEMENT_VIEW = "PATIENT_MANAGEMENT_VIEW";
     public static final String PATIENT_DETAIL_VIEW = "PATIENT_DETAIL_VIEW";
+    public static final String INSURANCE_COMPANY_MANAGEMENT_VIEW = "INSURANCE_COMPANY_MANAGEMENT_VIEW";
+    public static final String ROOM_MANAGEMENT_VIEW = "ROOM_MANAGEMENT_VIEW";
+    public static final String INSURANCE_COMPANY_DETAIL_VIEW = "INSURANCE_COMPANY_DETAIL_VIEW";
+    public static final String ROOM_DETAIL_VIEW = "ROOM_DETAIL_VIEW";
+    public static final String INSURANCE_COMPANY_CREATION_VIEW = "INSURANCE_COMPANY_CREATION_VIEW";
+    public static final String ROOM_CREATION_VIEW = "ROOM_CREATION_VIEW";
 
     /* Doctor */
     public static final String DOCTOR_EDIT_PROFILE_VIEW = "DOCTOR_EDIT_PROFILE_VIEW";
 
     /* Medical Manager */
     public static final String MEDICAL_MANAGER_DEPARTMENT_VIEW = "MEDICAL_MANAGER_DEPARTMENT_VIEW";
+    public static final String STATISTICS_VIEW = "STATISTICS_VIEW";
+    public static final String SHIFT_ROSTER_VIEW = "SHIFT_ROSTER_VIEW";
 }

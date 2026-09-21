@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 
@@ -26,6 +27,7 @@ public class FullNameFieldComponent extends ValidatableFieldComponent<String> im
                 validateNotEmpty();
             }
         });
+        fullNameField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
 
         fullNameField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
