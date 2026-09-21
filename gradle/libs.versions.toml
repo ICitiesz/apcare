@@ -15,3 +15,4 @@ flatlaf-extras = { module = "com.formdev:flatlaf-extras", version.ref = "flatlaf
 log4j-api = { module = "org.apache.logging.log4j:log4j-api", version.ref = "log4j_version" }
 log4j-core = { module = "org.apache.logging.log4j:log4j-core", version.ref = "log4j_version" }
 jfreechart = { module = "org.jfree:jfreechart", version = "1.5.6" }
+jcalandar = { module = "com.toedter:jcalendar", version = "1.4" }

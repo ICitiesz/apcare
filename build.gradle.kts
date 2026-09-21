@@ -21,12 +21,12 @@ dependencies {
     implementation(libs.flatlaf)
     implementation(libs.flatlaf.extras)
     implementation(libs.jfreechart)
-    implementation("com.toedter:jcalendar:1.4")
+    implementation(libs.jcalandar)
 }
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(26)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
