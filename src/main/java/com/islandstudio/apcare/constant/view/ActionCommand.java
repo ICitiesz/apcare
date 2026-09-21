@@ -25,7 +25,10 @@ public final class ActionCommand {
     public static final String RENDER_SHIFT_ROSTER_VIEW = "render-shift-roster-view";
 
     /* Doctor */
-    public static final String RENDER_DOCTOR_EDIT_PROFILE_VIEW = "render-doctor-edit-profile-view";
+    public static final String RENDER_DIGITAL_PRESCRIPTION_VIEW = "render-digital-prescription-view";
+    public static final String RENDER_LAB_REQUEST_VIEW = "render-lab-request-view";
+    public static final String RENDER_LOG_VITAL_SIGNS_VIEW = "render-log-vital-signs-view";
+    public static final String RENDER_PATIENT_MEDICAL_RECORD_VIEW = "render-patient-medical-record-view";
 
     public static boolean validateAction(String receivedAction, String targetAction) {
         return receivedAction.equals(targetAction);

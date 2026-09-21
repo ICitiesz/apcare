@@ -4,15 +4,14 @@ import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.view.admin.*;
+import com.islandstudio.apcare.presentation.view.doctor.DigitalPrescription;
+import com.islandstudio.apcare.presentation.view.doctor.LabRequest;
+import com.islandstudio.apcare.presentation.view.doctor.LogVitalSigns;
+import com.islandstudio.apcare.presentation.view.doctor.PatientMedicalRecord;
 import com.islandstudio.apcare.presentation.view.medicalmanager.DepartmentView;
 import com.islandstudio.apcare.presentation.view.medicalmanager.SatisticsView;
 import com.islandstudio.apcare.presentation.view.medicalmanager.ShiftRosterView;
 import com.islandstudio.apcare.presentation.view.shared.UserProfileView;
-import com.islandstudio.apcare.presentation.view.admin.AdminHomeView;
-import com.islandstudio.apcare.presentation.view.admin.DoctorManagementView;
-import com.islandstudio.apcare.presentation.view.admin.PatientManagementView;
-import com.islandstudio.apcare.presentation.view.admin.UserManagementView;
-import com.islandstudio.apcare.presentation.view.doctor.EditProfile;
 
 import javax.swing.*;
 import java.awt.*;
@@ -68,8 +67,13 @@ public class ContentDisplayComponent {
             }
 
             case DOCTOR -> {
+                mainContentPanel.add(new DigitalPrescription(), PanelView.DIGITAL_PRESCRIPTION_VIEW);
+                mainContentPanel.add(new LabRequest(), PanelView.LAB_REQUEST_VIEW);
+                mainContentPanel.add(new LogVitalSigns(), PanelView.LOG_VITAL_SIGNS_VIEW);
+                mainContentPanel.add(new PatientMedicalRecord(), PanelView.PATIENT_MEDICAL_RECORD_VIEW);
                 mainContentPanel.add(new UserProfileView(mainPanel), PanelView.USER_PROFILE_VIEW);
-                // TODO: Define your panel here
+
+                switchContentView(PanelView.DIGITAL_PRESCRIPTION_VIEW); // Switch to your default view
             }
 
             case PATIENT -> {

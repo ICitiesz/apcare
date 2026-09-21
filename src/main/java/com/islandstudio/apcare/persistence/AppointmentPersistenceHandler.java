@@ -11,11 +11,6 @@ import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
 import java.time.LocalDateTime;
-import java.io.FileReader;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -55,6 +50,17 @@ public final class AppointmentPersistenceHandler extends BasePersistenceHandler<
         return getAll().stream()
                 .filter(appointment -> !appointment.isDeleted() && appointment.getDoctorId().equals(doctorId))
                 .collect(Collectors.toList());
+    }
+
+    public synchronized Appointment updateAppointmentStatus(String appointmentId, AppointmentStatus newStatus) {
+        Appointment appointment = getById(appointmentId);
+
+        if (appointment == null) return null;
+
+        appointment.setStatus(newStatus);
+        save(appointment, true);
+
+        return appointment;
     }
 
     @Override

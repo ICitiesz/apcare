@@ -30,6 +30,10 @@ public final class PanelView {
 
     /* Doctor */
     public static final String DOCTOR_EDIT_PROFILE_VIEW = "DOCTOR_EDIT_PROFILE_VIEW";
+    public static final String DIGITAL_PRESCRIPTION_VIEW = "DIGITAL_PRESCRIPTION_VIEW";
+    public static final String LAB_REQUEST_VIEW = "LAB_REQUEST_VIEW";
+    public static final String LOG_VITAL_SIGNS_VIEW = "LOG_VITAL_SIGNS_VIEW";
+    public static final String PATIENT_MEDICAL_RECORD_VIEW = "PATIENT_MEDICAL_RECORD_VIEW";
 
     /* Medical Manager */
     public static final String MEDICAL_MANAGER_DEPARTMENT_VIEW = "MEDICAL_MANAGER_DEPARTMENT_VIEW";

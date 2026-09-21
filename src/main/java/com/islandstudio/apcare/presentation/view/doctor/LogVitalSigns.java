@@ -3,15 +3,16 @@ package com.islandstudio.apcare.presentation.view.doctor;
 import com.islandstudio.apcare.constant.AppointmentStatus;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.MedicalRecord;
 import com.islandstudio.apcare.entity.domain.User;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
-import javax.swing.JOptionPane;
-import javax.swing.ListSelectionModel;
-import javax.swing.table.DefaultTableModel;
 
 public class LogVitalSigns extends javax.swing.JPanel
 {
@@ -129,15 +130,10 @@ public class LogVitalSigns extends javax.swing.JPanel
 
     private boolean markAppointmentComplete(String appointmentId)
     {
-        try
-        {
-            return AppContext.getContext().getAppointmentPersistenceHandler()
-                    .updateStatus(appointmentId, AppointmentStatus.COMPLETE);
-        }
-        catch (IllegalStateException exception)
-        {
-            return false;
-        }
+        Appointment appointment = AppContext.getContext().getAppointmentPersistenceHandler()
+                .updateAppointmentStatus(appointmentId, AppointmentStatus.COMPLETE);
+
+        return appointment != null;
     }
 
     private void clearRecordForm()
