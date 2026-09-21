@@ -45,7 +45,7 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
 
         initComponents();
         configureCustomComponent();
-        debugQuickLogin(Role.ADMIN);
+        debugQuickLogin(Role.MEDICAL_MANAGER);
     }
 
     public void debugQuickLogin(Role role) {
