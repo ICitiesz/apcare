@@ -37,6 +37,15 @@ public class DepartmentPersistenceHandler extends BasePersistenceHandler<Departm
         return department;
     }
     
+    public synchronized Department updateDepartment(String departmentId, String name, String description, String medicalManagerId){      
+
+        Department department = new Department(departmentId, name, description, medicalManagerId, false);
+        
+        save(department, true);
+        
+        return department;
+    }
+    
     public List<Department> getAllDepartmentsByMedicalManagerId(String medicalManagerId) {
         return getAll().stream()
                 .filter(department -> department.getMedicalManagerId().equals(medicalManagerId))
