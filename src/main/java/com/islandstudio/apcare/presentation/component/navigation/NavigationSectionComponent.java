@@ -50,7 +50,7 @@ public class NavigationSectionComponent extends JPanel {
         setOpaque(false);
         setPreferredSize(new Dimension(0, PANEL_HEIGHT));
         setLayout(new BoxLayout(this, BoxLayout.LINE_AXIS));
-        setBorder(BorderFactory.createEmptyBorder(5, 15, 5, 5));
+        setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 5));
 
         for (Map.Entry<String, Runnable> sectionName : navSectionComponentHandler.sectionNames.sequencedEntrySet()) {
             addNavSection(sectionName.getKey(), sectionName.getValue());

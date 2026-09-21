@@ -7,6 +7,7 @@ import com.islandstudio.apcare.utils.DataUtil;
 import java.util.List;
 
 import java.io.File;
+import java.util.Objects;
 
 public final class DoctorPersistenceHandler extends BasePersistenceHandler<Doctor> {
     public DoctorPersistenceHandler(File persistenceFile) {
@@ -28,9 +29,9 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 specialization,
                 baseConsultationRate,
                 qualification,
+                null,
+                null,
                 userId,
-                (String)null,
-                (String)null,
                 false
         );
 
@@ -38,9 +39,9 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
 
         return doctor;
     }
-    
-    public synchronized Doctor updateDoctorForDepartment(String doctorId, 
-            String departmentId, 
+
+    public synchronized Doctor updateDoctorForDepartment(String doctorId,
+            String departmentId,
             String medicalManagerId) {
         Doctor doctor = new Doctor(
                 doctorId,
@@ -59,41 +60,43 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 .findAny()
                 .toString();
     }
-    
+
     public synchronized Doctor getDoctorByUserId(String userId) {
         return getAll().stream()
                 .filter(doctor -> doctor.getUserId().equals(userId))
                 .findFirst()
                 .orElse(null);
     }
-    
+
     public synchronized List<Doctor> getAllWithUserDetail() {
         List<Doctor> allDoctors = getAll();
         List<User> allUsers = AppContext.getContext().getUserPersistenceHandler().getAll();
-       
-        
+
         return allDoctors.stream()
                 .map(doctor -> {
                     User user = allUsers.stream()
                             .filter(u -> u.getUserId().equals(doctor.getUserId()))
                             .findFirst()
                             .orElse(null);
-                    
+
                     if (user == null) return null;
-                    
+
                     return new Doctor(doctor, user);
                 })
-                .filter(doctor -> doctor != null)
+                .filter(Objects::nonNull)
                 .toList();
     }
-                        
+
+
+
+
     public String[] getDoctorNamesByMedicalManagerId(String medicalManagerId) {
         return getAllWithUserDetail().stream()
                 .filter(doctor -> doctor.getMedicalManagerId() != null && doctor.getMedicalManagerId().equals(medicalManagerId) && doctor.isDeleted() == false)
                 .map(doctor -> doctor.getFullName())
                 .toArray(String[]::new);
     }
-    
+
     public String[] getDoctorNamesWithoutDepartment(String medicalManagerId){
         return getAllWithUserDetail().stream()
                 .filter(doctor -> doctor.getMedicalManagerId() != null && doctor.getMedicalManagerId().equals(medicalManagerId))
@@ -101,7 +104,7 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 .map(doctor -> doctor.getFullName())
                 .toArray(String[]::new);
     }
-    
+
     public synchronized List<Doctor> getDoctorsByDepartmentId(String departmentId){
         return getAll().stream()
                 .filter(doctor -> doctor.getDepartmentId() != null && doctor.getDepartmentId().equals(departmentId) && doctor.isDeleted() == false)
@@ -115,7 +118,7 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
 
     @Override
     protected int getDataColumnLength() {
-        return 7;
+        return 8;
     }
 
     @Override
@@ -127,9 +130,9 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 getValueFromString(dataRow[1]), // specialization
                 getValueFromString(dataRow[2], 0.0, Double::parseDouble), // baseConsultantRate
                 getValueFromString(dataRow[3]), // qualification
-                getValueFromString(dataRow[4]),
-                getValueFromString(dataRow[5]), // userId
-                getValueFromString(dataRow[6]), // medicalManagerId
+                getValueFromString(dataRow[4]), // departmentId
+                getValueFromString(dataRow[5]), // medicalManagerId
+                getValueFromString(dataRow[6]), // userId
                 getValueFromString(dataRow[7], false, Boolean::parseBoolean)
         );
     }
@@ -141,7 +144,10 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 getValueAsString(entity.getSpecialization()),
                 getValueAsString(entity.getBaseConsultationRate()),
                 getValueAsString(entity.getQualification()),
-                getValueAsString(entity.getUserId())
+                getValueAsString(entity.getDepartmentId()),
+                getValueFromString(entity.getMedicalManagerId()),
+                getValueAsString(entity.getUserId()),
+                getValueAsString(entity.isDeleted())
         );
     }
 
