@@ -10,6 +10,7 @@ import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -37,6 +38,17 @@ public final class AppointmentPersistenceHandler extends BasePersistenceHandler<
         save(appointment, false);
         return appointment;
     }
+    
+    public synchronized boolean hasPatientBookedDoctorOnDate(String patientId, String doctorId, LocalDate date) {
+    return getAll().stream()
+            .filter(app -> !app.isDeleted()) 
+            .filter(app -> app.getStatus() != AppointmentStatus.CANCELLED) 
+            .filter(app -> app.getPatientId().equals(patientId)) 
+            .filter(app -> app.getDoctorId().equals(doctorId))   
+            .filter(app -> app.getDate() != null && app.getDate().toLocalDate().equals(date)) 
+            .findAny()
+            .isPresent();
+}
 
 
     public synchronized List<Appointment> getAppointmentsByPatientId(String patientId) {
@@ -101,6 +113,7 @@ public final class AppointmentPersistenceHandler extends BasePersistenceHandler<
 
     @Override
     protected void validate(Appointment entity) {
+        
 
     }
 }

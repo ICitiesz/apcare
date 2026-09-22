@@ -21,7 +21,7 @@ import javax.swing.*;
 public class PatientFeedback extends javax.swing.JPanel {
 
     private DefaultTableModel model = new DefaultTableModel();
-    private String columnName[] = {"Payment ID", "Appointment ID", "Date", "Amount ($)", "Status"};
+    private String columnName[] = {"Payment ID", "Appointment ID", "Date", "Amount (RM)", "Status"};
     
     /**
      * Creates new form PatientFeedback
