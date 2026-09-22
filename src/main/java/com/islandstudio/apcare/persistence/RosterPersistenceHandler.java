@@ -24,6 +24,14 @@ public class RosterPersistenceHandler extends BasePersistenceHandler<Roster>{
     }
     
     public synchronized Roster createRoster(LocalDate date, Job job, Doctor doctorId, MedicalManager medicalManagerId){       
+        // later decide if to add condition to check repitition of data
+//        boolean isDoctorExistByUserId = getAll().stream()
+//                .anyMatch(doctor -> doctor.getUserId().equals(userId));
+//
+//        if (isDoctorExistByUserId) {
+//            throw new IllegalArgumentException("Doctor already exist with the given user id!");
+//        }
+
         String rosterId = AppContext.getContext().getIdCounterManager().getNextSequenceRosterId();
         
         Roster roster = new Roster(rosterId, date, job, doctorId, medicalManagerId, false);

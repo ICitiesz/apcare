@@ -23,6 +23,7 @@ public class ShiftRosterView extends javax.swing.JPanel {
     private String[] month = Month.getAllMonths();
     private DefaultComboBoxModel monthComboBox = new DefaultComboBoxModel(month);
     private String[] doctor = AppContext.getContext().getDoctorPersistenceHandler().getDoctorNamesByMedicalManagerId(entity.getMedicalManagerId());
+    private DefaultComboBoxModel daySelected = new DefaultComboBoxModel();
     private DefaultComboBoxModel doctorComboBox = new DefaultComboBoxModel(doctor);
     private String[] job = Job.getAllJobs();
     private DefaultComboBoxModel jobComboBox = new DefaultComboBoxModel(job);

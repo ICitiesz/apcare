@@ -11,11 +11,25 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 public class DepartmentView extends javax.swing.JPanel {
-    private DefaultTableModel model = new DefaultTableModel();
+    private DefaultTableModel model = new DefaultTableModel()
+    {
+        @Override
+        // To make the table uneditable
+        // lambda expression (parameter -> body to execute) is not possible as they work for only  functional interfaces(action listener)
+        public boolean isCellEditable(int row, int column){
+            return false;
+        }
+    };
     private String columnName[] = {"Department", "Description"};
-    private DefaultTableModel doctorTable = new DefaultTableModel();
+    private DefaultTableModel doctorTable = new DefaultTableModel(){
+        @Override
+        public boolean isCellEditable(int row, int column){
+            return false;
+        }
+    };
     private String columnDoctor[]= {"Name", "Specialization"};
     private DefaultComboBoxModel doctorWithoutDepartment = new DefaultComboBoxModel();
+    // get the current user's object
     private MedicalManager medicalManager = AppContext.
                 getContext().
                 getMedicalManagerPersistenceHandler().
@@ -23,6 +37,7 @@ public class DepartmentView extends javax.swing.JPanel {
                         getInstance().
                         getCurrentActiveUser().
                         getUserId());
+    // a collection of Department objects
     private List<Department> allDepartments = getDepartments();
     
     private List<Department> getDepartments(){
@@ -32,16 +47,47 @@ public class DepartmentView extends javax.swing.JPanel {
                 getAllDepartmentsByMedicalManagerId(medicalManager.getMedicalManagerId());
     }
     
-    private String[] getDoctorsWithoutDepartment(){
+    private List<Doctor> getDoctorsWithoutDepartment(){
         return AppContext.
                 getContext().
                 getDoctorPersistenceHandler().
                 getDoctorNamesWithoutDepartment(medicalManager.getMedicalManagerId());
     }
     
-    public static String capitalize(String s) {
+    private static String capitalize(String s) {
         if (s == null || s.isEmpty()) return s;
         return Character.toUpperCase(s.charAt(0)) + s.substring(1).toLowerCase();
+    }
+    
+    private void refreshDepartmentTable(){
+        model.setRowCount(0);
+        model.setColumnIdentifiers(columnName);
+        for(Department d : getDepartments()){
+            String value[] = {d.getDepartmentName(),d.getDepartmentDescription()};
+            model.addRow(value);
+        }
+    }
+    
+    private void refreshDoctorTable(int row){
+        doctorTable.setRowCount(0);
+        doctorTable.setColumnIdentifiers(columnDoctor);
+        List<Doctor> doctors = AppContext.
+                getContext().
+                getDoctorPersistenceHandler().
+                getDoctorsByDepartmentId(allDepartments.get(row).getDepartmentId());  
+        
+        for(Doctor d : doctors){
+            String value[] = {d.getFullName(),d.getSpecialization()};
+            doctorTable.addRow(value);
+        }
+    }
+    
+    private void refreshDoctorComboBox(){
+        doctorCmb.removeAllItems();
+        for(Doctor d : getDoctorsWithoutDepartment()){
+            doctorWithoutDepartment.addElement(d.getFullName());
+        }
+        
     }
     
     public DepartmentView() {
@@ -51,10 +97,13 @@ public class DepartmentView extends javax.swing.JPanel {
             model.addRow(value);
         }
         doctorTable.setColumnIdentifiers(columnDoctor);
-        for(String s : getDoctorsWithoutDepartment()){
-            doctorWithoutDepartment.addElement(s);
+        for(Doctor d : getDoctorsWithoutDepartment()){
+            doctorWithoutDepartment.addElement(d.getFullName());
         }
+
         initComponents();
+        // lambda expression (parameter -> body to execute) 
+        descriptionTf.addActionListener(e -> createBtn.doClick());
     }
 
     /**
@@ -81,6 +130,13 @@ public class DepartmentView extends javax.swing.JPanel {
         doctorCmb = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
         assignBtn = new javax.swing.JButton();
+        unassignBtn = new javax.swing.JButton();
+
+        addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                formMouseClicked(evt);
+            }
+        });
 
         createBtn.setText("Create Department");
         createBtn.addActionListener(this::createBtnActionPerformed);
@@ -116,6 +172,9 @@ public class DepartmentView extends javax.swing.JPanel {
         assignBtn.setText("Assign Doctor");
         assignBtn.addActionListener(this::assignBtnActionPerformed);
 
+        unassignBtn.setText("Unassign Doctor");
+        unassignBtn.addActionListener(this::unassignBtnActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -129,8 +188,10 @@ public class DepartmentView extends javax.swing.JPanel {
                         .addComponent(updateBtn)
                         .addGap(44, 44, 44)
                         .addComponent(deleteBtn)
-                        .addGap(151, 151, 151)
-                        .addComponent(assignBtn))
+                        .addGap(79, 79, 79)
+                        .addComponent(assignBtn)
+                        .addGap(50, 50, 50)
+                        .addComponent(unassignBtn))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(75, 75, 75)
@@ -180,7 +241,8 @@ public class DepartmentView extends javax.swing.JPanel {
                     .addComponent(createBtn)
                     .addComponent(updateBtn)
                     .addComponent(deleteBtn)
-                    .addComponent(assignBtn))
+                    .addComponent(assignBtn)
+                    .addComponent(unassignBtn))
                 .addGap(38, 38, 38))
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -196,37 +258,46 @@ public class DepartmentView extends javax.swing.JPanel {
             String description = capitalize(descriptionTf.getText());
             if(name.trim().isEmpty() || description.trim().isEmpty()){
                 throw new NullPointerException();
+            }else if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
+                //^[^0-9]+$ = 
+                //    ^ (Anchors) "start",
+                //    [0-9](negated character class) "any character that match 0 to 9",
+                //    [^0-9](negated character class) "any character that does not match 0 to 9",
+                //    + (Quantifier) "move to next character 1 or more times"
+                //    $ (Anchors) "end"
+                throw new NumberFormatException();
+            }else{
+                Department department = AppContext.
+                    getContext().
+                    getDepartmentPersistenceHandler().
+                    updateDepartment(getDepartments().get(jTable1.
+                                getSelectedRow()).getDepartmentId(), 
+                            name, description, medicalManager.getMedicalManagerId());
+                refreshDepartmentTable();
+
+                JOptionPane.showMessageDialog(null, "Department updated! \nName: " + 
+                            department.getDepartmentName() + "\nDescription: " + 
+                            department.getDepartmentDescription(),
+                        "Info",
+                        JOptionPane.INFORMATION_MESSAGE);
+                nameTf.setText("");
+                descriptionTf.setText("");
             }
-            Department department = AppContext.
-                getContext().
-                getDepartmentPersistenceHandler().
-                updateDepartment(getDepartments().get(jTable1.
-                            getSelectedRow()).getDepartmentId(), 
-                        name, description, medicalManager.getMedicalManagerId());
-            
-            String value[] = {name, description};
-            model.removeRow(row);
-            model.insertRow(row, value);
-            
-            JOptionPane.showMessageDialog(null, "Department updated! \nName: " + 
-                        department.getDepartmentName() + "\nDescription: " + 
-                        department.getDepartmentDescription(),
-                    "Error",
-                    JOptionPane.INFORMATION_MESSAGE);
+            // No text field to retrieve (originally purpose for NullPointerException)
         }catch(NullPointerException e){
             JOptionPane.showMessageDialog(null, "Invalid information! ",
                     "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(null, 
+                    "Numbers are entered! ", 
+                    "Error", 
                     JOptionPane.ERROR_MESSAGE);
         }catch(Exception e){
             JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
-        }finally{
-            for(Department d : getDepartments()){
-                String value[] = {d.getDepartmentName(),d.getDepartmentDescription()};
-                model.addRow(value);
-            }
-        }  
+        }
     }//GEN-LAST:event_updateBtnActionPerformed
 
     private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
@@ -235,21 +306,40 @@ public class DepartmentView extends javax.swing.JPanel {
             String description = capitalize(descriptionTf.getText());
             if(name.trim().isEmpty() || description.trim().isEmpty()){
                 throw new NullPointerException();
+            }else if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
+                //^[^0-9]+$ = 
+                //    ^ (Anchors) "start",
+                //    [0-9](character class) "any character that match 0 to 9",
+                //    [^0-9](negated character class) "any character that does not match 0 to 9",
+                //    + (Quantifier) "move to next character 1 or more times"
+                //    $ (Anchors) "end"
+                throw new NumberFormatException();
+            }else{
+                Department department = AppContext.
+                        getContext().
+                        getDepartmentPersistenceHandler().
+                        createDepartment(name, description, medicalManager.getMedicalManagerId());
+                refreshDepartmentTable();
+                JOptionPane.showMessageDialog(null, "Department created! \nName: " + 
+                                department.getDepartmentName() + "\nDescription: " + 
+                                department.getDepartmentDescription(),
+                            "Error",
+                            JOptionPane.INFORMATION_MESSAGE);
+                nameTf.setText("");
+                descriptionTf.setText("");
+                // Refresh allDepartments List
+                allDepartments = getDepartments();
             }
-            Department department = AppContext.
-                    getContext().
-                    getDepartmentPersistenceHandler().
-                    createDepartment(name, description, medicalManager.getMedicalManagerId());
-            String value[] = {name,description};
-            model.addRow(value);
-            JOptionPane.showMessageDialog(null, "Department created! \nName: " + 
-                            department.getDepartmentName() + "\nDescription: " + 
-                            department.getDepartmentDescription(),
-                        "Error",
-                        JOptionPane.INFORMATION_MESSAGE);
+            // No text field to retrieve (originally purpose for NullPointerException)
         }catch(NullPointerException e){
             JOptionPane.showMessageDialog(null, "Invalid information! ",
                     "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            //When a string is converted to num (originally purpose for NumberFormatException)
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(null, 
+                    "Numbers are entered! ", 
+                    "Error", 
                     JOptionPane.ERROR_MESSAGE);
         }catch(Exception e){
             JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
@@ -259,27 +349,36 @@ public class DepartmentView extends javax.swing.JPanel {
     }//GEN-LAST:event_createBtnActionPerformed
 
     private void assignBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_assignBtnActionPerformed
-        int row = jTable1.getSelectedRow();
-        String doctor = doctorCmb.getSelectedItem().toString();
-        if (doctor != null){
-            AppContext.
-                getContext().
-                getDoctorPersistenceHandler().
-                updateDoctorForDepartment(AppContext.
-                          getContext().
-                          getDoctorPersistenceHandler().
-                          getIdByName(doctor),
-                        getDepartments().get(row).getDepartmentId());
-            doctorWithoutDepartment.removeAllElements();
-            for(String s : getDoctorsWithoutDepartment()){
-                doctorWithoutDepartment.addElement(s);
+        try{
+            int row = jTable1.getSelectedRow();
+            if (row == -1){
+                throw new NullPointerException();
+            }else{
+                String doctor = doctorCmb.getSelectedItem().toString();
+                for(int i = 0;i < getDoctorsWithoutDepartment().size();i++){
+                    Doctor value = getDoctorsWithoutDepartment().get(i);
+                    if (value.getFullName().equals(doctor)){
+                        AppContext.
+                        getContext().
+                        getDoctorPersistenceHandler().
+                        updateDoctorForDepartment(value,
+                                getDepartments().get(row).getDepartmentId());
+                        refreshDoctorComboBox();
+                        refreshDoctorTable(row);
+                        JOptionPane.showMessageDialog(null, "Doctor assigned! \nName: " + 
+                                doctor,
+                            "Info",
+                            JOptionPane.INFORMATION_MESSAGE);            
+                    }
+                }
             }
-            JOptionPane.showMessageDialog(null, "Doctor assigned! \nName: " + 
-                        doctor,
+            // No text field to retrieve (originally purpose for NullPointerException)
+        }catch(NullPointerException e){
+            JOptionPane.showMessageDialog(null, "Invalid information! ",
                     "Error",
-                    JOptionPane.INFORMATION_MESSAGE);            
-        }else{
-            JOptionPane.showMessageDialog(null, "Please select a doctor to assign! ",
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
         }
@@ -296,19 +395,27 @@ public class DepartmentView extends javax.swing.JPanel {
                 getDoctorPersistenceHandler().
                 getDoctorsByDepartmentId(allDepartments.get(row).getDepartmentId());
             for(Doctor d : doctors){
-                AppContext.getContext().getDoctorPersistenceHandler().updateDoctorForDepartment(d.getDoctorId(),null);
+                AppContext.getContext().getDoctorPersistenceHandler().updateDoctorForDepartment(d,null);
             }
+            
+            String currentDepId = getDepartments().get(jTable1.getSelectedRow()).getDepartmentId();
             
             AppContext.
                 getContext().
                 getDepartmentPersistenceHandler().
-                softDeleteById(getDepartments().get(jTable2.getSelectedRow()).getDepartmentId());
+                softDeleteById(currentDepId);
             
-            model.removeRow(row);
+            refreshDepartmentTable();
+            refreshDoctorComboBox();
+            refreshDoctorTable(row);
+            nameTf.setText("");
+            descriptionTf.setText("");
             JOptionPane.showMessageDialog(null, "Department deleted!",
                     "Info",
                     JOptionPane.INFORMATION_MESSAGE);
+            // Refresh allDepartments List
             }              
+            // No text field to retrieve (originally purpose for NullPointerException)
         }catch(NullPointerException e){
             JOptionPane.showMessageDialog(null, "Invalid information! ",
                     "Error",
@@ -328,16 +435,59 @@ public class DepartmentView extends javax.swing.JPanel {
         nameTf.setText(name);
         descriptionTf.setText(description);
            
-        List<Doctor> doctors = AppContext.
-                getContext().
-                getDoctorPersistenceHandler().
-                getDoctorsByDepartmentId(allDepartments.get(row).getDepartmentId());  
-        
-        for(Doctor d : doctors){
-            String value[] = {d.getFullName(),d.getSpecialization()};
-            doctorTable.addRow(value);
-        }
+        refreshDoctorTable(row);
     }//GEN-LAST:event_jTable1MouseReleased
+
+    private void unassignBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_unassignBtnActionPerformed
+        try{
+            int depRow = jTable1.getSelectedRow();
+            int docRow = jTable2.getSelectedRow();
+            if (depRow == -1 || docRow == -1){
+                throw new NullPointerException();
+            }else{
+                String docName = String.valueOf(doctorTable.getValueAt(docRow, 0));
+
+                List<Doctor> doctors = AppContext.
+                        getContext().
+                        getDoctorPersistenceHandler().
+                        getDoctorsByDepartmentId(allDepartments.get(depRow).getDepartmentId());  
+
+                for(int i = 0;i < doctors.size();i++){
+                    Doctor value = doctors.get(i);
+                    if (value.getFullName().equals(docName)){
+                        AppContext.
+                        getContext().
+                        getDoctorPersistenceHandler().
+                        updateDoctorForDepartment(value,
+                                null);
+                        refreshDoctorComboBox();
+                        refreshDoctorTable(depRow);
+                        JOptionPane.showMessageDialog(null, "Doctor unassigned! \nName: " + 
+                                value.getFullName(),
+                            "Info",
+                            JOptionPane.INFORMATION_MESSAGE);            
+                    }
+                }
+            }
+            // No text field to retrieve (originally purpose for NullPointerException)
+        }catch(NullPointerException e){
+            JOptionPane.showMessageDialog(null, "Invalid information! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_unassignBtnActionPerformed
+
+    private void formMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_formMouseClicked
+        // Remove selection of every table and text of every text field
+        jTable1.clearSelection();
+        jTable2.clearSelection();
+        nameTf.setText("");
+        descriptionTf.setText("");
+    }//GEN-LAST:event_formMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -355,6 +505,7 @@ public class DepartmentView extends javax.swing.JPanel {
     private javax.swing.JTable jTable1;
     private javax.swing.JTable jTable2;
     private javax.swing.JTextField nameTf;
+    private javax.swing.JButton unassignBtn;
     private javax.swing.JButton updateBtn;
     // End of variables declaration//GEN-END:variables
 }
