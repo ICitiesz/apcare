@@ -256,6 +256,7 @@ public class DepartmentView extends javax.swing.JPanel {
             }
             String name = capitalize(nameTf.getText());
             String description = capitalize(descriptionTf.getText());
+            // .trim() = remove spaces
             if(name.trim().isEmpty() || description.trim().isEmpty()){
                 throw new NullPointerException();
             }else if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
@@ -304,6 +305,7 @@ public class DepartmentView extends javax.swing.JPanel {
         try{
             String name = capitalize(nameTf.getText());
             String description = capitalize(descriptionTf.getText());
+            // .trim() = remove spaces
             if(name.trim().isEmpty() || description.trim().isEmpty()){
                 throw new NullPointerException();
             }else if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
