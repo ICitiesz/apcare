@@ -23,7 +23,7 @@ public enum Month {
     
     @Override
     public String toString() {
-        return this.name().toLowerCase().transform((s -> s.replace(s.charAt(0), Character.toUpperCase(s.charAt(0)))));
+        return Character.toUpperCase(this.name().charAt(0)) + this.name().substring(1).toLowerCase();
     }
     
     public static String[] getAllMonths(){

@@ -7,52 +7,183 @@ package com.islandstudio.apcare.presentation.view.medicalmanager;
 import com.islandstudio.apcare.constant.Job;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.DefaultComboBoxModel;
-import java.io.*;
-import javax.swing.JOptionPane;
 import com.islandstudio.apcare.constant.Month;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
 import com.islandstudio.apcare.core.*;
+import com.islandstudio.apcare.core.exception.DataRedundantException;
+import com.islandstudio.apcare.core.exception.PastDateException;
+import com.islandstudio.apcare.entity.domain.Doctor;
+import com.islandstudio.apcare.entity.domain.Roster;
+import java.time.LocalDate;
+import java.util.List;
+import javax.swing.JOptionPane;
 /**
  *
  * @author USER
  */
-public class ShiftRosterView extends javax.swing.JPanel {
+public class ShiftRosterView extends javax.swing.JPanel{
     
-    private MedicalManager entity = (MedicalManager) UserContext.getInstance().getCurrentActiveUser();
-    private DefaultTableModel model = new DefaultTableModel();
-    private String[] month = Month.getAllMonths();
-    private DefaultComboBoxModel monthComboBox = new DefaultComboBoxModel(month);
-    private String[] doctor = AppContext.getContext().getDoctorPersistenceHandler().getDoctorNamesByMedicalManagerId(entity.getMedicalManagerId());
-    private DefaultComboBoxModel daySelected = new DefaultComboBoxModel();
-    private DefaultComboBoxModel doctorComboBox = new DefaultComboBoxModel(doctor);
-    private String[] job = Job.getAllJobs();
-    private DefaultComboBoxModel jobComboBox = new DefaultComboBoxModel(job);
-    private String columnName[] = {"Week 1", "Week 2", "Week 3", "Week 4"};
+    private final DefaultTableModel rosterTable = new DefaultTableModel(){
+        @Override
+        // To make the table uneditable
+        // lambda expression (parameter -> body to execute) is not possible as they work for only functional interfaces(action listener)
+        public boolean isCellEditable(int row, int column){
+            return false;
+        }
+    };
+    private final DefaultComboBoxModel monthComboBox = new DefaultComboBoxModel();
+    private final DefaultComboBoxModel daySelected = new DefaultComboBoxModel();
+    private final DefaultComboBoxModel doctorComboBox = new DefaultComboBoxModel();
+    private final DefaultComboBoxModel jobComboBox = new DefaultComboBoxModel();
+    private final String columnName[] = {"Date", "Task", "Doctor-in-charge"};
+    private final MedicalManager medicalManager = AppContext.
+                getContext().
+                getMedicalManagerPersistenceHandler().
+                getMedicalManagerByUserId(UserContext.
+                        getInstance().
+                        getCurrentActiveUser().
+                        getUserId());
     private int row = -1;
     
     // Whole Unfinished
     
     public ShiftRosterView() {
-        try{
-        model.setColumnIdentifiers(columnName);
-        FileReader fr = new FileReader("roster.txt");
-        BufferedReader br = new BufferedReader(fr);
+        rosterTable.setColumnIdentifiers(columnName);  
+        for(Roster r : getRosters()){
+            for (Doctor d : getDoctors()){
+                if(r.getDoctorId().equals(d.getDoctorId())){
+                    String value[] = {r.getDate().toString(),r.getJob().toString(), d.getFullName()};
+                    rosterTable.addRow(value);
+                }
+            }
+        }
+        String[] month = Month.getAllMonths();
         
-        String line = null;
-        while((line=br.readLine()) != null){
-            String value[] = line.split(",");
-            model.addRow(value);
+        for(String m : month){
+            monthComboBox.addElement(m);
         }
         
-        monthCmb.setModel(monthComboBox);
-        doctorCmb.setModel(doctorComboBox);
+        for(String j : Job.getAllJobs()){
+            jobComboBox.addElement(j);
+        }
         
-        br.close();
-        fr.close();
-        }catch(IOException e){
-        
-        }        
+        for(Doctor d : getDoctors()){
+            doctorComboBox.addElement(d.getFullName());
+        } 
         initComponents();
+        yearTf.setText(Integer.toString(LocalDate.now().getYear()));
+    }    
+    
+    private List<Doctor> getDoctors(){
+        return AppContext.
+                getContext().
+                getDoctorPersistenceHandler().
+                getDoctorByMedicalManagerId(medicalManager.getMedicalManagerId());
+    }
+    
+    private List<Roster> getRosters(){
+        return AppContext.
+                getContext().
+                getRosterPersistenceHandler().
+                getRostersByMedicalManagerId(medicalManager.getMedicalManagerId());        
+    }
+    
+    private int convertMonthToInt(String month){
+        switch(month){
+            case "January":
+                return 1;
+            case "February":
+                return 2;
+            case "March":
+                return 3;
+            case "April":
+                return 4;
+            case "May":
+                return 5;
+            case "June":
+                return 6;
+            case "July":
+                return 7;
+            case "August":
+                return 8;
+            case "September":
+                return 9;
+            case "October":
+                return 10;
+            case "November":
+                return 11;
+            case "December":
+                return 12;
+        }
+        return 0;
+    }
+    
+    private boolean rosterExistedCheck(LocalDate date, Job job, Doctor doctor){
+        List<Roster> rosterListOfTargetDate = getRosters().
+                stream().
+                filter(r -> r.getDate().isEqual(date)).
+                toList();
+        for(Roster r : rosterListOfTargetDate){
+            if(r.getJob().equals(job) || r.getDoctorId().equals(doctor)){
+                return true;
+            }
+            else{
+                return false;
+            }
+        }
+        return false;
+    }
+    
+    private void refreshRosterTable(){
+        rosterTable.setRowCount(0);
+        for(Roster r : getRosters()){
+            for (Doctor d : getDoctors()){
+                if(r.getDoctorId().equals(d.getDoctorId())){
+                    String value[] = {r.getDate().toString(),r.getJob().toString(), d.getFullName()};
+                    rosterTable.addRow(value);
+                }
+            }
+        }
+    }
+    
+    private void refreshDayComboBox(){
+        switch(monthCmb.getSelectedItem().toString()){
+            case "January", "March", "May", "July", "August", "October", "December":
+                for(int i = 1 ; i <= 31; i++){
+                    daySelected.addElement(i);
+                }
+                break;
+            case "April", "June", "September", "November":
+                for(int i = 1 ; i <= 30; i++){
+                    daySelected.addElement(i);
+                }
+                break;
+            case "February":
+                int year = Integer.parseInt(yearTf.getText());
+                int is_leap_year = 0;
+                if(year%4 == 0 && year%400 == 0 && year %100 != 0)
+                {
+                    is_leap_year = 1;
+                }
+                if (is_leap_year == 0){
+                    for(int i = 1 ; i <= 28; i++){
+                        daySelected.addElement(i);
+                    }
+                    break; 
+                }else{
+                    for(int i = 1 ; i <= 29; i++){
+                        daySelected.addElement(i);
+                    }
+                    break; 
+                }
+        }
+    }
+    
+    private void refreshDoctorComboBox(){
+        doctorCmb.removeAllItems();
+        for(Doctor d : getDoctors()){
+            doctorComboBox.addElement(d.getFullName());
+        }  
     }
 
     /**
@@ -73,15 +204,23 @@ public class ShiftRosterView extends javax.swing.JPanel {
         doctorCmb = new javax.swing.JComboBox<>();
         jobCmb = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        dayCmb = new javax.swing.JComboBox<>();
         jLabel5 = new javax.swing.JLabel();
         yearTf = new javax.swing.JTextField();
+        createBtn = new javax.swing.JButton();
+        updateBtn = new javax.swing.JButton();
+        deleteRoster = new javax.swing.JButton();
 
-        jTable1.setModel(model);
+        jTable1.setModel(rosterTable);
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                jTable1MouseReleased(evt);
+            }
+        });
         jScrollPane1.setViewportView(jTable1);
 
         monthCmb.setModel(monthComboBox);
-        monthCmb.addActionListener(this::monthCmbActionPerformed);
+        monthCmb.addItemListener(this::monthCmbItemStateChanged);
 
         jLabel1.setText("Month: ");
 
@@ -94,11 +233,20 @@ public class ShiftRosterView extends javax.swing.JPanel {
         jobCmb.setModel(jobComboBox
         );
 
-        jLabel4.setText("Date: ");
+        jLabel4.setText("Day: ");
 
-        jComboBox1.setModel(daySelected);
+        dayCmb.setModel(daySelected);
 
         jLabel5.setText("Year: ");
+
+        createBtn.setText("Create Roster");
+        createBtn.addActionListener(this::createBtnActionPerformed);
+
+        updateBtn.setText("Update Roster");
+        updateBtn.addActionListener(this::updateBtnActionPerformed);
+
+        deleteRoster.setText("Delete Roster");
+        deleteRoster.addActionListener(this::deleteRosterActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -107,68 +255,183 @@ public class ShiftRosterView extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(211, 211, 211)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel4))
-                        .addGap(96, 96, 96)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jobCmb, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(doctorCmb, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(103, 103, 103)
+                        .addGap(47, 47, 47)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(197, 197, 197)
+                        .addGap(137, 137, 137)
+                        .addComponent(createBtn)
+                        .addGap(185, 185, 185)
+                        .addComponent(updateBtn)))
+                .addGap(166, 166, 166)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(deleteRoster)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel5))
-                        .addGap(115, 115, 115)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(yearTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(monthCmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(106, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel1)
+                                    .addComponent(jLabel5))
+                                .addGap(76, 76, 76)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(monthCmb, 0, 77, Short.MAX_VALUE)
+                                    .addComponent(yearTf)))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel2)
+                                    .addComponent(jLabel4))
+                                .addGap(74, 74, 74)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(dayCmb, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(doctorCmb, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(jLabel3)
+                                .addGap(92, 92, 92)
+                                .addComponent(jobCmb, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(213, 213, 213))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(62, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(74, 74, 74)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(createBtn)
+                    .addComponent(updateBtn)
+                    .addComponent(deleteRoster))
+                .addGap(63, 63, 63))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(126, 126, 126)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(yearTf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(48, 48, 48)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(monthCmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel1))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(yearTf, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(55, 55, 55)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(doctorCmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                    .addComponent(dayCmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(52, 52, 52)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(jobCmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(40, 40, 40))
+                .addGap(61, 61, 61)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(doctorCmb, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void monthCmbActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_monthCmbActionPerformed
+    private void monthCmbItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_monthCmbItemStateChanged
+        if (dayCmb.getItemCount() != 0){
+            dayCmb.removeAllItems();
+        }
+        refreshDayComboBox();
+    }//GEN-LAST:event_monthCmbItemStateChanged
+
+    private void jTable1MouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseReleased
+        int row = jTable1.getSelectedRow();
+        
+        LocalDate date = LocalDate.parse(String.valueOf(rosterTable.getValueAt(row, 0)));
+        int year = date.getYear();
+        Month month = Month.valueOf(date.getMonth().name());
+        int day = date.getDayOfMonth();
+        yearTf.setText(String.valueOf(year));
+        monthCmb.setSelectedItem(month.toString());
+        dayCmb.setSelectedItem(day);
+        
+        String job = Job.valueOf(String.valueOf(rosterTable.getValueAt(row, 1)).toUpperCase()).toString();
+        jobCmb.setSelectedItem(job);
+        String name = String.valueOf(rosterTable.getValueAt(row, 2));
+        doctorCmb.setSelectedItem(name);
+
+    }//GEN-LAST:event_jTable1MouseReleased
+
+    private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
+        try{
+            int year = Integer.parseInt(yearTf.getText());
+            int month = convertMonthToInt(monthCmb.getSelectedItem().toString());
+            int day = Integer.parseInt(dayCmb.getSelectedItem().toString());
+            LocalDate date = LocalDate.of(year,month,day);
+            
+            Job job = Job.valueOf(jobCmb.getSelectedItem().toString().toUpperCase());
+            
+            String name = doctorCmb.getSelectedItem().toString();
+            String doctorId = null;
+            
+            for(Doctor d : getDoctors()){
+                if(name.equals(d.getFullName())){
+                    doctorId = d.getDoctorId();
+                }            
+                if(date.isBefore(LocalDate.now())){
+                    throw new PastDateException();
+                }else if(rosterExistedCheck(date, job, d)){
+                    throw new DataRedundantException();
+                }else{
+                    Roster roster = AppContext.
+                            getContext().
+                            getRosterPersistenceHandler().
+                            createRoster(date, 
+                                    job, 
+                                    doctorId, 
+                                    medicalManager.getMedicalManagerId());
+                    refreshRosterTable();
+                    JOptionPane.showMessageDialog(null, "Roster created! \nDate: " + 
+                                roster.getDate().toString() + "\nTask: " + 
+                                roster.getJob() + "Doctor-in-charge: " +
+                                name,
+                            "Info",
+                            JOptionPane.INFORMATION_MESSAGE);
+                    yearTf.setText("");
+                }
+            }
+            // No text field to retrieve (originally purpose for NullPointerException)
+        }catch(NullPointerException e){
+            JOptionPane.showMessageDialog(null, "Invalid information! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            //When a string is converted to num 
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(null, 
+                    "Strings are entered! ", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(DataRedundantException e){
+            JOptionPane.showMessageDialog(null, 
+                    "Roster existed! ", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(PastDateException e){
+            JOptionPane.showMessageDialog(null, 
+                    e.getMessage(), 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_createBtnActionPerformed
+
+    private void updateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_monthCmbActionPerformed
+    }//GEN-LAST:event_updateBtnActionPerformed
+
+    private void deleteRosterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteRosterActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_deleteRosterActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton createBtn;
+    private javax.swing.JComboBox<String> dayCmb;
+    private javax.swing.JButton deleteRoster;
     private javax.swing.JComboBox<String> doctorCmb;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -178,6 +441,7 @@ public class ShiftRosterView extends javax.swing.JPanel {
     private javax.swing.JTable jTable1;
     private javax.swing.JComboBox<String> jobCmb;
     private javax.swing.JComboBox<String> monthCmb;
+    private javax.swing.JButton updateBtn;
     private javax.swing.JTextField yearTf;
     // End of variables declaration//GEN-END:variables
 }

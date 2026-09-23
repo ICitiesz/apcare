@@ -93,14 +93,13 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 .toList();
     }
 
-    public String[] getDoctorNamesByMedicalManagerId(String medicalManagerId) {
+    public List<Doctor> getDoctorByMedicalManagerId(String medicalManagerId) {
         return getAllWithUserDetail().stream()
                 .filter(doctor -> doctor.getMedicalManagerId() != null && doctor.getMedicalManagerId().equals(medicalManagerId) && doctor.isDeleted() == false)
-                .map(doctor -> doctor.getFullName())
-                .toArray(String[]::new);
+                .toList();
     }
 
-    public List<Doctor> getDoctorNamesWithoutDepartment(String medicalManagerId){
+    public List<Doctor> getDoctorWithoutDepartment(String medicalManagerId){
         return getAllWithUserDetail().stream()
                 .filter(doctor -> doctor.getMedicalManagerId() != null && doctor.getMedicalManagerId().equals(medicalManagerId))
                 .filter(doctor -> doctor.getDepartmentId() == null && doctor.isDeleted() == false)
