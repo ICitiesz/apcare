@@ -7,9 +7,13 @@ package com.islandstudio.apcare.presentation.view.patient;
 import com.islandstudio.apcare.constant.PaymentStatus;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.entity.domain.Payment;
 import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import java.awt.HeadlessException;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.*;
@@ -18,10 +22,15 @@ import javax.swing.*;
  *
  * @author ganho
  */
-public class PatientFeedback extends javax.swing.JPanel {
-
-    private DefaultTableModel model = new DefaultTableModel();
+public class PatientFeedback extends javax.swing.JPanel implements ComponentConfiguration {
     private String columnName[] = {"Payment ID", "Appointment ID", "Date", "Amount (RM)", "Status"};
+    private DefaultTableModel model = new DefaultTableModel(columnName,0){
+        @Override
+        public boolean isCellEditable(int row, int column){
+            return false;
+        }
+    };
+    
     
     /**
      * Creates new form PatientFeedback
@@ -35,11 +44,23 @@ public class PatientFeedback extends javax.swing.JPanel {
         
         btnSubmit.setEnabled(false);
         
-        initEvents();
-        
-        loadPaidPayments();
+        initEvents();        
+        configureCustomComponent();
         
     }
+
+    @Override
+    public void configureCustomComponent() {
+        addComponentListener(new ComponentAdapter () {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                loadPaidPayments();
+            }
+            
+        
+        });
+    }
+    
     
     public void loadPaidPayments(){
         model.setRowCount(0);
@@ -51,7 +72,12 @@ public class PatientFeedback extends javax.swing.JPanel {
         
         for (Payment p : allPayments){
             if(!p.isDeleted() && p.getPaymentStatus() == PaymentStatus.PAID){
-                boolean hasFeedback = AppContext.getContext().
+                
+                Appointment appointment = AppContext.getContext().getAppointmentPersistenceHandler().getById(p.getAppointmentId());
+                boolean ownPayment = appointment != null && currentUser.getUserId().equals(appointment.getPatientId());
+                
+                if (ownPayment){
+                    boolean hasFeedback = AppContext.getContext().
                         getFeedbackPersistenceHandler().
                         getFeedbackByPaymentId(p.getPaymentId()) != null;
                 
@@ -62,8 +88,10 @@ public class PatientFeedback extends javax.swing.JPanel {
                     p.getDate() !=null ? p.getDate().toLocalDate().toString() : "",
                         "$" + p.getFinalAmount(),
                         p.getPaymentStatus().name()
-                });
+                        });
+                    }
                 }
+                
             }
         }
     }
@@ -85,6 +113,7 @@ public class PatientFeedback extends javax.swing.JPanel {
     }
     
     private void clear(){
+        jTable1.clearSelection();
         lblSelectedPaymentId.setText("None selected");
         spnRate.setValue(1);
         txtComment.setText("");
