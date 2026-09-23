@@ -203,10 +203,10 @@ public class LabRequest extends javax.swing.JPanel
     {
         int maximum = AppContext.getContext().getLabRequestPersistenceHandler().getAll()
                 .stream().map(com.islandstudio.apcare.entity.domain.LabRequest::getRequestId)
-                .filter(id -> id != null && id.matches("REQ\\d{3}"))
+                .filter(id -> id != null && id.matches("REQ\\d{5}"))
                 .mapToInt(id -> Integer.parseInt(id.substring(3)))
                 .max().orElse(0);
-        return String.format("REQ%03d", maximum + 1);
+        return String.format("REQ%05d", maximum + 1);
     }
 
     private void requestButtonActionPerformed(java.awt.event.ActionEvent evt)

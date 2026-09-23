@@ -296,20 +296,20 @@ public class DigitalPrescription extends javax.swing.JPanel
     {
         int maximum = AppContext.getContext().getPrescriptionPersistenceHandler().getAll().stream()
                 .map(Prescription::getPrescriptionId)
-                .filter(id -> id != null && id.matches("PRE\\d{3}"))
+                .filter(id -> id != null && id.matches("PRE\\d{5}"))
                 .mapToInt(id -> Integer.parseInt(id.substring(3)))
                 .max().orElse(0);
-        return String.format("PRE%03d", maximum + 1);
+        return String.format("PRE%05d", maximum + 1);
     }
 
     private String getNextPrescriptionDetailId()
     {
         int maximum = AppContext.getContext().getPrescriptionDetailPersistenceHandler().getAll().stream()
                 .map(PrescriptionDetail::getPrescriptionDetailId)
-                .filter(id -> id != null && id.matches("PD\\d{3}"))
+                .filter(id -> id != null && id.matches("PD\\d{5}"))
                 .mapToInt(id -> Integer.parseInt(id.substring(2)))
                 .max().orElse(0);
-        return String.format("PD%03d", maximum + 1);
+        return String.format("PD%05d", maximum + 1);
     }
 
     private void clearSelectedMedicines()
