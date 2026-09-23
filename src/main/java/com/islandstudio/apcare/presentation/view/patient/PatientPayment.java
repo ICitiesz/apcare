@@ -56,12 +56,16 @@ public class PatientPayment extends javax.swing.JPanel {
                 String paymentId = (String) model.getValueAt(selectedRow, 0);
                 Payment payment = AppContext.getContext().getPaymentPersistenceHandler().getById(paymentId);
                 
+                
                 if (payment != null) {
                     displayPaymentDetails(payment);
                     btnPay.setEnabled("PENDING".equalsIgnoreCase(payment.getPaymentStatus().name()));
+                    jButton2.setEnabled(payment.getIsInsured());
                 }
+               
             }else{
                 btnPay.setEnabled(false);
+                jButton2.setEnabled(false);
             }
         }
     });
@@ -196,7 +200,6 @@ public class PatientPayment extends javax.swing.JPanel {
         jLabel1.setText("Status: ");
 
         cbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PENDING", "PAID", "ALL", " " }));
-        cbStatus.addActionListener(this::cbStatusActionPerformed);
 
         btnFilter.setText("Filter");
         btnFilter.addActionListener(this::btnFilterActionPerformed);
@@ -438,16 +441,23 @@ public class PatientPayment extends javax.swing.JPanel {
         add(jSplitPane2, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void cbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbStatusActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cbStatusActionPerformed
-
     private void btnPayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPayActionPerformed
         handlePayment();
     }//GEN-LAST:event_btnPayActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        JOptionPane.showMessageDialog(this, "We will contact with your insurance company, please wait 3-4 working days...");
+     
+        int selectedRow = jTable1.getSelectedRow();
+        if (selectedRow == -1)return;
+            JOptionPane.showMessageDialog(this, "We will contact with your insurance company, please wait 3-4 working days...");  
+            
+            String paymentId = (String) model.getValueAt(selectedRow, 0);
+            Payment payment = AppContext.getContext().getPaymentPersistenceHandler().getById(paymentId);
+            payment.setPaymentStatus(PaymentStatus.PENDING_BY_INSURANCE);
+            AppContext.getContext().getPaymentPersistenceHandler().save(payment, true);
+            
+            
+            loadPayments();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void btnFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFilterActionPerformed

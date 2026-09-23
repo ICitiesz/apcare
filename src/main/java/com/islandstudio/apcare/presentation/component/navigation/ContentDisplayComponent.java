@@ -13,6 +13,7 @@ import com.islandstudio.apcare.presentation.view.medicalmanager.SatisticsView;
 import com.islandstudio.apcare.presentation.view.medicalmanager.ShiftRosterView;
 import com.islandstudio.apcare.presentation.view.patient.PatientAppointment;
 import com.islandstudio.apcare.presentation.view.patient.PatientFeedback;
+import com.islandstudio.apcare.presentation.view.patient.PatientHome;
 import com.islandstudio.apcare.presentation.view.patient.PatientPayment;
 import com.islandstudio.apcare.presentation.view.shared.UserProfileView;
 
@@ -83,10 +84,11 @@ public class ContentDisplayComponent {
                 mainContentPanel.add(new PatientAppointment(), PanelView.PATIENT_APPOINTMENT_VIEW);
                 mainContentPanel.add(new PatientFeedback(), PanelView.PATIENT_FEEDBACK_VIEW);
                 mainContentPanel.add(new PatientPayment(), PanelView.PATIENT_PAYMENT_VIEW);
+                mainContentPanel.add(new PatientHome(), PanelView.PATIENT_HOME_VIEW);
 
                 mainContentPanel.add(new UserProfileView(mainPanel), PanelView.USER_PROFILE_VIEW);
 
-                switchContentView(PanelView.PATIENT_APPOINTMENT_VIEW); // Switch to your default view
+                switchContentView(PanelView.PATIENT_HOME_VIEW); // Switch to your default view
             }
 
             case MEDICAL_MANAGER -> {

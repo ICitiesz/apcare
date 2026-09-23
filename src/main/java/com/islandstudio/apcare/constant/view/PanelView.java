@@ -42,4 +42,5 @@ public final class PanelView {
     public static final String PATIENT_APPOINTMENT_VIEW = "PATIENT_APPOINTMENT_VIEW";
     public static final String PATIENT_FEEDBACK_VIEW = "PATIENT_FEEDBACK_VIEW";
     public static final String PATIENT_PAYMENT_VIEW = "PATIENT_PAYMENT_VIEW";
+    public static final String PATIENT_HOME_VIEW = "PATIENT_HOMW_VIEW";
 }

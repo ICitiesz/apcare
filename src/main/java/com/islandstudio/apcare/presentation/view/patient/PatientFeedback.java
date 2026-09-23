@@ -43,6 +43,7 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
         jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         btnSubmit.setEnabled(false);
+        ((JSpinner.DefaultEditor) spnRate.getEditor()).getTextField().setEditable(false);
         
         initEvents();        
         configureCustomComponent();
