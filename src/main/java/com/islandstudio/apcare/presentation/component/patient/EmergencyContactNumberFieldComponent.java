@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.presentation.component.patient;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
@@ -24,6 +25,8 @@ public class EmergencyContactNumberFieldComponent extends ValidatableFieldCompon
 
     public EmergencyContactNumberFieldComponent(int width, int height, boolean isRequired) {
         this.emergencyContactNumberField = createTextField("Emergency Contact No. (Phone)", width, height);
+
+        emergencyContactNumberField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
 
         AbstractDocument abstractDocument = (AbstractDocument) emergencyContactNumberField.getDocument();
 
@@ -157,7 +160,7 @@ public class EmergencyContactNumberFieldComponent extends ValidatableFieldCompon
             removeHint(ValidationHintType.INVALID_MAX_VALUE_LENGTH);
         }
 
-        if (contactNumber.length() < MIN_CHAR_SIZE) {
+        if (!contactNumber.isBlank() && contactNumber.length() < MIN_CHAR_SIZE) {
             addHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH, "Emergency contact number should be minimum 9 digits");
         } else {
             removeHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH);

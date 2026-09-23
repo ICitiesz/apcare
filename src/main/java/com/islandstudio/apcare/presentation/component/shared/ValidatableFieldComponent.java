@@ -102,6 +102,21 @@ public abstract class ValidatableFieldComponent<T> extends javax.swing.JPanel im
         return comboBoxField;
     }
 
+    protected JFormattedTextField createFormattedTextField(int width, int height) {
+        JFormattedTextField jFormattedTextField = new JFormattedTextField();
+
+        Dimension size = new Dimension(width, height);
+
+        jFormattedTextField.setPreferredSize(size);
+        jFormattedTextField.setMinimumSize(size);
+        jFormattedTextField.setMaximumSize(size);
+
+        add(jFormattedTextField);
+        add(hintPanel);
+
+        return jFormattedTextField;
+    }
+
     protected void addHint(String validationHintType, String hintText) {
         if (hints.containsKey(validationHintType)) return;
 

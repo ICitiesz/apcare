@@ -6,12 +6,13 @@ import java.awt.event.MouseEvent;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 public class NavigationSectionComponent extends JPanel {
     public static class Handler {
-        protected final LinkedHashMap<String, Runnable> sectionNames = new LinkedHashMap<>();
+        protected final LinkedHashMap<String, Supplier<Boolean>> sectionNames = new LinkedHashMap<>();
 
-        public Handler(String parentSectionName, Runnable parentOnClick) {
+        public Handler(String parentSectionName, Supplier<Boolean> parentOnClick) {
             addSection(parentSectionName, parentOnClick);
         }
 
@@ -19,7 +20,7 @@ public class NavigationSectionComponent extends JPanel {
             return new NavigationSectionComponent(this);
         }
 
-        protected void addSection(String sectionName, Runnable onClick) {
+        protected void addSection(String sectionName, Supplier<Boolean> onClick) {
             if (sectionNames.containsKey(sectionName)) return;
 
             sectionNames.put(sectionName, onClick);
@@ -52,12 +53,12 @@ public class NavigationSectionComponent extends JPanel {
         setLayout(new BoxLayout(this, BoxLayout.LINE_AXIS));
         setBorder(BorderFactory.createEmptyBorder(5, 20, 5, 5));
 
-        for (Map.Entry<String, Runnable> sectionName : navSectionComponentHandler.sectionNames.sequencedEntrySet()) {
+        for (Map.Entry<String, Supplier<Boolean>> sectionName : navSectionComponentHandler.sectionNames.sequencedEntrySet()) {
             addNavSection(sectionName.getKey(), sectionName.getValue());
         }
     }
 
-    public void addNavSection(String sectionName, Runnable onClick) {
+    public void addNavSection(String sectionName, Supplier<Boolean> onClick) {
         navSectionComponentHandler.addSection(sectionName, onClick);
 
         if (navSections.containsKey(sectionName)) return;
@@ -74,7 +75,7 @@ public class NavigationSectionComponent extends JPanel {
                     section.toggleSectionHighlight(false);
 
                     if (onClick != null) {
-                        onClick.run();
+                        if (!onClick.get()) return;
                     }
 
                     removeNavSection(sectionName);

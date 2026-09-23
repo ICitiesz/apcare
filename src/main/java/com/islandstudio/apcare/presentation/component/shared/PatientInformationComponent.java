@@ -4,17 +4,51 @@
  */
 package com.islandstudio.apcare.presentation.component.shared;
 
+import com.formdev.flatlaf.FlatClientProperties;
+import com.islandstudio.apcare.constant.view.ActionCommand;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
+import com.islandstudio.apcare.presentation.MainPanel;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+import com.islandstudio.apcare.presentation.component.ResettableComponent;
+
 /**
  *
  * @author Aaron
  */
-public class PatientInformationComponent extends javax.swing.JPanel {
+public class PatientInformationComponent extends javax.swing.JPanel implements ComponentConfiguration, ResettableComponent {
+    private final MainPanel mainPanel;
 
     /**
      * Creates new form PatientInformationComponent
      */
     public PatientInformationComponent() {
+        this.mainPanel = null;
+
         initComponents();
+    }
+
+    public PatientInformationComponent(MainPanel mainPanel) {
+        this.mainPanel = mainPanel;
+
+        initComponents();
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
+        setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+
+        patientInfoLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
+        patientInfoLabel.setForeground(ColorPalette.POWDER_SKY);
+    }
+
+    @Override
+    public void resetComponent() {
+        emergencyContactNumberFieldComponent.resetComponent();
+        insuranceCompanyComboBoxFieldComponent.resetComponent();
+        bloodTypeComboBoxFieldComponent1.resetComponent();
     }
 
     /**
@@ -27,35 +61,65 @@ public class PatientInformationComponent extends javax.swing.JPanel {
     private void initComponents() {
 
         patientInfoLabel = new javax.swing.JLabel();
-        emergencyContactNumberFieldComponent1 = new com.islandstudio.apcare.presentation.component.patient.EmergencyContactNumberFieldComponent();
+        emergencyContactNumberFieldComponent = new com.islandstudio.apcare.presentation.component.patient.EmergencyContactNumberFieldComponent();
+        insuranceCompanyComboBoxFieldComponent = new com.islandstudio.apcare.presentation.component.shared.InsuranceCompanyComboBoxFieldComponent();
+        updatePatientInfoButton = new com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton(mainPanel, ActionCommand.UPDATE_PATIENT_INFO);
+        bloodTypeComboBoxFieldComponent1 = new com.islandstudio.apcare.presentation.component.shared.BloodTypeComboBoxFieldComponent();
+
+        setMaximumSize(new java.awt.Dimension(950, 200));
+        setPreferredSize(new java.awt.Dimension(700, 200));
 
         patientInfoLabel.setText("Patient Information");
+
+        updatePatientInfoButton.setText("Update Patient Info");
+        updatePatientInfoButton.setPreferredSize(new java.awt.Dimension(200, 50));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(23, 23, 23)
+                .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(emergencyContactNumberFieldComponent1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(patientInfoLabel))
-                .addContainerGap(333, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(patientInfoLabel)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(bloodTypeComboBoxFieldComponent1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(updatePatientInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(emergencyContactNumberFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 167, Short.MAX_VALUE)
+                                .addComponent(insuranceCompanyComboBoxFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(48, 48, 48))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(patientInfoLabel)
+                .addGap(25, 25, 25)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(insuranceCompanyComboBoxFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(patientInfoLabel)
+                        .addGap(18, 18, 18)
+                        .addComponent(emergencyContactNumberFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
-                .addComponent(emergencyContactNumberFieldComponent1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(218, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(updatePatientInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(bloodTypeComboBoxFieldComponent1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(31, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private com.islandstudio.apcare.presentation.component.patient.EmergencyContactNumberFieldComponent emergencyContactNumberFieldComponent1;
+    private com.islandstudio.apcare.presentation.component.shared.BloodTypeComboBoxFieldComponent bloodTypeComboBoxFieldComponent1;
+    private com.islandstudio.apcare.presentation.component.patient.EmergencyContactNumberFieldComponent emergencyContactNumberFieldComponent;
+    private com.islandstudio.apcare.presentation.component.shared.InsuranceCompanyComboBoxFieldComponent insuranceCompanyComboBoxFieldComponent;
     private javax.swing.JLabel patientInfoLabel;
+    private com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton updatePatientInfoButton;
     // End of variables declaration//GEN-END:variables
 }
