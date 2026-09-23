@@ -4,6 +4,9 @@
  */
 package com.islandstudio.apcare.presentation.view.admin;
 
+import com.formdev.flatlaf.FlatClientProperties;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.entity.domain.User;
@@ -21,7 +24,7 @@ import java.awt.event.ComponentEvent;
  */
 public class PatientDetailView extends javax.swing.JPanel implements ComponentConfiguration {
     private final MainPanel mainPanel;
-    private final UserManagementView userManagementView;
+    private final PatientManagementView patientManagementView;
     private final NavigationSectionComponent.Handler navSectionComponentHandler;
 
     private NavigationSectionComponent navigationSectionComponent;
@@ -31,15 +34,15 @@ public class PatientDetailView extends javax.swing.JPanel implements ComponentCo
      */
     public PatientDetailView() {
         this.mainPanel = null;
-        this.userManagementView = null;
+        this.patientManagementView = null;
         this.navSectionComponentHandler = null;
 
         initComponents();
     }
 
-    public PatientDetailView(MainPanel mainPanel, UserManagementView userManagementView, NavigationSectionComponent.Handler navSectionComponentHandler) {
+    public PatientDetailView(MainPanel mainPanel, PatientManagementView patientManagementView, NavigationSectionComponent.Handler navSectionComponentHandler) {
         this.mainPanel = mainPanel;
-        this.userManagementView = userManagementView;
+        this.patientManagementView = patientManagementView;
         this.navSectionComponentHandler = navSectionComponentHandler;
 
         initComponents();
@@ -48,40 +51,51 @@ public class PatientDetailView extends javax.swing.JPanel implements ComponentCo
 
     @Override
     public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
         navigationSectionComponent = navSectionComponentHandler.createNavSectionComponent();
 
         navSectionDisplayPanel.add(navigationSectionComponent);
 
-        userIdentifyPanel.setBackground(Color.RED);
+        userIdentifyPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        userIdentifyPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
-        fullNameLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(20f));
-        nationalIdLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(18f));
-        generalInfoLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
-        newPasswordLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
+        patientDetailTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
+        patientDetailTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
+        patientDetailTabHeading.setForeground(ColorPalette.POWDER_SKY);
+        patientDetailTabDesc.setForeground(ColorPalette.POWDER_SKY);
+
+        fullNameLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(20f));
+        fullNameLabel.setForeground(ColorPalette.POWDER_SKY);
+        nationalIdLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
+        nationalIdLabel.setForeground(ColorPalette.POWDER_SKY);
+        profileIconLabel.setIcon(new FlatSVGIcon("resources/icons/user-square3-outline.svg", 90, 90));
 
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentShown(ComponentEvent e) {
-                navigationSectionComponent.addNavSection("User Details", () -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW));
+                navigationSectionComponent.addNavSection("Patient Detail", () -> {
+                    mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW);
+                    return true;
+                });
 
                 configureUserDetailDisplay();
+            }
+
+            @Override
+            public void componentHidden(ComponentEvent e) {
+                patientInformationComponent.resetComponent();
             }
         });
     }
 
     private void configureUserDetailDisplay() {
-        User selectedUser = userManagementView.getSelectedUser();
+        User selectedUser = patientManagementView.getSelectedPatient();
 
         if (selectedUser == null) return;
 
         fullNameLabel.setText(selectedUser.getFullName());
-        nationalIdLabel.setText(selectedUser.getRole().toString());
-
-        fullNameFieldComponent.setFieldValue(selectedUser.getFullName());
-        genderComboBoxFieldComponent.setFieldValue(selectedUser.getGender().toString());
-        contactNumberFieldComponent.setFieldValue(selectedUser.getContactNum());
-        nationalIdFieldComponent.setFieldValue(selectedUser.getNationalId());
-        emailFieldComponent.setFieldValue(selectedUser.getEmail());
+        nationalIdLabel.setText(String.format("%s-%s-%s", selectedUser.getNationalId().substring(0, 6), selectedUser.getNationalId().substring(6, 8), selectedUser.getNationalId().substring(8)));
     }
 
     /**
@@ -92,193 +106,105 @@ public class PatientDetailView extends javax.swing.JPanel implements ComponentCo
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
         userDetailTabTitlePanel = new javax.swing.JPanel();
         navSectionDisplayPanel = new javax.swing.JPanel();
-        userTabHeading = new javax.swing.JLabel();
-        userDetailTabDesc = new javax.swing.JLabel();
+        patientDetailTabHeading = new javax.swing.JLabel();
+        patientDetailTabDesc = new javax.swing.JLabel();
         userDetailContainerPanel = new javax.swing.JPanel();
         userIdentifyPanel = new javax.swing.JPanel();
+        profileIconLabel = new javax.swing.JLabel();
+        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(25, 0), new java.awt.Dimension(25, 0), new java.awt.Dimension(25, 32767));
+        userIdentitySubPanel = new javax.swing.JPanel();
         fullNameLabel = new javax.swing.JLabel();
-        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 10), new java.awt.Dimension(0, 10), new java.awt.Dimension(32767, 10));
         nationalIdLabel = new javax.swing.JLabel();
-        userDetailPanel = new javax.swing.JPanel();
-        fullNameFieldComponent = new com.islandstudio.apcare.presentation.component.shared.FullNameFieldComponent(400, 40);
-        genderComboBoxFieldComponent = new com.islandstudio.apcare.presentation.component.shared.GenderComboBoxFieldComponent(400, 40);
-        contactNumberFieldComponent = new com.islandstudio.apcare.presentation.component.shared.ContactNumberFieldComponent(400, 40, true);
-        nationalIdFieldComponent = new com.islandstudio.apcare.presentation.component.shared.NationalIdFieldComponent(400, 40);
-        emailFieldComponent = new com.islandstudio.apcare.presentation.component.shared.EmailFieldComponent(400, 40);
-        generalInfoLabel = new javax.swing.JLabel();
-        updateGeneralInfoButton = new javax.swing.JButton();
-        newPasswordPanel = new javax.swing.JPanel();
-        newPasswordLabel = new javax.swing.JLabel();
-        passwordFieldComponent = new com.islandstudio.apcare.presentation.component.shared.PasswordFieldComponent(400, 40);
-        confirmPasswordFieldComponent = new com.islandstudio.apcare.presentation.component.shared.ConfirmPasswordFieldComponent(400, 40);
-        updatePasswordButton = new javax.swing.JButton();
+        patientInformationComponent = new com.islandstudio.apcare.presentation.component.shared.PatientInformationComponent(mainPanel);
+
+        userDetailTabTitlePanel.setOpaque(false);
 
         navSectionDisplayPanel.setOpaque(false);
         navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
         navSectionDisplayPanel.setLayout(new java.awt.BorderLayout());
 
-        userTabHeading.setFont(new java.awt.Font("Segoe UI", 0, 28)); // NOI18N
-        userTabHeading.setText("Patient Detail");
+        patientDetailTabHeading.setFont(new java.awt.Font("Segoe UI", 0, 28)); // NOI18N
+        patientDetailTabHeading.setText("Patient Detail");
 
-        userDetailTabDesc.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        userDetailTabDesc.setText("Manage patient details");
+        patientDetailTabDesc.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        patientDetailTabDesc.setText("Manage patient detail");
 
         javax.swing.GroupLayout userDetailTabTitlePanelLayout = new javax.swing.GroupLayout(userDetailTabTitlePanel);
         userDetailTabTitlePanel.setLayout(userDetailTabTitlePanelLayout);
         userDetailTabTitlePanelLayout.setHorizontalGroup(
             userDetailTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(userDetailTabTitlePanelLayout.createSequentialGroup()
-                .addGap(26, 26, 26)
+                .addGap(24, 24, 24)
                 .addGroup(userDetailTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(userDetailTabDesc)
-                    .addComponent(userTabHeading))
-                .addContainerGap(659, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, userDetailTabTitlePanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                    .addComponent(patientDetailTabDesc)
+                    .addComponent(patientDetailTabHeading))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         userDetailTabTitlePanelLayout.setVerticalGroup(
             userDetailTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userDetailTabTitlePanelLayout.createSequentialGroup()
                 .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(12, 12, 12)
-                .addComponent(userTabHeading)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(userDetailTabDesc)
+                .addComponent(patientDetailTabHeading)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(patientDetailTabDesc)
                 .addContainerGap(14, Short.MAX_VALUE))
         );
 
-        userIdentifyPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
-        userIdentifyPanel.setLayout(new javax.swing.BoxLayout(userIdentifyPanel, javax.swing.BoxLayout.PAGE_AXIS));
+        userDetailContainerPanel.setOpaque(false);
 
+        userIdentifyPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        userIdentifyPanel.setLayout(new javax.swing.BoxLayout(userIdentifyPanel, javax.swing.BoxLayout.LINE_AXIS));
+        userIdentifyPanel.add(profileIconLabel);
+        userIdentifyPanel.add(filler1);
+
+        userIdentitySubPanel.setOpaque(false);
+        userIdentitySubPanel.setLayout(new java.awt.GridBagLayout());
+
+        fullNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         fullNameLabel.setText("John Doe");
         fullNameLabel.setAlignmentX(0.5F);
         fullNameLabel.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        userIdentifyPanel.add(fullNameLabel);
-        userIdentifyPanel.add(filler1);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        userIdentitySubPanel.add(fullNameLabel, gridBagConstraints);
 
         nationalIdLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        nationalIdLabel.setText("000000000000");
+        nationalIdLabel.setText("000000-00-0000");
         nationalIdLabel.setAlignmentX(0.5F);
         nationalIdLabel.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        userIdentifyPanel.add(nationalIdLabel);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        userIdentitySubPanel.add(nationalIdLabel, gridBagConstraints);
 
-        generalInfoLabel.setText("General Information");
-
-        updateGeneralInfoButton.setText("Update General Info");
-        updateGeneralInfoButton.setAlignmentX(0.5F);
-        updateGeneralInfoButton.setMaximumSize(new java.awt.Dimension(150, 50));
-        updateGeneralInfoButton.setMinimumSize(new java.awt.Dimension(100, 50));
-        updateGeneralInfoButton.setPreferredSize(new java.awt.Dimension(150, 50));
-
-        javax.swing.GroupLayout userDetailPanelLayout = new javax.swing.GroupLayout(userDetailPanel);
-        userDetailPanel.setLayout(userDetailPanelLayout);
-        userDetailPanelLayout.setHorizontalGroup(
-            userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(userDetailPanelLayout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addGroup(userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, userDetailPanelLayout.createSequentialGroup()
-                            .addComponent(fullNameFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(100, 100, 100)
-                            .addComponent(nationalIdFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(userDetailPanelLayout.createSequentialGroup()
-                            .addGroup(userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(userDetailPanelLayout.createSequentialGroup()
-                                    .addComponent(genderComboBoxFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, userDetailPanelLayout.createSequentialGroup()
-                                    .addComponent(contactNumberFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGap(100, 100, 100)))
-                            .addGroup(userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(emailFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(updateGeneralInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addComponent(generalInfoLabel))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        userDetailPanelLayout.setVerticalGroup(
-            userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, userDetailPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(generalInfoLabel)
-                .addGap(18, 18, 18)
-                .addGroup(userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(fullNameFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(nationalIdFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(genderComboBoxFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(emailFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(contactNumberFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(updateGeneralInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(17, Short.MAX_VALUE))
-        );
+        userIdentifyPanel.add(userIdentitySubPanel);
 
         javax.swing.GroupLayout userDetailContainerPanelLayout = new javax.swing.GroupLayout(userDetailContainerPanel);
         userDetailContainerPanel.setLayout(userDetailContainerPanelLayout);
         userDetailContainerPanelLayout.setHorizontalGroup(
             userDetailContainerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userDetailContainerPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(userIdentifyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(604, Short.MAX_VALUE))
-            .addComponent(userDetailPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(24, 24, 24)
+                .addComponent(userIdentifyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(52, 52, 52)
+                .addComponent(patientInformationComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(66, Short.MAX_VALUE))
         );
         userDetailContainerPanelLayout.setVerticalGroup(
             userDetailContainerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userDetailContainerPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(userIdentifyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(userDetailPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        newPasswordLabel.setText("New Password");
-
-        updatePasswordButton.setText("Update Password");
-        updatePasswordButton.setAlignmentX(0.5F);
-        updatePasswordButton.setMaximumSize(new java.awt.Dimension(130, 50));
-        updatePasswordButton.setMinimumSize(new java.awt.Dimension(100, 50));
-        updatePasswordButton.setPreferredSize(new java.awt.Dimension(130, 50));
-
-        javax.swing.GroupLayout newPasswordPanelLayout = new javax.swing.GroupLayout(newPasswordPanel);
-        newPasswordPanel.setLayout(newPasswordPanelLayout);
-        newPasswordPanelLayout.setHorizontalGroup(
-            newPasswordPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(newPasswordPanelLayout.createSequentialGroup()
-                .addGap(25, 25, 25)
-                .addGroup(newPasswordPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(newPasswordPanelLayout.createSequentialGroup()
-                        .addComponent(newPasswordLabel)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(newPasswordPanelLayout.createSequentialGroup()
-                        .addGroup(newPasswordPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(updatePasswordButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(newPasswordPanelLayout.createSequentialGroup()
-                                .addComponent(passwordFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(93, 93, 93)
-                                .addComponent(confirmPasswordFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-        );
-        newPasswordPanelLayout.setVerticalGroup(
-            newPasswordPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(newPasswordPanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(newPasswordLabel)
-                .addGap(20, 20, 20)
-                .addGroup(newPasswordPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(passwordFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(confirmPasswordFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 13, Short.MAX_VALUE)
-                .addComponent(updatePasswordButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGroup(userDetailContainerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(patientInformationComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(userIdentifyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(302, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -289,8 +215,7 @@ public class PatientDetailView extends javax.swing.JPanel implements ComponentCo
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userDetailContainerPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(userDetailTabTitlePanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(newPasswordPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(userDetailTabTitlePanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -300,35 +225,23 @@ public class PatientDetailView extends javax.swing.JPanel implements ComponentCo
                 .addComponent(userDetailTabTitlePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(userDetailContainerPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
-                .addComponent(newPasswordPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(25, 25, 25))
+                .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private com.islandstudio.apcare.presentation.component.shared.ConfirmPasswordFieldComponent confirmPasswordFieldComponent;
-    private com.islandstudio.apcare.presentation.component.shared.ContactNumberFieldComponent contactNumberFieldComponent;
-    private com.islandstudio.apcare.presentation.component.shared.EmailFieldComponent emailFieldComponent;
     private javax.swing.Box.Filler filler1;
-    private com.islandstudio.apcare.presentation.component.shared.FullNameFieldComponent fullNameFieldComponent;
     private javax.swing.JLabel fullNameLabel;
-    private com.islandstudio.apcare.presentation.component.shared.GenderComboBoxFieldComponent genderComboBoxFieldComponent;
-    private javax.swing.JLabel generalInfoLabel;
-    private com.islandstudio.apcare.presentation.component.shared.NationalIdFieldComponent nationalIdFieldComponent;
     private javax.swing.JLabel nationalIdLabel;
     private javax.swing.JPanel navSectionDisplayPanel;
-    private javax.swing.JLabel newPasswordLabel;
-    private javax.swing.JPanel newPasswordPanel;
-    private com.islandstudio.apcare.presentation.component.shared.PasswordFieldComponent passwordFieldComponent;
-    private javax.swing.JButton updateGeneralInfoButton;
-    private javax.swing.JButton updatePasswordButton;
+    private javax.swing.JLabel patientDetailTabDesc;
+    private javax.swing.JLabel patientDetailTabHeading;
+    private com.islandstudio.apcare.presentation.component.shared.PatientInformationComponent patientInformationComponent;
+    private javax.swing.JLabel profileIconLabel;
     private javax.swing.JPanel userDetailContainerPanel;
-    private javax.swing.JPanel userDetailPanel;
-    private javax.swing.JLabel userDetailTabDesc;
     private javax.swing.JPanel userDetailTabTitlePanel;
     private javax.swing.JPanel userIdentifyPanel;
-    private javax.swing.JLabel userTabHeading;
+    private javax.swing.JPanel userIdentitySubPanel;
     // End of variables declaration//GEN-END:variables
 }

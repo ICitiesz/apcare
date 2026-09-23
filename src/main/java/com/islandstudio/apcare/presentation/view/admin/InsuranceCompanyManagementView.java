@@ -48,9 +48,10 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
         this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Insurance Companies", () -> {
             int value = JOptionPane.showConfirmDialog(mainPanel, "Are you sure you want to leave this page? Unsaved changes will be lost.", "Back to Insurance Company Management", JOptionPane.YES_NO_OPTION);
 
-            if (value == JOptionPane.NO_OPTION) return;
+            if (value != JOptionPane.YES_OPTION) return false;
 
             mainPanel.getContentDisplayComponent().switchContentView(PanelView.INSURANCE_COMPANY_MANAGEMENT_VIEW);
+            return true;
         });
 
         initComponents();
@@ -77,23 +78,21 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
         insuranceSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Insurance Company");
         insuranceSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
         insuranceCompanyAddBtn.setIcon(userAddBtnIcon);
-        insuranceCompanyAddBtn.setForeground(ColorPalette.POWER_SKY);
+        insuranceCompanyAddBtn.setForeground(ColorPalette.POWDER_SKY);
         insuranceCompanyAddBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
-        insuranceCompanyAddBtn.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        insuranceCompanyAddBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
         insuranceCompanyTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
         insuranceCompanyTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
-        insuranceCompanyTabHeading.setForeground(ColorPalette.POWER_SKY);
-        insuranceCompanyTabDesc.setForeground(ColorPalette.POWER_SKY);
-        setBackground(ColorPalette.DARK_NAVY_BLUE);
+        insuranceCompanyTabHeading.setForeground(ColorPalette.POWDER_SKY);
+        insuranceCompanyTabDesc.setForeground(ColorPalette.POWDER_SKY);
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
 
-        insuranceCompanyTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
-        insuranceCompanyListContentPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        insuranceCompanyListContentPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         insuranceCompanyListContentPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
         configureInsuranceCompanyListTable();
 
-//        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, this, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
-//        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserCreationView(mainPanel, navSectionComponentHandler), PanelView.USER_CREATION_VIEW);
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new InsuranceCompanyCreationView(mainPanel, navSectionComponentHandler), PanelView.INSURANCE_COMPANY_CREATION_VIEW);
 
         insuranceCompanyAddBtn.addActionListener(_ -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.INSURANCE_COMPANY_CREATION_VIEW));
 
@@ -194,6 +193,8 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
         insuranceCompanyListScrollPane = new javax.swing.JScrollPane();
         insuranceCompanyListTable = new javax.swing.JTable();
 
+        insuranceCompanyTabTitlePanel.setOpaque(false);
+
         navSectionDisplayPanel.setOpaque(false);
         navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
         navSectionDisplayPanel.setLayout(new java.awt.BorderLayout());
@@ -283,7 +284,6 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
                 return canEdit [columnIndex];
             }
         });
-        insuranceCompanyListTable.setColumnSelectionAllowed(true);
         insuranceCompanyListTable.setRowHeight(50);
         insuranceCompanyListTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         insuranceCompanyListScrollPane.setViewportView(insuranceCompanyListTable);

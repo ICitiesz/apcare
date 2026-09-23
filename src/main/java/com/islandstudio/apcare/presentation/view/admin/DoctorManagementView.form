@@ -37,6 +37,9 @@
   </Layout>
   <SubComponents>
     <Container class="javax.swing.JPanel" name="doctorTabTitlePanel">
+      <Properties>
+        <Property name="opaque" type="boolean" value="false"/>
+      </Properties>
 
       <Layout>
         <DimensionLayout dim="0">
@@ -159,9 +162,6 @@
               <Properties>
                 <Property name="toolTipText" type="java.lang.String" value="Search"/>
               </Properties>
-              <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="doctorSearchFieldActionPerformed"/>
-              </Events>
             </Component>
           </SubComponents>
         </Container>

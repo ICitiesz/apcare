@@ -44,8 +44,7 @@ public class MedicalManagerManagementView extends javax.swing.JPanel implements 
 
     public MedicalManagerManagementView(MainPanel mainPanel) {
         this.mainPanel = mainPanel;
-        this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Medical Managers", () -> {
-        });
+        this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Medical Managers", () -> true);
 
         initComponents();
         configureCustomComponent();
@@ -69,39 +68,15 @@ public class MedicalManagerManagementView extends javax.swing.JPanel implements 
         medicalManagerSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
         medicalManagerTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
         medicalManagerTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
-        medicalManagerTabHeading.setForeground(ColorPalette.POWER_SKY);
-        medicalManagerTabDesc.setForeground(ColorPalette.POWER_SKY);
-        setBackground(ColorPalette.DARK_NAVY_BLUE);
+        medicalManagerTabHeading.setForeground(ColorPalette.POWDER_SKY);
+        medicalManagerTabDesc.setForeground(ColorPalette.POWDER_SKY);
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
 
         medicalManagerTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
-        medicalManagerListContentPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        medicalManagerListContentPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         medicalManagerListContentPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
         configureMedicalManagerListTable();
-
-//        medicalManagerListTable.addMouseListener(new MouseAdapter() {
-//            @Override
-//            public void mouseClicked(MouseEvent e) {
-//                if (e.getButton() != MouseEvent.BUTTON1) return;
-//
-//                if (e.getClickCount() != 2) return;
-//
-//                int selectedRow = medicalManagerListTable.getSelectedRow();
-//
-//                if (selectedRow == -1) return;
-//
-//                String selectedDoctorId = (String) medicalManagerListTable.getValueAt(selectedRow, 0);
-//
-//                selectedDoctor = AppContext.getContext().getDoctorPersistenceHandler().getById(selectedDoctorId);
-//
-//                if (selectedDoctor == null) {
-//                    JOptionPane.showMessageDialog(MedicalManagerManagementView.this, "Selected doctor not found.", "Error", JOptionPane.ERROR_MESSAGE);
-//                    return;
-//                }
-//
-//                mainPanel.getContentDisplayComponent().switchContentView(PanelView.DOCTOR_DETAIL_VIEW);
-//            }
-//        });
 
         medicalManagerSearchField.addKeyListener(new KeyAdapter() {
             @Override
@@ -170,6 +145,8 @@ public class MedicalManagerManagementView extends javax.swing.JPanel implements 
         medicalManagerSearchField = new javax.swing.JTextField();
         medicalManagerListScrollPane = new javax.swing.JScrollPane();
         medicalManagerListTable = new javax.swing.JTable();
+
+        medicalManagerTabTitlePanel.setOpaque(false);
 
         navSectionDisplayPanel.setOpaque(false);
         navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));

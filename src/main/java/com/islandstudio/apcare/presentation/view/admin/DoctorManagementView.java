@@ -47,9 +47,10 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Doctors", () -> {
             int value = JOptionPane.showConfirmDialog(mainPanel, "Are you sure you want to leave this page? Unsaved changes will be lost.", "Back to Doctor Management", JOptionPane.YES_NO_OPTION);
 
-            if (value == JOptionPane.NO_OPTION) return;
+            if (value != JOptionPane.YES_OPTION) return true;
 
             mainPanel.getContentDisplayComponent().switchContentView(PanelView.DOCTOR_MANAGEMENT_VIEW);
+            return true;
         });
 
         initComponents();
@@ -75,17 +76,16 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         doctorSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
         doctorTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
         doctorTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
-        doctorTabHeading.setForeground(ColorPalette.POWER_SKY);
-        doctorTabDesc.setForeground(ColorPalette.POWER_SKY);
-        setBackground(ColorPalette.DARK_NAVY_BLUE);
-
-        doctorTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
-        doctorListContentPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        doctorTabHeading.setForeground(ColorPalette.POWDER_SKY);
+        doctorTabDesc.setForeground(ColorPalette.POWDER_SKY);
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+        
+        doctorListContentPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         doctorListContentPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
         configureDoctorListTable();
 
-        //mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, this, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new DoctorDetailView(mainPanel, this, navSectionComponentHandler), PanelView.DOCTOR_DETAIL_VIEW);
         doctorListTable.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -186,6 +186,8 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         doctorListScrollPane = new javax.swing.JScrollPane();
         doctorListTable = new javax.swing.JTable();
 
+        doctorTabTitlePanel.setOpaque(false);
+
         navSectionDisplayPanel.setOpaque(false);
         navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
         navSectionDisplayPanel.setLayout(new java.awt.BorderLayout());
@@ -226,7 +228,6 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         searchDoctorPanel.setOpaque(false);
 
         doctorSearchField.setToolTipText("Search");
-        doctorSearchField.addActionListener(this::doctorSearchFieldActionPerformed);
 
         javax.swing.GroupLayout searchDoctorPanelLayout = new javax.swing.GroupLayout(searchDoctorPanel);
         searchDoctorPanel.setLayout(searchDoctorPanelLayout);
@@ -315,10 +316,6 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
                 .addGap(14, 14, 14))
         );
     }// </editor-fold>//GEN-END:initComponents
-
-    private void doctorSearchFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_doctorSearchFieldActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_doctorSearchFieldActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
