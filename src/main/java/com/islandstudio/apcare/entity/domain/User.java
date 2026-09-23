@@ -2,9 +2,10 @@ package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
+import com.islandstudio.apcare.entity.EntityCloneable;
 import com.islandstudio.apcare.persistence.SoftDeletable;
 
-public class User implements SoftDeletable {
+public class User implements SoftDeletable, EntityCloneable<User> {
     protected final String userId;
     protected String fullName;
     protected String nationalId;
@@ -141,5 +142,10 @@ public class User implements SoftDeletable {
 
     public boolean isActive() {
         return isActive;
+    }
+
+    @Override
+    public User cloneEntity() {
+        return new User(this);
     }
 }

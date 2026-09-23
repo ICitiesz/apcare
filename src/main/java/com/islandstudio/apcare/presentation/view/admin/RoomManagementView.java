@@ -48,9 +48,10 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
         this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Rooms", () -> {
             int value = JOptionPane.showConfirmDialog(mainPanel, "Are you sure you want to leave this page? Unsaved changes will be lost.", "Back to Room Management", JOptionPane.YES_NO_OPTION);
 
-            if (value == JOptionPane.NO_OPTION) return;
+            if (value != JOptionPane.YES_OPTION) return false;
 
             mainPanel.getContentDisplayComponent().switchContentView(PanelView.ROOM_MANAGEMENT_VIEW);
+            return true;
         });
 
         initComponents();
@@ -77,17 +78,16 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
         roomSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Room");
         roomSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
         roomAddBtn.setIcon(userAddBtnIcon);
-        roomAddBtn.setForeground(ColorPalette.POWER_SKY);
+        roomAddBtn.setForeground(ColorPalette.POWDER_SKY);
         roomAddBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         roomAddBtn.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         roomTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
         roomTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
-        roomTabHeading.setForeground(ColorPalette.POWER_SKY);
-        roomTabDesc.setForeground(ColorPalette.POWER_SKY);
-        setBackground(ColorPalette.DARK_NAVY_BLUE);
+        roomTabHeading.setForeground(ColorPalette.POWDER_SKY);
+        roomTabDesc.setForeground(ColorPalette.POWDER_SKY);
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
 
-        roomTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
-        roomListContentPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        roomListContentPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         roomListContentPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
         configureRoomListTable();
@@ -196,6 +196,8 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
         roomAddBtn = new javax.swing.JButton();
         roomListScrollPane = new javax.swing.JScrollPane();
         roomListTable = new javax.swing.JTable();
+
+        roomTabTitlePanel.setOpaque(false);
 
         navSectionDisplayPanel.setOpaque(false);
         navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));

@@ -281,7 +281,7 @@
         <Property name="axis" type="int" value="3"/>
       </Layout>
       <SubComponents>
-        <Component class="com.islandstudio.apcare.presentation.component.auth.RegisterButton" name="registerButton">
+        <Component class="com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton" name="registerButton">
           <Properties>
             <Property name="text" type="java.lang.String" value="Register"/>
             <Property name="alignmentX" type="float" value="0.5"/>
@@ -296,7 +296,7 @@
             </Property>
           </Properties>
           <AuxValues>
-            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new com.islandstudio.apcare.presentation.component.auth.RegisterButton(mainFrame)"/>
+            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton(null, ActionCommand.REGISTER_AS_PATIENT)"/>
           </AuxValues>
         </Component>
         <Component class="javax.swing.Box$Filler" name="filler1">

@@ -73,14 +73,14 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
         userRoleLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
 
         profileIconLabel.setIcon(new FlatSVGIcon("resources/icons/profile-circle-filled.svg", 50, 50));
-        profileIconLabel.setForeground(ColorPalette.PASTEL_VIOLET);
-        userRoleLabel.setForeground(ColorPalette.PASTEL_VIOLET);
+        profileIconLabel.setForeground(ColorPalette.POWDER_SKY);
+        userRoleLabel.setForeground(ColorPalette.POWDER_SKY);
         userRoleLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 8,0));
         userFullNameField.setIconTextGap(20);
-        userFullNameField.setForeground(ColorPalette.PASTEL_VIOLET);
+        userFullNameField.setForeground(ColorPalette.POWDER_SKY);
         userFullNameField.setBorder(BorderFactory.createEmptyBorder(8, 0, 0,0));
 
-        logoutButton.setForeground(ColorPalette.PASTEL_VIOLET);
+        logoutButton.setForeground(ColorPalette.POWDER_SKY);
 
         navDrawerToggleBtn.onToggle(this::toggleNavDrawer);
         mainPanel.getNavMenuOptionBar().setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
@@ -90,7 +90,7 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
         /* Configure brand label */
         navBrandLabel.setIcon(new ImageIcon(Objects.requireNonNull(this.getClass().getClassLoader().getResource("resources/icons/brand_logo.png"))));
         navBrandLabel.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 30));
-        navBrandLabel.setForeground(ColorPalette.POWER_SKY);
+        navBrandLabel.setForeground(ColorPalette.POWDER_SKY);
         navBrandLabel.setFont(FontManager.getGendyRegular().deriveFont(36f));
         navBrandLabel.setHorizontalAlignment(SwingConstants.LEFT);
         navBrandLabel.setIconTextGap(30);
@@ -217,6 +217,11 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
                 navDrawerButtons.add(new NavigationDrawerButton("Rooms", "resources/icons/bed-outline.svg")
                         .onNavContentButtonPressed(ActionCommand.RENDER_ROOM_MANAGEMENT_VIEW, (_)
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.ROOM_MANAGEMENT_VIEW))
+                );
+
+                navDrawerButtons.add(new NavigationDrawerButton("Payment Approvals", "resources/icons/bill-list-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_PAYMENT_APPROVAL_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PAYMENT_APPROVAL_VIEW))
                 );
 
             }
