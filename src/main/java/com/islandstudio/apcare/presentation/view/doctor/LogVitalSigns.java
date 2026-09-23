@@ -118,9 +118,9 @@ public class LogVitalSigns extends javax.swing.JPanel
     private String getNextRecordId()
     {
         int maximum = AppContext.getContext().getMedicalRecordPersistenceHandler().getAll().stream()
-                .map(MedicalRecord::getRecordId).filter(id -> id != null && id.matches("REC\\d{3}"))
+                .map(MedicalRecord::getRecordId).filter(id -> id != null && id.matches("REC\\d{5}"))
                 .mapToInt(id -> Integer.parseInt(id.substring(3))).max().orElse(0);
-        return String.format("REC%03d", maximum + 1);
+        return String.format("REC%05d", maximum + 1);
     }
 
     private String normalizeTextFileValue(String value)

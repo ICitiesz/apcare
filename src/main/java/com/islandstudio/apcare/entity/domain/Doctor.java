@@ -112,7 +112,7 @@ public class Doctor extends User implements SoftDeletable {
         this.qualification = qualification;
     }
 
-    public void setMedicalManagerId(String medicalMangerId) {
+    public void setMedicalManagerId(String medicalManagerId) {
         this.medicalManagerId = medicalManagerId;
     }
 
