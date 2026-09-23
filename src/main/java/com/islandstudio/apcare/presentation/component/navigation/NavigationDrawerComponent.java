@@ -245,7 +245,20 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
             }
 
             case PATIENT -> {
-                // TODO: Define your nav drawer buttons here
+                navDrawerButtons.add(new NavigationDrawerButton("Appointment", "resources/icons/calendar-days-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_PATIENT_APPOINTMENT_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_APPOINTMENT_VIEW))
+                );
+
+                navDrawerButtons.add(new NavigationDrawerButton("Feedback", "resources/icons/chat-line-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_PATIENT_FEEDBACK_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_FEEDBACK_VIEW))
+                );
+
+                navDrawerButtons.add(new NavigationDrawerButton("Payment", "resources/icons/money-wave-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_PATIENT_PAYMENT_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_PAYMENT_VIEW))
+                );
             }
 
             case MEDICAL_MANAGER -> {

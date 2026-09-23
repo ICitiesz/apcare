@@ -1,8 +1,6 @@
 package com.islandstudio.apcare.constant.view;
 
 public final class PanelView {
-
-
     /* Shared */
     public static final String AUTHENTICATION_VIEW = "AUTHENTICATION_VIEW";
     public static final String REGISTRATION_VIEW = "REGISTRATION_VIEW";
@@ -39,4 +37,9 @@ public final class PanelView {
     public static final String MEDICAL_MANAGER_DEPARTMENT_VIEW = "MEDICAL_MANAGER_DEPARTMENT_VIEW";
     public static final String STATISTICS_VIEW = "STATISTICS_VIEW";
     public static final String SHIFT_ROSTER_VIEW = "SHIFT_ROSTER_VIEW";
+
+    /* Patient */
+    public static final String PATIENT_APPOINTMENT_VIEW = "PATIENT_APPOINTMENT_VIEW";
+    public static final String PATIENT_FEEDBACK_VIEW = "PATIENT_FEEDBACK_VIEW";
+    public static final String PATIENT_PAYMENT_VIEW = "PATIENT_PAYMENT_VIEW";
 }

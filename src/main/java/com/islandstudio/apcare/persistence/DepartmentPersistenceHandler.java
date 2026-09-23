@@ -6,9 +6,9 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.Department;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
 import com.islandstudio.apcare.utils.DataUtil;
 import java.io.File;
+import java.util.List;
 
 /**
  *
@@ -19,11 +19,12 @@ public class DepartmentPersistenceHandler extends BasePersistenceHandler<Departm
     public DepartmentPersistenceHandler(File persistenceFile){
         super(persistenceFile);
     }
-        
+   
+    
     public synchronized Department createDepartment(String name, String description, String medicalManagerId){      
-        boolean isExistByMedicalManagerId = getAll().stream()
-                .anyMatch(medicalmanager -> medicalmanager.getMedicalManagerId().equals(medicalManagerId));
-        if(isExistByMedicalManagerId){
+        boolean isExistByName = getAll().stream()
+                .anyMatch(department -> department.getDepartmentName().equals(name));
+        if(isExistByName){
             throw new IllegalArgumentException("Department already exist with the given medical manager id! ");
             }
         
@@ -36,12 +37,21 @@ public class DepartmentPersistenceHandler extends BasePersistenceHandler<Departm
         return department;
     }
     
-    public synchronized String[] getAllDepartmentByMedicalManagerId(String medicalManagerId) {
-        return getAll().stream()
-                .filter(department -> department.getMedicalManagerId() != null && department.getMedicalManagerId().equals(medicalManagerId))
-                .map(department -> department.getDepartmentName())
-                .toArray(String[]::new);
+    public synchronized Department updateDepartment(String departmentId, String name, String description, String medicalManagerId){      
+
+        Department department = new Department(departmentId, name, description, medicalManagerId, false);
+        
+        save(department, true);
+        
+        return department;
     }
+    
+    public List<Department> getAllDepartmentsByMedicalManagerId(String medicalManagerId) {
+        return getAll().stream()
+                .filter(department -> department.getMedicalManagerId().equals(medicalManagerId))
+                .toList();
+    }
+   
     
     @Override
     protected String getId(Department entity){

@@ -11,6 +11,9 @@ import com.islandstudio.apcare.presentation.view.doctor.PatientMedicalRecord;
 import com.islandstudio.apcare.presentation.view.medicalmanager.DepartmentView;
 import com.islandstudio.apcare.presentation.view.medicalmanager.SatisticsView;
 import com.islandstudio.apcare.presentation.view.medicalmanager.ShiftRosterView;
+import com.islandstudio.apcare.presentation.view.patient.PatientAppointment;
+import com.islandstudio.apcare.presentation.view.patient.PatientFeedback;
+import com.islandstudio.apcare.presentation.view.patient.PatientPayment;
 import com.islandstudio.apcare.presentation.view.shared.UserProfileView;
 
 import javax.swing.*;
@@ -77,8 +80,13 @@ public class ContentDisplayComponent {
             }
 
             case PATIENT -> {
+                mainContentPanel.add(new PatientAppointment(), PanelView.PATIENT_APPOINTMENT_VIEW);
+                mainContentPanel.add(new PatientFeedback(), PanelView.PATIENT_FEEDBACK_VIEW);
+                mainContentPanel.add(new PatientPayment(), PanelView.PATIENT_PAYMENT_VIEW);
+
                 mainContentPanel.add(new UserProfileView(mainPanel), PanelView.USER_PROFILE_VIEW);
-                // TODO: Define your panel here
+
+                switchContentView(PanelView.PATIENT_APPOINTMENT_VIEW); // Switch to your default view
             }
 
             case MEDICAL_MANAGER -> {
