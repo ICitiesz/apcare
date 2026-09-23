@@ -6,6 +6,7 @@ package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.constant.AppointmentStatus;
 import com.islandstudio.apcare.persistence.SoftDeletable;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 

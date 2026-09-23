@@ -2,5 +2,6 @@ package com.islandstudio.apcare.constant;
 
 public enum PaymentStatus {
     PENDING,
-    PAID
+    PAID,
+    PENDING_BY_INSURANCE
 }

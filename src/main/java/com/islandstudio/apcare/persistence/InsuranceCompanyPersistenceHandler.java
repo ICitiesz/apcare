@@ -18,6 +18,13 @@ public final class InsuranceCompanyPersistenceHandler extends BasePersistenceHan
             String contactNum
     ) {
         try {
+            boolean isExistByName = getAll().stream()
+                    .anyMatch(insuranceCompany -> insuranceCompany.getName().equalsIgnoreCase(name));
+
+            if (isExistByName) {
+                return new InsuranceCompanyResult.CreateInsuranceCompanyResult.InsuranceCompanyAlreadyExist("Insurance company with the same name already exists!");
+            }
+
             String insuranceCompanyId = AppContext.getContext().getIdCounterManager().getNextSequenceInsuranceCompanyId();
 
             InsuranceCompany insuranceCompany = new InsuranceCompany(

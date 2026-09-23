@@ -2,10 +2,7 @@ package com.islandstudio.apcare.core;
 
 import com.islandstudio.apcare.constant.AuthIdentifier;
 import com.islandstudio.apcare.constant.Role;
-import com.islandstudio.apcare.entity.domain.Admin;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
-import com.islandstudio.apcare.entity.domain.Patient;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.domain.*;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
 import com.islandstudio.apcare.result.AuthenticationResult;

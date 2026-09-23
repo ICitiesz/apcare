@@ -28,7 +28,7 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
         Patient patient = new Patient(
                 patientId,
                 emergencyContactNum,
-                null,
+                BloodType.UNKNOWN,
                 null,
                 userId,
                 false

@@ -59,7 +59,7 @@ public final class FeedbackPersistenceHandler extends BasePersistenceHandler<Fee
                 getValueFromString(dataRow[1]),
                 getValueFromString(dataRow[2], 0, Integer::parseInt),
                 getValueFromString(dataRow[3]),
-                getValueFromString(dataRow[5], false, Boolean::parseBoolean)
+                getValueFromString(dataRow[4], false, Boolean::parseBoolean)
         );
 
 

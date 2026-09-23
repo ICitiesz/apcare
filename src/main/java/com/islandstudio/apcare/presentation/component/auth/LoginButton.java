@@ -34,8 +34,8 @@ public class LoginButton extends JButton {
         this.authenticationComponent = authenticationComponent;
 
         setText(PATIENT_LOGIN_TEXT);
-        setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
-        setForeground(ColorPalette.PASTEL_VIOLET);
+        setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        setForeground(ColorPalette.POWDER_SKY);
         setActionCommand(ActionCommand.LOGIN_AS_PATIENT); // Default
         addActionListener(this::executeLogin);
 

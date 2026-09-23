@@ -1,8 +1,6 @@
 package com.islandstudio.apcare.constant.view;
 
 public final class PanelView {
-
-
     /* Shared */
     public static final String AUTHENTICATION_VIEW = "AUTHENTICATION_VIEW";
     public static final String REGISTRATION_VIEW = "REGISTRATION_VIEW";
@@ -18,7 +16,6 @@ public final class PanelView {
     public static final String DOCTOR_MANAGEMENT_VIEW = "DOCTOR_MANAGEMENT_VIEW";
     public static final String DOCTOR_DETAIL_VIEW = "DOCTOR_DETAIL_VIEW";
     public static final String MEDICAL_MANAGER_MANAGEMENT_VIEW = "MEDICAL_MANAGER_MANAGEMENT_VIEW";
-    public static final String MEDICAL_MANAGER_DETAIL_VIEW = "MEDICAL_MANAGER_DETAIL_VIEW";
     public static final String PATIENT_MANAGEMENT_VIEW = "PATIENT_MANAGEMENT_VIEW";
     public static final String PATIENT_DETAIL_VIEW = "PATIENT_DETAIL_VIEW";
     public static final String INSURANCE_COMPANY_MANAGEMENT_VIEW = "INSURANCE_COMPANY_MANAGEMENT_VIEW";
@@ -26,7 +23,7 @@ public final class PanelView {
     public static final String INSURANCE_COMPANY_DETAIL_VIEW = "INSURANCE_COMPANY_DETAIL_VIEW";
     public static final String ROOM_DETAIL_VIEW = "ROOM_DETAIL_VIEW";
     public static final String INSURANCE_COMPANY_CREATION_VIEW = "INSURANCE_COMPANY_CREATION_VIEW";
-    public static final String ROOM_CREATION_VIEW = "ROOM_CREATION_VIEW";
+    public static final String PAYMENT_APPROVAL_VIEW = "PAYMENT_APPROVAL_VIEW";
 
     /* Doctor */
     public static final String DOCTOR_EDIT_PROFILE_VIEW = "DOCTOR_EDIT_PROFILE_VIEW";
@@ -39,4 +36,10 @@ public final class PanelView {
     public static final String MEDICAL_MANAGER_DEPARTMENT_VIEW = "MEDICAL_MANAGER_DEPARTMENT_VIEW";
     public static final String STATISTICS_VIEW = "STATISTICS_VIEW";
     public static final String SHIFT_ROSTER_VIEW = "SHIFT_ROSTER_VIEW";
+
+    /* Patient */
+    public static final String PATIENT_APPOINTMENT_VIEW = "PATIENT_APPOINTMENT_VIEW";
+    public static final String PATIENT_FEEDBACK_VIEW = "PATIENT_FEEDBACK_VIEW";
+    public static final String PATIENT_PAYMENT_VIEW = "PATIENT_PAYMENT_VIEW";
+    public static final String PATIENT_HOME_VIEW = "PATIENT_HOMW_VIEW";
 }

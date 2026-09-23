@@ -4,7 +4,7 @@ import java.awt.*;
 
 public final class ColorPalette {
     public static final Color DARK_NAVY_BLUE = new Color(11, 36, 71);
-    public static final Color DARK_NAVY_PURPLE_BLUE = new Color(33, 28, 132);
+    public static final Color DARK_NAVY_PURPLE_BLUE = new Color(14, 13, 70);
     public static final Color LIGHT_NAVY_BLUE = new Color(25, 55, 109);
     public static final Color SEA_BLUE = new Color(165, 215, 232);
 
@@ -22,6 +22,8 @@ public final class ColorPalette {
     public static final Color LIGHTER_COSMIC_NAVY = Color.decode("#222E7A");
     public static final Color PASTEL_VIOLET = Color.decode("#D4ADFC");
     public static final Color VIVID_AZURE = Color.decode("#1B4EF5");
+    public static final Color DARKER_VIVID_AZURE = Color.decode("#13349b");
     public static final Color CLOUD_VIOLET = Color.decode("#F7DCFF");
-    public static final Color POWER_SKY = Color.decode("#D6E3FF");
+    public static final Color POWDER_SKY = Color.decode("#D6E3FF");
+    public static final Color ICE_GLASS = Color.decode("#DFF7FF");
 }

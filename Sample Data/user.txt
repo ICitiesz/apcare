@@ -1,8 +1,8 @@
-USR00001,Aaron Siew,750101145001,MALE,123456789,admin@hospital.com,P@ssw0rd,ADMIN,TRUE,FALSE
-USR00002,John Smith,800202145002,MALE,121112233,john@hospital.com,P@ssw0rd,DOCTOR,FALSE,FALSE
-USR00003,Alice Wong,850303145003,FEMALE,122223344,alice@hospital.com,P@ssw0rd,DOCTOR,FALSE,FALSE
-USR00004,Manager Robert,780404145004,MALE,123334455,robert@hospital.com,P@ssw0rd,MEDICAL_MANAGER,TRUE,FALSE
-USR00005,Manager Sarah,820505145005,FEMALE,123334466,sarah@hospital.com,P@ssw0rd,MEDICAL_MANAGER,FALSE,FALSE
-USR00006,Tan Mei Ling,950505145006,FEMALE,124445566,meiling@email.com,P@ssw0rd,PATIENT,FALSE,FALSE
-USR00007,Ali bin Abu,920606145007,MALE,125556677,ali@email.com,P@ssw0rd,PATIENT,FALSE,FALSE
-USR00008,Siti Nurhaliza,980707145008,FEMALE,126667788,siti@email.com,P@ssw0rd,PATIENT,FALSE,FALSE
+USR00001,Aaron Siew,750101145001,Male,0123456789,admin@hospital.com,P@ssw0rd,Admin,true,false
+USR00002,John Smith,800202145002,Male,01211122222,john@hospital.com,P@ssw0rd,Doctor,true,false
+USR00003,Alice Wong,850303145003,Female,122223344,alice@hospital.com,P@ssw0rd,Doctor,false,false
+USR00004,Manager Robert,780404145004,Male,123334455,robert@hospital.com,P@ssw0rd,Medical Manager,true,false
+USR00005,Manager Sarah,820505145005,Female,123334466,sarah@hospital.com,P@ssw0rd,Medical Manager,false,false
+USR00006,Tan Mei Ling,950505145006,Female,124445566,meiling@email.com,P@ssw0rd,Patient,false,false
+USR00007,Ali bin Abu,920606145007,Male,125556677,ali@email.com,P@ssw0rd,Patient,false,false
+USR00008,Siti Nurhaliza,980707145008,Female,126667788,siti@email.com,P@ssw0rd,Patient,false,false

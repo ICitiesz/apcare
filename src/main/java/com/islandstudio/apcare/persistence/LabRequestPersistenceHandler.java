@@ -82,5 +82,18 @@ public final class LabRequestPersistenceHandler extends BasePersistenceHandler<L
     @Override
     protected void validate(LabRequest entity)
     {
+        if (entity.getRecordId() == null || entity.getRecordId().isBlank())
+        {
+            throw new IllegalArgumentException("A lab request must have a Record ID.");
+        }
+
+        boolean anotherRequestForRecord = getAll().stream()
+                .filter(request -> !request.getRequestId().equals(entity.getRequestId()))
+                .anyMatch(request -> entity.getRecordId().equals(request.getRecordId()));
+        if (anotherRequestForRecord)
+        {
+            throw new IllegalArgumentException(
+                    "Record ID " + entity.getRecordId() + " already has a lab request.");
+        }
     }
 }

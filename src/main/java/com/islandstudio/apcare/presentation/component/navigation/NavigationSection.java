@@ -26,11 +26,11 @@ public class NavigationSection extends JPanel {
         this.sectionLabel = new JLabel(sectionName);
 
         sectionLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(Integer.valueOf(NavigationSectionComponent.FONT_SIZE).floatValue()));
-        sectionLabel.setForeground(ColorPalette.POWER_SKY);
+        sectionLabel.setForeground(ColorPalette.POWDER_SKY);
         sectionLabel.setOpaque(false);
         sectionLabel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         arrowIconLabel.setBorder(BorderFactory.createEmptyBorder(2, 2, 2, 2));
-        arrowIconLabel.setForeground(ColorPalette.POWER_SKY);
+        arrowIconLabel.setForeground(ColorPalette.POWDER_SKY);
 
         BoxLayout boxLayout = new BoxLayout(this, BoxLayout.LINE_AXIS);
         setLayout(boxLayout);
@@ -79,12 +79,13 @@ public class NavigationSection extends JPanel {
         if (!isArrowToggle) return;
 
         Map<String, Object> sectionLabelStyleMap = new HashMap<>(Map.ofEntries(
-                Map.entry("background", new Color(255, 255, 255, 128)),
+                Map.entry("background", new Color(134, 147, 255, 100)),
                 Map.entry("arc", 15)
         ));
 
         if (!toggle) {
             sectionLabelStyleMap.remove("background");
+            sectionLabelStyleMap.put("background", ColorPalette.DARK_NAVY_PURPLE_BLUE);
         }
 
         sectionLabel.putClientProperty(FlatClientProperties.STYLE, sectionLabelStyleMap);
