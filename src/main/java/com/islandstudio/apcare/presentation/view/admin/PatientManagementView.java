@@ -47,9 +47,10 @@ public class PatientManagementView extends javax.swing.JPanel implements Compone
         this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Patients", () -> {
             int value = JOptionPane.showConfirmDialog(mainPanel, "Are you sure you want to leave this page? Unsaved changes will be lost.", "Back to Patient Management", JOptionPane.YES_NO_OPTION);
 
-            if (value == JOptionPane.NO_OPTION) return;
+            if (value != JOptionPane.YES_OPTION) return false;
 
             mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_MANAGEMENT_VIEW);
+            return true;
         });
 
         initComponents();
@@ -75,17 +76,18 @@ public class PatientManagementView extends javax.swing.JPanel implements Compone
         patientSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
         patientTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
         patientTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
-        patientTabHeading.setForeground(ColorPalette.POWER_SKY);
-        patientTabDesc.setForeground(ColorPalette.POWER_SKY);
-        setBackground(ColorPalette.DARK_NAVY_BLUE);
+        patientTabHeading.setForeground(ColorPalette.POWDER_SKY);
+        patientTabDesc.setForeground(ColorPalette.POWDER_SKY);
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
 
         patientTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
-        patientListContentPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        patientListContentPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         patientListContentPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
         configurePatientListTable();
 
-        //mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, this, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new PatientDetailView(mainPanel, this, navSectionComponentHandler), PanelView.PATIENT_DETAIL_VIEW);
+
         patientListTable.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -181,6 +183,8 @@ public class PatientManagementView extends javax.swing.JPanel implements Compone
         patientSearchField = new javax.swing.JTextField();
         patientListScrollPane = new javax.swing.JScrollPane();
         patientListTable = new javax.swing.JTable();
+
+        patientTabTitlePanel.setOpaque(false);
 
         navSectionDisplayPanel.setOpaque(false);
         navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));

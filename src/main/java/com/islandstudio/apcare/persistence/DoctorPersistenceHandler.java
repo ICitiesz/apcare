@@ -62,8 +62,16 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
     }
 
     public synchronized Doctor getDoctorByUserId(String userId) {
-        return getAll().stream()
+        return getAllWithUserDetail().stream()
                 .filter(doctor -> doctor.getUserId().equals(userId))
+                .findFirst()
+                .orElse(null);
+    }
+
+    @Override
+    public synchronized Doctor getById(String id) {
+        return getAllWithUserDetail().stream()
+                .filter(entity -> getId(entity).equals(id) && !entity.isDeleted())
                 .findFirst()
                 .orElse(null);
     }

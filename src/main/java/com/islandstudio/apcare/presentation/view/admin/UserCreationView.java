@@ -7,6 +7,7 @@ package com.islandstudio.apcare.presentation.view.admin;
 import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
+import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
@@ -61,13 +62,11 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
 
         navSectionDisplayPanel.add(navigationSectionComponent);
         emailFieldComponent.setRoleComboBoxFieldComponent(roleComboBoxFieldComponent);
-        addUserButton.setFont(FontManager.getGoogleSansMedium().deriveFont(15f));
 
         userCreationTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
         userCreationTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
-        userCreationTabHeading.setForeground(ColorPalette.POWER_SKY);
-        userCreationTabDesc.setForeground(ColorPalette.POWER_SKY);
-        userCreationTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
+        userCreationTabHeading.setForeground(ColorPalette.POWDER_SKY);
+        userCreationTabDesc.setForeground(ColorPalette.POWDER_SKY);
 
         userInformationPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
         userInformationPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
@@ -92,11 +91,14 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentShown(ComponentEvent e) {
-                navigationSectionComponent.addNavSection("Add User", () -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW));
+                navigationSectionComponent.addNavSection("Add User", () -> {
+                    mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW);
+                    return true;
+                });
             }
         });
 
-        addUserButton.onAddUser(new ValidatableFieldComponent[] {
+        addUserButton.onInsertUpdateInformation(new ValidatableFieldComponent[] {
                 fullNameFieldComponent,
                 nationalIdFieldComponent,
                 passwordFieldComponent,
@@ -105,7 +107,8 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
                 contactNumberFieldComponent,
                 emailFieldComponent,
                 roleComboBoxFieldComponent
-        }, () -> {
+        }, () -> JOptionPane.showMessageDialog(mainPanel, "Please review the user information again!", "Incomplete Information", JOptionPane.ERROR_MESSAGE)
+        , () -> {
             String fullName = fullNameFieldComponent.getFieldValue();
             String nationalId = nationalIdFieldComponent.getFieldValue();
             String password = passwordFieldComponent.getFieldValue();
@@ -129,13 +132,17 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
             switch (result) {
                 case UserResult.CreateUserResult.Success(User user) -> {
                     switch (user.getRole()) {
-                        case ADMIN -> JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Admin created successfully!", "User Creation Success", JOptionPane.INFORMATION_MESSAGE);
+                        case ADMIN -> {
+                            JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Admin created successfully!", "User Creation Success", JOptionPane.INFORMATION_MESSAGE);
+                            mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW);
+                        }
 
                         case MEDICAL_MANAGER -> {
                             MedicalManager medicalManager = AppContext.getContext().getMedicalManagerPersistenceHandler().createMedicalManager(user.getUserId());
 
                             if (medicalManager != null) {
                                 JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Medical Manager created successfully!", "User Creation Success", JOptionPane.INFORMATION_MESSAGE);
+                                mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW);
                             } else {
                                 JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Error while creating Medical Manager!", "User Creation Error", JOptionPane.ERROR_MESSAGE);
                             }
@@ -151,6 +158,7 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
 
                             if (doctor != null) {
                                 JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Doctor created successfully!", "User Creation Success", JOptionPane.INFORMATION_MESSAGE);
+                                mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW);
                             } else {
                                 JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Error while creating Doctor!", "User Creation Error", JOptionPane.ERROR_MESSAGE);
                             }
@@ -161,13 +169,12 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
 
                             if (patient != null) {
                                 JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Patient created successfully!", "User Creation Success", JOptionPane.INFORMATION_MESSAGE);
+                                mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW);
                             } else {
                                 JOptionPane.showMessageDialog(mainPanel.getMainFrame(), "Error while creating Patient!", "User Creation Error", JOptionPane.ERROR_MESSAGE);
                             }
                         }
                     }
-
-                    mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW);
                 }
 
                 case UserResult.CreateUserResult.UserAlreadyExistByEmail(String message) -> JOptionPane.showMessageDialog(mainPanel.getMainFrame(), message, "User Already Exists", JOptionPane.ERROR_MESSAGE);
@@ -177,7 +184,6 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
                 case UserResult.CreateUserResult.Error(String errorMessage) -> JOptionPane.showMessageDialog(mainPanel.getMainFrame(), errorMessage, "Error while creating user", JOptionPane.ERROR_MESSAGE);
             }
         });
-
     }
 
     /**
@@ -206,7 +212,9 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
         jPanel1 = new javax.swing.JPanel();
         isActiveCheckbox = new javax.swing.JCheckBox();
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 15), new java.awt.Dimension(0, 15), new java.awt.Dimension(32767, 15));
-        addUserButton = new com.islandstudio.apcare.presentation.component.admin.AddUserButton(mainPanel);
+        addUserButton = new com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton(mainPanel, ActionCommand.ADD_USER);
+
+        userCreationTabTitlePanel.setOpaque(false);
 
         navSectionDisplayPanel.setOpaque(false);
         navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
@@ -265,9 +273,9 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
 
         addUserButton.setText("Add User");
         addUserButton.setAlignmentX(0.5F);
-        addUserButton.setMaximumSize(new java.awt.Dimension(150, 35));
-        addUserButton.setMinimumSize(new java.awt.Dimension(150, 35));
-        addUserButton.setPreferredSize(new java.awt.Dimension(150, 35));
+        addUserButton.setMaximumSize(new java.awt.Dimension(150, 50));
+        addUserButton.setMinimumSize(new java.awt.Dimension(150, 50));
+        addUserButton.setPreferredSize(new java.awt.Dimension(150, 50));
         jPanel1.add(addUserButton);
 
         javax.swing.GroupLayout userInformationPanelLayout = new javax.swing.GroupLayout(userInformationPanel);
@@ -315,7 +323,7 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
                         .addComponent(confirmPasswordFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(38, Short.MAX_VALUE))
+                .addContainerGap(25, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout userInformationPanelContainerLayout = new javax.swing.GroupLayout(userInformationPanelContainer);
@@ -332,7 +340,7 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
             .addGroup(userInformationPanelContainerLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(userInformationPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(170, Short.MAX_VALUE))
+                .addContainerGap(155, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -357,7 +365,7 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private com.islandstudio.apcare.presentation.component.admin.AddUserButton addUserButton;
+    private com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton addUserButton;
     private com.islandstudio.apcare.presentation.component.shared.ConfirmPasswordFieldComponent confirmPasswordFieldComponent;
     private com.islandstudio.apcare.presentation.component.shared.ContactNumberFieldComponent contactNumberFieldComponent;
     private com.islandstudio.apcare.presentation.component.shared.EmailFieldComponent emailFieldComponent;

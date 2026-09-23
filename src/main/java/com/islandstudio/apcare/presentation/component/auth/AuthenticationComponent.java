@@ -45,7 +45,7 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
 
         initComponents();
         configureCustomComponent();
-        debugQuickLogin(Role.PATIENT);
+        debugQuickLogin(Role.ADMIN);
     }
 
     public void debugQuickLogin(Role role) {
@@ -75,7 +75,7 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
     @Override
     public void configureCustomComponent() {
         configureFont();
-        setBackground(ColorPalette.CLOUD_VIOLET);
+        setBackground(ColorPalette.ICE_GLASS);
         putClientProperty(FlatClientProperties.STYLE, "arc: 20");
         addComponentListener(new ComponentAdapter() {
             @Override

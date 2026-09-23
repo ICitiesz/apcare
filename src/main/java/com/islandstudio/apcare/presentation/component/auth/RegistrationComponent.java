@@ -5,12 +5,20 @@
 package com.islandstudio.apcare.presentation.component.auth;
 
 import com.formdev.flatlaf.FlatClientProperties;
+import com.islandstudio.apcare.constant.Gender;
+import com.islandstudio.apcare.constant.Role;
+import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.entity.domain.Patient;
+import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.presentation.MainFrame;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
 import com.islandstudio.apcare.presentation.view.shared.LandingView;
+import com.islandstudio.apcare.result.UserResult;
 
 import javax.swing.*;
 import java.awt.*;
@@ -55,7 +63,7 @@ public class RegistrationComponent extends JPanel implements ComponentConfigurat
     @Override
     public void configureCustomComponent() {
         configureFont();
-        setBackground(ColorPalette.CLOUD_VIOLET);
+        setBackground(ColorPalette.ICE_GLASS);
         putClientProperty(FlatClientProperties.STYLE, "arc: 20");
         addComponentListener(new ComponentAdapter() {
             @Override
@@ -92,12 +100,56 @@ public class RegistrationComponent extends JPanel implements ComponentConfigurat
         appBrandingLabel.setIconTextGap(10);
         sectionSeparator.setForeground(new Color(100, 100, 100, 128));
         confirmPasswordFieldComponent.setPasswordFieldComponent(passwordFieldComponent);
-        registerButton.onRegister((_) -> new Boolean[] {
-                fullNameFieldComponent.isFieldValid(),
-                nationalIdFieldComponent.isFieldValid(),
-                genderComboBoxFieldComponent.isFieldValid(),
-                passwordFieldComponent.isFieldValid(),
-                confirmPasswordFieldComponent.isFieldValid()
+        registerButton.onInsertUpdateInformation(new ValidatableFieldComponent[] {
+                fullNameFieldComponent,
+                nationalIdFieldComponent,
+                genderComboBoxFieldComponent,
+                contactNumberFieldComponent,
+                passwordFieldComponent,
+                confirmPasswordFieldComponent
+        }, () -> JOptionPane.showMessageDialog(mainFrame, "Please review your information again!", "Incomplete Information", JOptionPane.ERROR_MESSAGE)
+        , () -> {
+            String fullName = fullNameFieldComponent.getFieldValue();
+            String nationalId = nationalIdFieldComponent.getFieldValue();
+            String password = passwordFieldComponent.getFieldValue();
+            String gender = genderComboBoxFieldComponent.getFieldValue();
+            String contactNumber = contactNumberFieldComponent.getFieldValue();
+
+            UserResult.CreateUserResult result = AppContext.getContext().getUserPersistenceHandler().createUser(
+                    fullName,
+                    nationalId,
+                    Gender.valueOf(gender.replace(' ', '_').toUpperCase()),
+                    contactNumber,
+                    null,
+                    password,
+                    Role.PATIENT,
+                    true
+            );
+                switch (result) {
+                    case UserResult.CreateUserResult.Success(User user) -> {
+                        if (user.getRole() != Role.PATIENT) {
+                            JOptionPane.showMessageDialog(mainFrame, "An error occurred while trying to register you to the system. Please contact administrator for assistance.", "Registration Failed", JOptionPane.ERROR_MESSAGE);
+                            return;
+                        };
+
+                        Patient patient = AppContext.getContext().getPatientPersistenceHandler().createPatient(user.getUserId(), null);
+
+                        if (patient == null) {
+                            JOptionPane.showMessageDialog(mainFrame, "An error occurred while trying to register you to the system. Please contact administrator for assistance.", "Registration Failed", JOptionPane.ERROR_MESSAGE);
+                            return;
+                        }
+
+                        JOptionPane.showMessageDialog(mainFrame, "You have been registered successfully!", "Registration Success", JOptionPane.INFORMATION_MESSAGE);
+                        landingView.switchAuthView(PanelView.AUTHENTICATION_VIEW);
+                    }
+
+                    case UserResult.CreateUserResult.UserAlreadyExistByEmail(_) -> {
+                    }
+
+                    case UserResult.CreateUserResult.UserAlreadyExistByNationalId(_) -> JOptionPane.showMessageDialog(mainFrame, "A user with this national ID already exists.", "Registration Failed", JOptionPane.ERROR_MESSAGE);
+
+                    case UserResult.CreateUserResult.Error(_) -> JOptionPane.showMessageDialog(mainFrame, "An error occurred while trying to register you to the system. Please contact administrator for assistance.", "Registration Failed", JOptionPane.ERROR_MESSAGE);
+                }
         });
 
         loginLabel.addMouseListener(new MouseAdapter() {
@@ -118,36 +170,6 @@ public class RegistrationComponent extends JPanel implements ComponentConfigurat
         greetingLabel2.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
         greetingLabel2.setForeground(ColorPalette.FOREST_GRAPHITE);
         loginLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(12.5f));
-    }
-
-    private void switchAuthOption(MouseEvent e) {
-        if (e.getID() != MouseEvent.MOUSE_CLICKED) return;
-
-        //String loginBtnAction = loginBtn.getActionCommand();
-
-//        if (Action.validateAction(loginBtnAction, Action.LOGIN_AS_STAFF)) {
-//            /* From Login as Staff to Login as Patient */
-//            nationalIdField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "National ID (IC)");
-//
-//            authOptionLabel.setText("Are you a staff?");
-//
-//            registerLabel.setVisible(true);
-//            filler3.setVisible(true);
-//            loginBtn.updateAction();
-//        } else if (Action.validateAction(loginBtnAction, loginBtnAction)) {
-//            /* From Login as Patient to Login as Staff */
-//            nationalIdField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Email");
-//
-//            authOptionLabel.setText("Are you a patient?");
-//            authOptionPanel.add(authOptionLabel, BorderLayout.CENTER);
-//
-//            registerLabel.setVisible(false);
-//            filler3.setVisible(false);
-//            loginBtn.updateAction();
-//        }
-
-        revalidate();
-        repaint();
     }
 
     /**
@@ -178,7 +200,7 @@ public class RegistrationComponent extends JPanel implements ComponentConfigurat
         passwordFieldComponent = new com.islandstudio.apcare.presentation.component.shared.PasswordFieldComponent();
         confirmPasswordFieldComponent = new com.islandstudio.apcare.presentation.component.shared.ConfirmPasswordFieldComponent();
         authOptionPanel = new javax.swing.JPanel();
-        registerButton = new com.islandstudio.apcare.presentation.component.auth.RegisterButton(mainFrame);
+        registerButton = new com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton(null, ActionCommand.REGISTER_AS_PATIENT);
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 12), new java.awt.Dimension(0, 12), new java.awt.Dimension(32767, 12));
         sectionSeparator = new javax.swing.JSeparator();
         filler2 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 15), new java.awt.Dimension(0, 15), new java.awt.Dimension(32767, 15));
@@ -339,7 +361,7 @@ public class RegistrationComponent extends JPanel implements ComponentConfigurat
     private javax.swing.JLabel loginLabel;
     private com.islandstudio.apcare.presentation.component.shared.NationalIdFieldComponent nationalIdFieldComponent;
     private com.islandstudio.apcare.presentation.component.shared.PasswordFieldComponent passwordFieldComponent;
-    private com.islandstudio.apcare.presentation.component.auth.RegisterButton registerButton;
+    private com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton registerButton;
     private javax.swing.JSeparator sectionSeparator;
     // End of variables declaration//GEN-END:variables
 }
