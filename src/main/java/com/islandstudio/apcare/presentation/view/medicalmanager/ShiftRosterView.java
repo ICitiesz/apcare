@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package com.islandstudio.apcare.presentation.view.medicalmanager;
 
 import com.islandstudio.apcare.constant.Job;
@@ -17,10 +13,7 @@ import com.islandstudio.apcare.entity.domain.Roster;
 import java.time.LocalDate;
 import java.util.List;
 import javax.swing.JOptionPane;
-/**
- *
- * @author USER
- */
+
 public class ShiftRosterView extends javax.swing.JPanel{
     
     private final DefaultTableModel rosterTable = new DefaultTableModel(){
