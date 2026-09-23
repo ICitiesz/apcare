@@ -1,4 +1,3 @@
 ROS001,46204,Wednesday,08:00-17:00,Consultation,DOC001,MGR001
 ROS002,46204,Wednesday,08:00-17:00,Consultation,DOC002,MGR002
 ROS003,46205,Thursday,08:00-17:00,Consultation,DOC001,MGR001
-

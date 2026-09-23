@@ -23,7 +23,7 @@ public class DepartmentPersistenceHandler extends BasePersistenceHandler<Departm
     
     public synchronized Department createDepartment(String name, String description, String medicalManagerId){      
         boolean isExistByName = getAll().stream()
-                .anyMatch(department -> department.getDepartmentName().equals(name));
+                .anyMatch(department -> department.getDepartmentName().equals(name) && department.isDeleted() == false);
         if(isExistByName){
             throw new IllegalArgumentException("Department already exist with the given medical manager id! ");
             }
@@ -48,11 +48,10 @@ public class DepartmentPersistenceHandler extends BasePersistenceHandler<Departm
     
     public List<Department> getAllDepartmentsByMedicalManagerId(String medicalManagerId) {
         return getAll().stream()
-                .filter(department -> department.getMedicalManagerId().equals(medicalManagerId))
+                .filter(department -> department.getMedicalManagerId().equals(medicalManagerId) && department.isDeleted() == false)
                 .toList();
     }
    
-    
     @Override
     protected String getId(Department entity){
         return entity.getDepartmentId();

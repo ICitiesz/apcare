@@ -60,14 +60,26 @@ public class Doctor extends User implements SoftDeletable {
     }
 
     // Used to assign department
-    public Doctor(String doctorId,
-                  String departmentId,
-                  String medicalManagerId)
+    public Doctor(Doctor doctor,
+                  String departmentId)
     {
-        super();
-        this.doctorId = doctorId;
+        super(doctor.getUserId(), 
+                doctor.getFullName(), 
+                doctor.getNationalId(), 
+                doctor.getGender(), 
+                doctor.getContactNum(), 
+                doctor.getEmail(), 
+                doctor.getPassword(), 
+                doctor.getRole(),
+                doctor.isActive(), 
+                doctor.isDeleted());
+        this.doctorId = doctor.getDoctorId();
+        this.specialization = doctor.getSpecialization();
+        this.baseConsultationRate = doctor.getBaseConsultationRate();
+        this.qualification = doctor.getQualification();
         this.departmentId = departmentId;
-        this.medicalManagerId = medicalManagerId;
+        this.medicalManagerId = doctor.getMedicalManagerId();
+        this.isDeleted = doctor.isDeleted();
     }
 
     @Override

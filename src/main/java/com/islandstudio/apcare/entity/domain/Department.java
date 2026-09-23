@@ -26,6 +26,7 @@ public class Department implements SoftDeletable{
         this.departmentName = name;
         this.departmentDescription = description;
         this.medicalManagerId = medicalManager;
+        this.isDeleted = isDeleted;
     }
 
 
