@@ -7,6 +7,7 @@ package com.islandstudio.apcare.presentation.view.patient;
 import com.islandstudio.apcare.constant.PaymentStatus;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.entity.domain.Payment;
 import com.islandstudio.apcare.entity.domain.User;
 import java.util.List;
@@ -20,7 +21,12 @@ import javax.swing.table.DefaultTableModel;
  */
 public class PatientPayment extends javax.swing.JPanel {
     private String columnName[] = {"Payment ID", "Date", "Fee (Consult/Lab/Med)", "Insured", "Total Amount", "Status"};
-    private DefaultTableModel model = new DefaultTableModel();
+    private DefaultTableModel model = new DefaultTableModel(columnName,0){
+        @Override
+        public boolean isCellEditable(int row, int column){
+            return false;
+        }
+    };
 
     /**
      * Creates new form PatientPayment
@@ -33,29 +39,13 @@ public class PatientPayment extends javax.swing.JPanel {
         jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         initEvents();
+        loadPayments();
     }
     
-    public void loadPayments(){
-        User currentUser = UserContext.getInstance().getCurrentActiveUser();
-        if (currentUser == null) return;
-        
-        List<Payment> paymentList = AppContext.getContext().getPaymentPersistenceHandler().getAll();
-        
-        for (Payment p : paymentList) {
-            if (!p.isDeleted() && p.getPaymentId().equals(currentUser.getUserId())){
-                String feeSummary = String.format("C:RM%.2f | L:RM%.2f | M:RM%.2f",p.getConsultantFee(),p.getLabFee(),p.getMedicalFee());
-           
-            
-            model.addRow(new Object[]{
-                p.getPaymentId(),
-                p.getDate() != null ? p.getDate().toLocalDate().toString():"",
-                feeSummary,
-                p.getIsInsured(),
-                "RM" + p.getFinalAmount(),
-                p.getPaymentStatus()
-            });
-        }
-        }
+    
+    
+    private void loadPayments(){
+        filter();
     }
     
     private void initEvents(){
@@ -66,10 +56,16 @@ public class PatientPayment extends javax.swing.JPanel {
                 String paymentId = (String) model.getValueAt(selectedRow, 0);
                 Payment payment = AppContext.getContext().getPaymentPersistenceHandler().getById(paymentId);
                 
+                
                 if (payment != null) {
                     displayPaymentDetails(payment);
                     btnPay.setEnabled("PENDING".equalsIgnoreCase(payment.getPaymentStatus().name()));
+                    jButton2.setEnabled(payment.getIsInsured());
                 }
+               
+            }else{
+                btnPay.setEnabled(false);
+                jButton2.setEnabled(false);
             }
         }
     });
@@ -78,6 +74,8 @@ public class PatientPayment extends javax.swing.JPanel {
     
     private void displayPaymentDetails(Payment p){
         txtPaymentId.setText(p.getPaymentId());
+        txtAppointmentId.setText(p.getAppointmentId());
+        txtDoctorId.setText(p.getDoctorId());
         txtConsultantFee.setText(String.valueOf(p.getConsultantFee()));
         txtLabFee.setText(String.valueOf(p.getLabFee()));
         txtMedicalFee.setText(String.valueOf(p.getMedicalFee()));
@@ -105,6 +103,47 @@ public class PatientPayment extends javax.swing.JPanel {
                 AppContext.getContext().getPaymentPersistenceHandler().save(payment, true);
                 JOptionPane.showMessageDialog(this, "Payment complete!");
                 loadPayments();
+            }
+        }
+    }
+    
+    private void filter(){
+        String status = (String) cbStatus.getSelectedItem();
+        if (status ==null) status = "ALL";
+        
+        model.setRowCount(0);
+        
+        User currentUser = UserContext.getInstance().getCurrentActiveUser();
+        if(currentUser == null) return;
+        
+        List<Payment> paymentList = AppContext.getContext().getPaymentPersistenceHandler().getAll();
+        
+        for (Payment p : paymentList){
+            if(!p.isDeleted()){
+                
+                Appointment appointment = AppContext.getContext().getAppointmentPersistenceHandler().getById(p.getAppointmentId());
+                
+                boolean ownPayment = appointment != null && currentUser.getUserId().equals(appointment.getPatientId());
+                
+                if(ownPayment){
+                    String currentStatus = p.getPaymentStatus().name();
+                    boolean matchFilter = "ALL".equalsIgnoreCase(status) || status.equalsIgnoreCase(currentStatus);
+                    
+                    if (matchFilter){
+                    String feeSummary = String.format("C:RM%.2f | L:RM%.2f | M:RM%.2f",
+                        p.getConsultantFee(), p.getLabFee(), p.getMedicalFee());
+                    
+                    model.addRow(new Object[]{
+                    p.getPaymentId(),
+                    p.getDate() != null ? p.getDate().toLocalDate().toString() : "",
+                    feeSummary,
+                    p.getIsInsured(),
+                    "RM" + p.getFinalAmount(),
+                    p.getPaymentStatus()
+                    });
+                }
+                }
+   
             }
         }
     }
@@ -161,9 +200,9 @@ public class PatientPayment extends javax.swing.JPanel {
         jLabel1.setText("Status: ");
 
         cbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PENDING", "PAID", "ALL", " " }));
-        cbStatus.addActionListener(this::cbStatusActionPerformed);
 
         btnFilter.setText("Filter");
+        btnFilter.addActionListener(this::btnFilterActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -402,17 +441,28 @@ public class PatientPayment extends javax.swing.JPanel {
         add(jSplitPane2, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void cbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbStatusActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cbStatusActionPerformed
-
     private void btnPayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPayActionPerformed
         handlePayment();
     }//GEN-LAST:event_btnPayActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        JOptionPane.showMessageDialog(this, "We will contact with your insurance company, please wait 3-4 working days...");
+     
+        int selectedRow = jTable1.getSelectedRow();
+        if (selectedRow == -1)return;
+            JOptionPane.showMessageDialog(this, "We will contact with your insurance company, please wait 3-4 working days...");  
+            
+            String paymentId = (String) model.getValueAt(selectedRow, 0);
+            Payment payment = AppContext.getContext().getPaymentPersistenceHandler().getById(paymentId);
+            payment.setPaymentStatus(PaymentStatus.PENDING_BY_INSURANCE);
+            AppContext.getContext().getPaymentPersistenceHandler().save(payment, true);
+            
+            
+            loadPayments();
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void btnFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFilterActionPerformed
+        filter();
+    }//GEN-LAST:event_btnFilterActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
