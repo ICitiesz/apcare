@@ -9,19 +9,17 @@ public enum Job {
     SURGERY,
     EMERGENCIES,
     CONSULTATION;
-    
-    
-    @Override
-    public String toString() {
-        return Character.toUpperCase(this.name().charAt(0)) + this.name().substring(1).toLowerCase();
+        
+    public static String formatValue(String value){
+        return Character.toUpperCase(value.charAt(0)) + value.substring(1).toLowerCase();
     }
     
     public static String[] getAllJobs(){
         ArrayList<String> jobArray = new ArrayList();
-        for (Job job:(Job.values())){
-            jobArray.add(job.toString());
+        for (Job job:Job.values()){
+            jobArray.add(formatValue(job.toString()));
         }
-        return (String[]) jobArray.toArray(String[]::new);
+        return jobArray.toArray(String[]::new);
     }
 }
 

@@ -45,14 +45,12 @@ public class ShiftRosterView extends javax.swing.JPanel{
                         getUserId());
     private int row = -1;
     
-    // Whole Unfinished
-    
     public ShiftRosterView() {
         rosterTable.setColumnIdentifiers(columnName);  
-        for(Roster r : getRosters()){
-            for (Doctor d : getDoctors()){
+        for(Doctor d : getDoctors()){
+            for (Roster r : getRosters()){
                 if(r.getDoctorId().equals(d.getDoctorId())){
-                    String value[] = {r.getDate().toString(),r.getJob().toString(), d.getFullName()};
+                    String value[] = {r.getDate().toString(),Job.formatValue(r.getJob().toString()).toString(), d.getFullName()};
                     rosterTable.addRow(value);
                 }
             }
@@ -118,28 +116,58 @@ public class ShiftRosterView extends javax.swing.JPanel{
         return 0;
     }
     
-    private boolean rosterExistedCheck(LocalDate date, Job job, Doctor doctor){
+    private boolean rosterExistedCheck(LocalDate date, Job job, Doctor doctor, boolean isUpdate){
         List<Roster> rosterListOfTargetDate = getRosters().
                 stream().
                 filter(r -> r.getDate().isEqual(date)).
                 toList();
-        for(Roster r : rosterListOfTargetDate){
-            if(r.getJob().equals(job) || r.getDoctorId().equals(doctor)){
-                return true;
+        int row = jTable1.getSelectedRow();
+        int count = 0;
+        if(isUpdate){
+            for(Roster r : rosterListOfTargetDate){
+                // If the job or the doctor is the target roster to modify                
+                // Ignores the target roster
+                // But remove this condition when job or doctor repeat once
+                // As we are looking by row, there must be a cell that is redundant
+                // To avoid job and doctor redundant at the same time, the check is separated into by cells per row
+                if (r.getJob().equals(Job.valueOf(
+                        rosterTable.getValueAt(row,1).toString().toUpperCase()))   
+                       && count == 0) {
+                    count += 1;
+                    continue;
+                }
+                if(r.getDoctorId().equals(doctor.getDoctorId()) && count == 0){
+                    count += 1;
+                    continue;                    
+                }
+                if(r.getJob().equals(job) || r.getDoctorId().equals(doctor.getDoctorId())){
+                    return true;
+                }
+                else{
+                    return false;
+                }
             }
-            else{
-                return false;
+        }else{
+            for(Roster r : rosterListOfTargetDate){
+                // The job had been done by other doctors or the doctor is in-charge for other jobs
+                if(r.getJob().equals(job) || r.getDoctorId().equals(doctor.getDoctorId())){
+                    return true;
+                }
+                else{
+                    return false;
+                }
             }
         }
         return false;
+        
     }
     
     private void refreshRosterTable(){
         rosterTable.setRowCount(0);
-        for(Roster r : getRosters()){
-            for (Doctor d : getDoctors()){
+        for(Doctor d : getDoctors()){
+            for (Roster r : getRosters()){
                 if(r.getDoctorId().equals(d.getDoctorId())){
-                    String value[] = {r.getDate().toString(),r.getJob().toString(), d.getFullName()};
+                    String value[] = {r.getDate().toString(),Job.formatValue(r.getJob().toString()), d.getFullName()};
                     rosterTable.addRow(value);
                 }
             }
@@ -177,13 +205,6 @@ public class ShiftRosterView extends javax.swing.JPanel{
                     break; 
                 }
         }
-    }
-    
-    private void refreshDoctorComboBox(){
-        doctorCmb.removeAllItems();
-        for(Doctor d : getDoctors()){
-            doctorComboBox.addElement(d.getFullName());
-        }  
     }
 
     /**
@@ -342,12 +363,12 @@ public class ShiftRosterView extends javax.swing.JPanel{
         Month month = Month.valueOf(date.getMonth().name());
         int day = date.getDayOfMonth();
         yearTf.setText(String.valueOf(year));
-        monthCmb.setSelectedItem(month.toString());
+        monthCmb.setSelectedItem(Month.formatValue(month.toString()));
         dayCmb.setSelectedItem(day);
         
-        String job = Job.valueOf(String.valueOf(rosterTable.getValueAt(row, 1)).toUpperCase()).toString();
+        String job = rosterTable.getValueAt(row, 1).toString();
         jobCmb.setSelectedItem(job);
-        String name = String.valueOf(rosterTable.getValueAt(row, 2));
+        String name = rosterTable.getValueAt(row, 2).toString();
         doctorCmb.setSelectedItem(name);
 
     }//GEN-LAST:event_jTable1MouseReleased
@@ -367,10 +388,12 @@ public class ShiftRosterView extends javax.swing.JPanel{
             for(Doctor d : getDoctors()){
                 if(name.equals(d.getFullName())){
                     doctorId = d.getDoctorId();
-                }            
+                }else{
+                    continue;
+                }
                 if(date.isBefore(LocalDate.now())){
                     throw new PastDateException();
-                }else if(rosterExistedCheck(date, job, d)){
+                }else if(rosterExistedCheck(date, job, d, false)){
                     throw new DataRedundantException();
                 }else{
                     Roster roster = AppContext.
@@ -383,7 +406,7 @@ public class ShiftRosterView extends javax.swing.JPanel{
                     refreshRosterTable();
                     JOptionPane.showMessageDialog(null, "Roster created! \nDate: " + 
                                 roster.getDate().toString() + "\nTask: " + 
-                                roster.getJob() + "Doctor-in-charge: " +
+                                Job.formatValue(roster.getJob().toString()) + "\nDoctor-in-charge: " +
                                 name,
                             "Info",
                             JOptionPane.INFORMATION_MESSAGE);
@@ -419,11 +442,100 @@ public class ShiftRosterView extends javax.swing.JPanel{
     }//GEN-LAST:event_createBtnActionPerformed
 
     private void updateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateBtnActionPerformed
-        // TODO add your handling code here:
+        try{
+            int year = Integer.parseInt(yearTf.getText());
+            int month = convertMonthToInt(monthCmb.getSelectedItem().toString());
+            int day = Integer.parseInt(dayCmb.getSelectedItem().toString());
+            LocalDate date = LocalDate.of(year,month,day);
+            
+            Job job = Job.valueOf(jobCmb.getSelectedItem().toString().toUpperCase());
+            
+            String name = doctorCmb.getSelectedItem().toString();
+            String doctorId = null;
+            int row = jTable1.getSelectedRow();
+            
+            for(Doctor d : getDoctors()){
+                if(name.equals(d.getFullName())){
+                    doctorId = d.getDoctorId();
+                }else{
+                    continue;
+                }            
+                if(date.isBefore(LocalDate.now())){
+                    throw new PastDateException();
+                }else if(rosterExistedCheck(date, job, d, true)){
+                    throw new DataRedundantException();
+                }else{
+                    Roster roster = AppContext.
+                            getContext().
+                            getRosterPersistenceHandler().
+                            updateRoster(getRosters().get(row).getRosterId(),
+                                    date, 
+                                    job, 
+                                    doctorId, 
+                                    medicalManager.getMedicalManagerId());
+                    refreshRosterTable();
+                    JOptionPane.showMessageDialog(null, "Roster updated! \nDate: " + 
+                                roster.getDate().toString() + "\nTask: " + 
+                                Job.formatValue(roster.getJob().toString()) + "\nDoctor-in-charge: " +
+                                name,
+                            "Info",
+                            JOptionPane.INFORMATION_MESSAGE);
+                    yearTf.setText("");
+                }
+            }
+            // No text field to retrieve (originally purpose for NullPointerException)
+        }catch(NullPointerException e){
+            JOptionPane.showMessageDialog(null, "Invalid information! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+            //When a string is converted to num 
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(null, 
+                    "Strings are entered! ", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(DataRedundantException e){
+            JOptionPane.showMessageDialog(null, 
+                    "Roster existed! ", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(PastDateException e){
+            JOptionPane.showMessageDialog(null, 
+                    e.getMessage(), 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_updateBtnActionPerformed
 
     private void deleteRosterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteRosterActionPerformed
-        // TODO add your handling code here:
+        try{
+            int row = jTable1.getSelectedRow();
+            if (row == -1){
+                throw new NullPointerException();
+            }else{
+                String currentRosterId = getRosters().get(row).getRosterId();
+                AppContext.
+                        getContext().
+                        getRosterPersistenceHandler().
+                        softDeleteById(currentRosterId);
+                refreshRosterTable();
+                JOptionPane.showMessageDialog(null, "Roster deleted!",
+                            "Info",
+                            JOptionPane.INFORMATION_MESSAGE);
+            }   
+        }catch(NullPointerException e){
+            JOptionPane.showMessageDialog(null, "Invalid information! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_deleteRosterActionPerformed
 
 

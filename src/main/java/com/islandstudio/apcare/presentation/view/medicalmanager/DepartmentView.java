@@ -251,21 +251,8 @@ public class DepartmentView extends javax.swing.JPanel {
             }
             String name = capitalize(nameTf.getText());
             String description = capitalize(descriptionTf.getText());
-            // Check if the input is already existed
-            for (int i = 0; i < departmentTable.getRowCount(); i++){
-                // the input will be same as the selected department
-                if (name.equals(departmentTable.getValueAt(row, 0)) || description.equals(departmentTable.getValueAt(row, 1))){
-                    continue;
-                }
-                else if(name.equals(departmentTable.getValueAt(i,0)) || description.equals(departmentTable.getValueAt(i, 1))){
-                    // Self-made exception
-                    throw new DataRedundantException();
-                }
-            }
-            // .trim() = remove spaces
-            if(name.trim().isEmpty() || description.trim().isEmpty()){
-                throw new NullPointerException();
-            }else if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
+            
+            if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
                 //^[^0-9]+$ = 
                 //    ^ (Anchors) "start",
                 //    [0-9](negated character class) "any character that match 0 to 9",
@@ -273,6 +260,35 @@ public class DepartmentView extends javax.swing.JPanel {
                 //    + (Quantifier) "move to next character 1 or more times"
                 //    $ (Anchors) "end"
                 throw new NumberFormatException();
+            }
+            int count = 0;
+            // Check if the input is already existed
+            for (int i = 0; i < departmentTable.getRowCount(); i++){
+                // If the name or the description is the target roster to modify                
+                // Ignores the target roster
+                // But remove this condition when name or description repeat once
+                // As we are looking by row, there must be a cell that is redundant
+                // To avoid name and description redundant at the same time, the check is separated into by cells per row
+                if (name.equals(departmentTable.getValueAt(i, 0)) && count == 0){
+                    count += 1;
+                    continue;
+                }
+                if(description.equals(departmentTable.getValueAt(i, 1)) && count == 0){
+                    count += 1;
+                    continue;
+                }
+                
+                if(name.equals(departmentTable.getValueAt(i,0)) 
+                        ||
+                        description.equals(departmentTable.getValueAt(i, 1))){
+                // Self-made exception
+                throw new DataRedundantException();
+                }
+                
+            }
+            // .trim() = remove spaces
+            if(name.trim().isEmpty() || description.trim().isEmpty()){
+                throw new NullPointerException();
             }else{
                 Department department = AppContext.
                     getContext().
@@ -290,6 +306,7 @@ public class DepartmentView extends javax.swing.JPanel {
                 nameTf.setText("");
                 descriptionTf.setText("");
             }
+            
             // No text field to retrieve (originally purpose for NullPointerException)
         }catch(NullPointerException e){
             JOptionPane.showMessageDialog(null, "Invalid information! ",
@@ -313,24 +330,13 @@ public class DepartmentView extends javax.swing.JPanel {
     }//GEN-LAST:event_updateBtnActionPerformed
 
     
-    // Create existed department bug havent solved
+
     private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
         try{
             String name = capitalize(nameTf.getText());
             String description = capitalize(descriptionTf.getText());
             
-            // Check if the input is already existed
-            for (int i = 0; i < departmentTable.getRowCount(); i++){
-                if(name.equals(departmentTable.getValueAt(i,0)) || description.equals(departmentTable.getValueAt(i, 1))){
-                    // Self-made exception
-                    throw new DataRedundantException();
-                }
-            }
-            
-            // .trim() = remove spaces
-            if(name.trim().isEmpty() || description.trim().isEmpty()){
-                throw new NullPointerException();
-            }else if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
+            if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
                 //^[^0-9]+$ = 
                 //    ^ (Anchors) "start",
                 //    [0-9](character class) "any character that match 0 to 9",
@@ -338,6 +344,18 @@ public class DepartmentView extends javax.swing.JPanel {
                 //    + (Quantifier) "move to next character 1 or more times"
                 //    $ (Anchors) "end"
                 throw new NumberFormatException();
+            }
+            // Check if the input is already existed
+            for (int i = 0; i < departmentTable.getRowCount(); i++){
+                if(name.equals(departmentTable.getValueAt(i,0)) || description.equals(departmentTable.getValueAt(i, 1))){
+                    // Self-made exception
+                    throw new DataRedundantException();
+                }
+            }
+
+            // .trim() = remove spaces
+            if(name.trim().isEmpty() || description.trim().isEmpty()){
+                throw new NullPointerException();
             }else{
                 Department department = AppContext.
                         getContext().
@@ -352,6 +370,7 @@ public class DepartmentView extends javax.swing.JPanel {
                 nameTf.setText("");
                 descriptionTf.setText("");
             }
+            
             // No text field to retrieve (originally purpose for NullPointerException)
         }catch(NullPointerException e){
             JOptionPane.showMessageDialog(null, "Invalid information! ",
@@ -425,7 +444,7 @@ public class DepartmentView extends javax.swing.JPanel {
                 AppContext.getContext().getDoctorPersistenceHandler().updateDoctorForDepartment(d,null);
             }
             
-            String currentDepId = getDepartments().get(jTable1.getSelectedRow()).getDepartmentId();
+            String currentDepId = getDepartments().get(row).getDepartmentId();
             
             AppContext.
                 getContext().
@@ -434,7 +453,7 @@ public class DepartmentView extends javax.swing.JPanel {
             
             refreshDepartmentTable();
             refreshDoctorComboBox();
-            refreshDoctorTable(row);
+            doctorTable.setRowCount(0);
             nameTf.setText("");
             descriptionTf.setText("");
             JOptionPane.showMessageDialog(null, "Department deleted!",

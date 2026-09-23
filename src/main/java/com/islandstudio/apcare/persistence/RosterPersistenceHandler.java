@@ -30,6 +30,16 @@ public class RosterPersistenceHandler extends BasePersistenceHandler<Roster>{
         return roster;
     }
     
+    public synchronized Roster updateRoster(String rosterId, LocalDate date, Job job, String doctorId, String medicalManagerId){       
+        Roster roster = new Roster(rosterId, date, job, doctorId, medicalManagerId, false);
+        
+        save(roster, true);
+        
+        return roster;
+    }
+    
+    
+    
     public List<Roster> getRostersByMedicalManagerId(String medicalManagerId) {
         return getAll().stream()
             .filter(roster -> roster.getMedicalManagerId().equals(medicalManagerId) && roster.isDeleted() == false)

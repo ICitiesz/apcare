@@ -20,16 +20,14 @@ public enum Month {
     NOVEMBER,
     DECEMBER;
     
-    
-    @Override
-    public String toString() {
-        return Character.toUpperCase(this.name().charAt(0)) + this.name().substring(1).toLowerCase();
+    public static String formatValue(String value){
+        return Character.toUpperCase(value.charAt(0)) + value.substring(1).toLowerCase();
     }
     
     public static String[] getAllMonths(){
         ArrayList monthArray = new ArrayList();
         for (Month month:(Month.values())){
-            monthArray.add(month.toString());
+            monthArray.add(formatValue(month.toString()));
         }
         return (String[]) monthArray.toArray(String[]::new);
     }
