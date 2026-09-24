@@ -14,6 +14,7 @@ import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
@@ -26,7 +27,6 @@ public class DoctorDetailView extends javax.swing.JPanel implements ComponentCon
     private final MainPanel mainPanel;
     private final DoctorManagementView doctorManagementView;
     private final NavigationSectionComponent.Handler navSectionComponentHandler;
-
     private NavigationSectionComponent navigationSectionComponent;
 
     /**
@@ -54,7 +54,6 @@ public class DoctorDetailView extends javax.swing.JPanel implements ComponentCon
         setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
 
         navigationSectionComponent = navSectionComponentHandler.createNavSectionComponent();
-
         navSectionDisplayPanel.add(navigationSectionComponent);
 
         userIdentifyPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
@@ -70,32 +69,37 @@ public class DoctorDetailView extends javax.swing.JPanel implements ComponentCon
         emailLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
         emailLabel.setForeground(ColorPalette.POWDER_SKY);
         profileIconLabel.setIcon(new FlatSVGIcon("resources/icons/user-square3-outline.svg", 90, 90));
+        doctorInfoScrollPane.setBorder(BorderFactory.createEmptyBorder());
+        doctorInfoScrollPane.getViewport().setOpaque(false);
+
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new MedicalManagerAssignmentView(mainPanel, this, navSectionComponentHandler), PanelView.MEDICAL_MANAGER_ASSIGNMENT_VIEW);
 
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentShown(ComponentEvent e) {
                 navigationSectionComponent.addNavSection("Doctor Detail", () -> {
-                    mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW);
+                    mainPanel.getContentDisplayComponent().switchContentView(PanelView.DOCTOR_DETAIL_VIEW);
                     return true;
                 });
 
-                configureUserDetailDisplay();
+                configureDoctorDetailDisplay();
+                doctorInformationComponent.loadDoctorInformation();
             }
 
             @Override
             public void componentHidden(ComponentEvent e) {
-                doctorInformationComponent1.resetComponent();
+                doctorInformationComponent.resetComponent();
             }
         });
     }
 
-    private void configureUserDetailDisplay() {
-        User selectedUser = doctorManagementView.getSelectedDoctor();
+    private void configureDoctorDetailDisplay() {
+        User selectedDoctor = doctorManagementView.getSelectedDoctor();
 
-        if (selectedUser == null) return;
+        if (selectedDoctor == null) return;
 
-        fullNameLabel.setText(selectedUser.getFullName());
-        emailLabel.setText(selectedUser.getEmail());
+        fullNameLabel.setText(selectedDoctor.getFullName());
+        emailLabel.setText(selectedDoctor.getEmail());
     }
 
     /**
@@ -119,7 +123,8 @@ public class DoctorDetailView extends javax.swing.JPanel implements ComponentCon
         userIdentitySubPanel = new javax.swing.JPanel();
         fullNameLabel = new javax.swing.JLabel();
         emailLabel = new javax.swing.JLabel();
-        doctorInformationComponent1 = new com.islandstudio.apcare.presentation.component.shared.DoctorInformationComponent();
+        doctorInfoScrollPane = new javax.swing.JScrollPane();
+        doctorInformationComponent = new com.islandstudio.apcare.presentation.component.shared.DoctorInformationComponent(mainPanel, this);
 
         userDetailTabTitlePanel.setOpaque(false);
 
@@ -186,6 +191,9 @@ public class DoctorDetailView extends javax.swing.JPanel implements ComponentCon
 
         userIdentifyPanel.add(userIdentitySubPanel);
 
+        doctorInfoScrollPane.setPreferredSize(new java.awt.Dimension(1200, 806));
+        doctorInfoScrollPane.setViewportView(doctorInformationComponent);
+
         javax.swing.GroupLayout userDetailContainerPanelLayout = new javax.swing.GroupLayout(userDetailContainerPanel);
         userDetailContainerPanel.setLayout(userDetailContainerPanelLayout);
         userDetailContainerPanelLayout.setHorizontalGroup(
@@ -194,17 +202,18 @@ public class DoctorDetailView extends javax.swing.JPanel implements ComponentCon
                 .addGap(24, 24, 24)
                 .addComponent(userIdentifyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(52, 52, 52)
-                .addComponent(doctorInformationComponent1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(66, Short.MAX_VALUE))
+                .addComponent(doctorInfoScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 935, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
         );
         userDetailContainerPanelLayout.setVerticalGroup(
             userDetailContainerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userDetailContainerPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(userDetailContainerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(userIdentifyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(doctorInformationComponent1, javax.swing.GroupLayout.PREFERRED_SIZE, 241, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(261, Short.MAX_VALUE))
+                .addComponent(userIdentifyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(userDetailContainerPanelLayout.createSequentialGroup()
+                .addComponent(doctorInfoScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 551, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 30, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -233,7 +242,8 @@ public class DoctorDetailView extends javax.swing.JPanel implements ComponentCon
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel doctorDetailTabDesc;
     private javax.swing.JLabel doctorDetailTabHeading;
-    private com.islandstudio.apcare.presentation.component.shared.DoctorInformationComponent doctorInformationComponent1;
+    private javax.swing.JScrollPane doctorInfoScrollPane;
+    private com.islandstudio.apcare.presentation.component.shared.DoctorInformationComponent doctorInformationComponent;
     private javax.swing.JLabel emailLabel;
     private javax.swing.Box.Filler filler1;
     private javax.swing.JLabel fullNameLabel;
@@ -244,4 +254,8 @@ public class DoctorDetailView extends javax.swing.JPanel implements ComponentCon
     private javax.swing.JPanel userIdentifyPanel;
     private javax.swing.JPanel userIdentitySubPanel;
     // End of variables declaration//GEN-END:variables
+
+    public DoctorManagementView getDoctorManagementView() {
+        return doctorManagementView;
+    }
 }

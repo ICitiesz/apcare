@@ -9,7 +9,7 @@ import java.text.NumberFormat;
 import java.util.Locale;
 import java.util.Objects;
 
-public class BaseConsultationRateFieldComponent extends ValidatableFieldComponent<String> implements ResettableComponent {
+public class BaseConsultationRateFieldComponent extends ValidatableFieldComponent<Double> implements ResettableComponent {
     private final JFormattedTextField baseConsultationRateField;
 
     public BaseConsultationRateFieldComponent() {
@@ -19,7 +19,7 @@ public class BaseConsultationRateFieldComponent extends ValidatableFieldComponen
     public BaseConsultationRateFieldComponent(int width, int height) {
         this.baseConsultationRateField = createFormattedTextField(width, height);
 
-        NumberFormatter currencyNumberFormatter = new NumberFormatter(NumberFormat.getCurrencyInstance(Locale.of("en", "MY"))); // in RM
+        NumberFormatter currencyNumberFormatter = new NumberFormatter(NumberFormat.getCurrencyInstance(Locale.of("en", "MY"))); // in RM format
 
         currencyNumberFormatter.setValueClass(Double.class);
         currencyNumberFormatter.setMinimum(0.0);
@@ -29,18 +29,22 @@ public class BaseConsultationRateFieldComponent extends ValidatableFieldComponen
     }
 
     @Override
-    public String getFieldValue() {
-        return Objects.requireNonNull(baseConsultationRateField.getValue()).toString();
+    public Double getFieldValue() {
+        return (Double) Objects.requireNonNull(baseConsultationRateField.getValue());
+    }
+
+    public void setBaseConsultationRateFieldEditable(boolean editable) {
+        baseConsultationRateField.setEditable(editable);
     }
 
     @Override
-    public void setFieldValue(String value) {
+    public void setFieldValue(Double value) {
         baseConsultationRateField.setValue(value);
     }
 
     @Override
     public boolean isFieldValid() {
-        return !getFieldValue().isBlank() && isHintEmpty();
+        return isHintEmpty();
     }
 
     @Override

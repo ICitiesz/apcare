@@ -66,8 +66,8 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
     }
 
     public synchronized UserResult.UpdateUserResult updateUser(User user) {
-        User userByEmail = AppContext.getContext().getUserPersistenceHandler().getUserByEmail(user.getEmail());
-        User userByNationalId = AppContext.getContext().getUserPersistenceHandler().getUserByNationalId(user.getNationalId());
+        User userByEmail = getUserByEmail(user.getEmail());
+        User userByNationalId = getUserByNationalId(user.getNationalId());
 
         if (userByEmail != null && !userByEmail.getUserId().equals(user.getUserId())) {
             return new UserResult.UpdateUserResult.Error("Another user already exists with the given email!");
@@ -77,9 +77,9 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
             return new UserResult.UpdateUserResult.Error("Another user already exists with the given national Id!");
         }
 
-        User existingUser = getById(user.getUserId());
+        boolean isUserExist = getById(user.getUserId()) != null;
 
-        if (existingUser == null) {
+        if (!isUserExist) {
             return new UserResult.UpdateUserResult.UserNotFound("User not found with the given user id!");
         }
 
@@ -90,14 +90,14 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
 
     public synchronized User getUserByEmail(String email) {
         return getAll().stream()
-                .filter(user -> user.getEmail() != null && user.getEmail().equalsIgnoreCase(email))
+                .filter(user -> user.getEmail() != null && user.getEmail().equalsIgnoreCase(email) && !user.isDeleted())
                 .findFirst()
                 .orElse(null);
     }
 
     public synchronized User getUserByNationalId(String nationalId) {
         return getAll().stream()
-                .filter(user -> user.getNationalId() != null && user.getNationalId().equalsIgnoreCase(nationalId))
+                .filter(user -> user.getNationalId() != null && user.getNationalId().equalsIgnoreCase(nationalId) && !user.isDeleted())
                 .findFirst()
                 .orElse(null);
     }
@@ -120,11 +120,11 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
                 getValueFromString(dataRow[0]), // userId
                 getValueFromString(dataRow[1]), // fullName
                 getValueFromString(dataRow[2]), // nationalId
-                getValueFromString(dataRow[3], null, value -> Gender.valueOf(value.replace(' ', '_').toUpperCase())), // gender
+                getValueFromString(dataRow[3], null, Gender::fromString), // gender
                 getValueFromString(dataRow[4]), // contactNum
                 getValueFromString(dataRow[5]), // email
                 getValueFromString(dataRow[6]), // password
-                getValueFromString(dataRow[7], null, value -> Role.valueOf(value.replace(' ', '_').toUpperCase())), // role
+                getValueFromString(dataRow[7], null, Role::fromString), // role
                 getValueFromString(dataRow[8], false, Boolean::parseBoolean), // isActive
                 getValueFromString(dataRow[9], false, Boolean::parseBoolean)
         );

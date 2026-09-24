@@ -5,10 +5,10 @@ import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.entity.domain.Department;
 import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
-import java.util.List;
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.JOptionPane;
+
+import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.util.List;
 
 public class DepartmentView extends javax.swing.JPanel {
     private DefaultTableModel model = new DefaultTableModel()
@@ -77,7 +77,7 @@ public class DepartmentView extends javax.swing.JPanel {
                 getDoctorsByDepartmentId(allDepartments.get(row).getDepartmentId());  
         
         for(Doctor d : doctors){
-            String value[] = {d.getFullName(),d.getSpecialization()};
+            String value[] = {d.getFullName(),d.getSpecialization().toString()};
             doctorTable.addRow(value);
         }
     }

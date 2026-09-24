@@ -7,6 +7,7 @@ package com.islandstudio.apcare.presentation.view.shared;
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.islandstudio.apcare.constant.Gender;
+import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
@@ -48,8 +49,8 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
 
     public UserProfileView(MainPanel mainPanel) {
         this.mainPanel = mainPanel;
-        this.patientInformationComponent = new PatientInformationComponent(mainPanel);
-        this.doctorInformationComponent = new DoctorInformationComponent(mainPanel);
+        this.patientInformationComponent = new PatientInformationComponent(mainPanel, null);
+        this.doctorInformationComponent = new DoctorInformationComponent(mainPanel, null);
 
         initComponents();
         configureCustomComponent();
@@ -84,6 +85,14 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
             @Override
             public void componentShown(ComponentEvent e) {
                 configureUserDetailDisplay();
+
+                if (UserContext.getInstance().getCurrentActiveUser().getRole() == Role.DOCTOR) {
+                    doctorInformationComponent.loadDoctorInformation();
+                }
+
+                if (UserContext.getInstance().getCurrentActiveUser().getRole() == Role.PATIENT) {
+                    patientInformationComponent.loadPatientInformation();
+                }
             }
         });
 
@@ -199,8 +208,7 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
             case ADMIN -> {
                 if (Arrays.stream(userDetailContentPane.getComponents()).anyMatch(component -> component == doctorInformationComponent)) return;
 
-                userDetailContentPane.add(doctorInformationComponent);
-                //userDetailContentPane.add(patientInformationComponent);
+                userDetailContentPane.add(patientInformationComponent);
                 userDetailContentPane.add(filler);
             }
 

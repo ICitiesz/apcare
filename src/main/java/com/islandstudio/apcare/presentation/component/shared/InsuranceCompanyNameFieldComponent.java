@@ -28,7 +28,6 @@ public class InsuranceCompanyNameFieldComponent extends ValidatableFieldComponen
                 validateNotEmpty();
             }
         });
-        insuranceCompanyNameField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
 
         insuranceCompanyNameField.getDocument().addDocumentListener(new DocumentListener() {
             @Override

@@ -199,7 +199,7 @@
         </Container>
         <Component class="com.islandstudio.apcare.presentation.component.shared.PatientInformationComponent" name="patientInformationComponent">
           <AuxValues>
-            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new com.islandstudio.apcare.presentation.component.shared.PatientInformationComponent(mainPanel)"/>
+            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new com.islandstudio.apcare.presentation.component.shared.PatientInformationComponent(mainPanel, this)"/>
           </AuxValues>
         </Component>
       </SubComponents>

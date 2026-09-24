@@ -58,6 +58,12 @@ public class NavigationSectionComponent extends JPanel {
         }
     }
 
+    public void updateNavSection() {
+        for (Map.Entry<String, Supplier<Boolean>> sectionName : navSectionComponentHandler.sectionNames.sequencedEntrySet()) {
+            addNavSection(sectionName.getKey(), sectionName.getValue());
+        }
+    }
+
     public void addNavSection(String sectionName, Supplier<Boolean> onClick) {
         navSectionComponentHandler.addSection(sectionName, onClick);
 

@@ -4,6 +4,7 @@ import com.islandstudio.apcare.constant.BloodType;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.Patient;
 import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.result.PatientResult;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
@@ -39,9 +40,23 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
         return patient;
     }
 
+    public synchronized PatientResult.UpdatePatientResult updatePatient(Patient patient) {
+        if (getById(patient.getPatientId()) == null) {
+            return new PatientResult.UpdatePatientResult.PatientNotFound(patient.getPatientId());
+        }
+
+        try {
+            save(patient, true);
+        } catch (Exception e) {
+            return new PatientResult.UpdatePatientResult.Error("Error occurred while updating the patient: " + e.getMessage());
+        }
+
+        return new PatientResult.UpdatePatientResult.Success(patient);
+    }
+
     public synchronized Patient getPatientByUserId(String userId) {
         return getAll().stream()
-                .filter(patient -> patient.getUserId().equals(userId))
+                .filter(patient -> patient.getUserId().equals(userId) && !patient.isDeleted())
                 .findFirst()
                 .map(patient -> {
                     User user = AppContext.getContext().getUserPersistenceHandler().getById(patient.getUserId());
@@ -57,7 +72,7 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
     public synchronized Patient getById(String id) {
         Patient patient = super.getById(id);
 
-        if (patient == null) return null;
+        if (patient == null || patient.isDeleted()) return null;
 
         User user = AppContext.getContext().getUserPersistenceHandler().getById(patient.getUserId());
 
@@ -102,7 +117,7 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
         return new Patient(
                 getValueFromString(dataRow[0]),
                 getValueFromString(dataRow[1]),
-                getValueFromString(dataRow[2], null, BloodType::valueOf),
+                getValueFromString(dataRow[2], null, BloodType::fromString),
                 getValueFromString(dataRow[3]),
                 getValueFromString(dataRow[4]),
                 getValueFromString(dataRow[5], false, Boolean::parseBoolean)

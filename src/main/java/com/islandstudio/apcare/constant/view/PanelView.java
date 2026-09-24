@@ -24,6 +24,7 @@ public final class PanelView {
     public static final String ROOM_DETAIL_VIEW = "ROOM_DETAIL_VIEW";
     public static final String INSURANCE_COMPANY_CREATION_VIEW = "INSURANCE_COMPANY_CREATION_VIEW";
     public static final String PAYMENT_APPROVAL_VIEW = "PAYMENT_APPROVAL_VIEW";
+    public static final String MEDICAL_MANAGER_ASSIGNMENT_VIEW = "MEDICAL_MANAGER_ASSIGNMENT_VIEW";
 
     /* Doctor */
     public static final String DOCTOR_EDIT_PROFILE_VIEW = "DOCTOR_EDIT_PROFILE_VIEW";
