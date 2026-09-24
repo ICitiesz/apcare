@@ -250,6 +250,11 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
             }
 
             case PATIENT -> {
+                navDrawerButtons.add(new NavigationDrawerButton("Home", "resources/icons/home6-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_PATIENT_HOME_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_HOME_VIEW))
+                );
+
                 navDrawerButtons.add(new NavigationDrawerButton("Appointment", "resources/icons/calendar-days-outline.svg")
                         .onNavContentButtonPressed(ActionCommand.RENDER_PATIENT_APPOINTMENT_VIEW, (_)
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_APPOINTMENT_VIEW))

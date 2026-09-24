@@ -5,22 +5,26 @@
 package com.islandstudio.apcare.presentation.view.patient;
 
 import com.islandstudio.apcare.constant.AppointmentStatus;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
 
 /**
  *
  * @author ganho
  */
-public class PatientAppointment extends javax.swing.JPanel {
+public class PatientAppointment extends javax.swing.JPanel implements ComponentConfiguration {
     private DefaultTableModel modelAvailable;
     private DefaultTableModel modelMyAppointment;
     private static final int MAX_DAILY_APPOINTMENTS = 5;
@@ -33,9 +37,34 @@ public class PatientAppointment extends javax.swing.JPanel {
         
         initTable();
         initEvent();
-       
+
+        configureCustomComponent();
     }
-    
+
+    @Override
+    public void configureCustomComponent() {
+        btnSearch.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnSearch.setForeground(ColorPalette.POWDER_SKY);
+        btnSearch.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+
+        btnReset.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnReset.setForeground(ColorPalette.POWDER_SKY);
+        btnReset.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+
+        btnBook.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnBook.setForeground(ColorPalette.POWDER_SKY);
+        btnBook.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+
+        jLabel1.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel2.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel2.setForeground(ColorPalette.POWDER_SKY);
+
+        jPanel3.setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+        jPanel4.setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+    }
+
     private long getBookedCountAsDate(String doctorId, LocalDate selectedDate){
         List<Appointment> allDoctorAppointments = AppContext.getContext()
                 .getAppointmentPersistenceHandler()
@@ -365,14 +394,23 @@ public class PatientAppointment extends javax.swing.JPanel {
 
         jLabel1.setText("Doctor: ");
 
+        txtDoctor.setBackground(new java.awt.Color(204, 204, 204));
+        txtDoctor.setForeground(new java.awt.Color(0, 0, 0));
+
         jLabel2.setText("Date: ");
 
+        btnSearch.setBackground(new java.awt.Color(0, 85, 165));
+        btnSearch.setForeground(new java.awt.Color(176, 224, 230));
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
 
+        btnReset.setBackground(new java.awt.Color(0, 85, 165));
+        btnReset.setForeground(new java.awt.Color(176, 224, 230));
         btnReset.setText("Reset");
         btnReset.addActionListener(this::btnResetActionPerformed);
 
+        txtDate.setBackground(new java.awt.Color(204, 204, 204));
+        txtDate.setForeground(new java.awt.Color(0, 0, 0));
         txtDate.setText("yyyy-mm-dd");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -428,6 +466,8 @@ public class PatientAppointment extends javax.swing.JPanel {
 
         jPanel1.add(jScrollPane3, java.awt.BorderLayout.CENTER);
 
+        btnBook.setBackground(new java.awt.Color(0, 85, 165));
+        btnBook.setForeground(new java.awt.Color(176, 224, 230));
         btnBook.setText("Book Appointment");
         btnBook.addActionListener(this::btnBookActionPerformed);
 
@@ -469,9 +509,13 @@ public class PatientAppointment extends javax.swing.JPanel {
 
         jPanel2.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
+        jButton1.setBackground(new java.awt.Color(0, 85, 165));
+        jButton1.setForeground(new java.awt.Color(176, 224, 230));
         jButton1.setText("Reschedule");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
+        btnCancel.setBackground(new java.awt.Color(0, 85, 165));
+        btnCancel.setForeground(new java.awt.Color(176, 224, 230));
         btnCancel.setText("Cancel");
         btnCancel.addActionListener(this::btnCancelActionPerformed);
 

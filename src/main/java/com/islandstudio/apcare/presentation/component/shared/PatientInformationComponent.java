@@ -130,8 +130,9 @@ public class PatientInformationComponent extends javax.swing.JPanel implements C
 
     @Override
     public void resetComponent() {
-        emergencyContactNumberFieldComponent.resetComponent();
+        bloodTypeDisplayLabel.setText("Unknown");
         insuranceCompanyComboBoxFieldComponent.resetComponent();
+        emergencyContactNumberFieldComponent.resetComponent();
     }
 
     /**
