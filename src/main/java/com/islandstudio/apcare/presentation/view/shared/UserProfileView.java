@@ -91,6 +91,7 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
                 }
 
                 if (UserContext.getInstance().getCurrentActiveUser().getRole() == Role.PATIENT) {
+                    patientInformationComponent.getInsuranceCompanyComboBoxFieldComponent().loadInsuranceCompanyOption();
                     patientInformationComponent.loadPatientInformation();
                 }
             }

@@ -5,18 +5,20 @@
 package com.islandstudio.apcare.presentation.view.patient;
 
 import com.islandstudio.apcare.constant.PaymentStatus;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.entity.domain.Payment;
 import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.util.List;
-import javax.swing.JOptionPane;
-import javax.swing.ListSelectionModel;
-import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -47,6 +49,64 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
     
     @Override
     public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+        btnFilter.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        btnFilter.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnFilter.setForeground(ColorPalette.POWDER_SKY);
+
+        btnPay.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        btnPay.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnPay.setForeground(ColorPalette.POWDER_SKY);
+
+        jButton2.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jButton2.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        jButton2.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel1.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+        jLabel2.setFont(FontManager.getGoogleSansSemiBold().deriveFont(18f));
+        jLabel2.setForeground(ColorPalette.POWDER_SKY);
+        jLabel3.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel3.setForeground(ColorPalette.POWDER_SKY);
+        jLabel4.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel4.setForeground(ColorPalette.POWDER_SKY);
+        jLabel5.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel5.setForeground(ColorPalette.POWDER_SKY);
+        jLabel6.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel6.setForeground(ColorPalette.POWDER_SKY);
+        jLabel7.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel7.setForeground(ColorPalette.POWDER_SKY);
+        jLabel8.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel8.setForeground(ColorPalette.POWDER_SKY);
+        jLabel9.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel9.setForeground(ColorPalette.POWDER_SKY);
+        jLabel10.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel10.setForeground(ColorPalette.POWDER_SKY);
+        jLabel11.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel11.setForeground(ColorPalette.POWDER_SKY);
+
+        jcInsurance.setFont(FontManager.getGoogleSansMedium().deriveFont(13f));
+        jcInsurance.setForeground(ColorPalette.POWDER_SKY);
+
+        txtPaymentId.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtPaymentId.setForeground(ColorPalette.POWDER_SKY);
+        txtAppointmentId.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtAppointmentId.setForeground(ColorPalette.POWDER_SKY);
+        txtDoctorId.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtDoctorId.setForeground(ColorPalette.POWDER_SKY);
+        txtConsultantFee.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtConsultantFee.setForeground(ColorPalette.POWDER_SKY);
+        txtLabFee.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtLabFee.setForeground(ColorPalette.POWDER_SKY);
+        txtMedicalFee.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtMedicalFee.setForeground(ColorPalette.POWDER_SKY);
+        txtAmount.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtAmount.setForeground(ColorPalette.POWDER_SKY);
+        txtDiscountAmount.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtDiscountAmount.setForeground(ColorPalette.POWDER_SKY);
+        txtFinalAmount.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtFinalAmount.setForeground(ColorPalette.POWDER_SKY);
+
         addComponentListener(new ComponentAdapter () {
             @Override
             public void componentShown(ComponentEvent e) {
@@ -207,9 +267,12 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
         setLayout(new java.awt.BorderLayout());
 
         jSplitPane2.setResizeWeight(0.5);
+        jSplitPane2.setOpaque(false);
 
+        jPanel1.setOpaque(false);
         jPanel1.setLayout(new java.awt.BorderLayout());
 
+        jPanel2.setOpaque(false);
         jPanel2.setPreferredSize(new java.awt.Dimension(443, 45));
 
         jLabel1.setText("Status: ");
@@ -264,6 +327,7 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
 
         jSplitPane2.setLeftComponent(jPanel1);
 
+        jPanel4.setOpaque(false);
         jPanel4.setLayout(new java.awt.GridBagLayout());
 
         jLabel2.setFont(new java.awt.Font("Microsoft YaHei UI", 1, 14)); // NOI18N

@@ -5,24 +5,12 @@
 package com.islandstudio.apcare.presentation.view.patient;
 
 import com.islandstudio.apcare.constant.PaymentStatus;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
-import com.islandstudio.apcare.entity.domain.Appointment;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.entity.domain.Patient;
-import com.islandstudio.apcare.entity.domain.Payment;
-import com.islandstudio.apcare.entity.domain.Prescription;
-import com.islandstudio.apcare.entity.domain.PrescriptionDetail;
-import com.islandstudio.apcare.entity.domain.User;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.stream.*;
+import com.islandstudio.apcare.entity.domain.*;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -30,13 +18,23 @@ import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.chart.renderer.category.LineAndShapeRenderer;
 import org.jfree.data.category.DefaultCategoryDataset;
+
 import javax.swing.*;
+import java.awt.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  *
  * @author ganho
  */
-public class PatientHome extends javax.swing.JPanel {
+public class PatientHome extends javax.swing.JPanel implements ComponentConfiguration {
     private Patient patient;
 
     /**
@@ -45,8 +43,44 @@ public class PatientHome extends javax.swing.JPanel {
     public PatientHome() {
         initComponents();
         loadDashBoard();
+        configureCustomComponent();
     }
-    
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        lblWelcome.setFont(FontManager.getGoogleSansSemiBold().deriveFont(18f));
+        lblWelcome.setForeground(ColorPalette.POWDER_SKY);
+
+        jPanel5.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        jPanel6.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+
+        pnlAppCard.setBackground(ColorPalette.COSMIC_NAVY);
+        pnlPayCard.setBackground(ColorPalette.COSMIC_NAVY);
+        pnlMetricsCard.setBackground(ColorPalette.COSMIC_NAVY);
+        pnlMedicineCard.setBackground(ColorPalette.COSMIC_NAVY);
+
+        lblAppDate.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblAppDate.setForeground(ColorPalette.POWDER_SKY);
+        lblAppDoctor.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblAppDoctor.setForeground(ColorPalette.POWDER_SKY);
+        lblAppStatus.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblAppStatus.setForeground(ColorPalette.POWDER_SKY);
+
+        lblPayAmount.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblPayAmount.setForeground(ColorPalette.POWDER_SKY);
+        lblPayStatus.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblPayStatus.setForeground(ColorPalette.POWDER_SKY);
+
+        lblMedName.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblMedName.setForeground(ColorPalette.POWDER_SKY);
+        lblMedDosage.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblMedDosage.setForeground(ColorPalette.POWDER_SKY);
+        lblMedDoctor.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblMedDoctor.setForeground(ColorPalette.POWDER_SKY);
+    }
+
     public void loadDashBoard(){
         
         User currentUser = UserContext.getInstance().getCurrentActiveUser();

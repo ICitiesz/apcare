@@ -5,20 +5,23 @@
 package com.islandstudio.apcare.presentation.view.patient;
 
 import com.islandstudio.apcare.constant.PaymentStatus;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.entity.domain.Payment;
 import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
-import java.awt.HeadlessException;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.List;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.*;
 
 /**
  *
@@ -60,6 +63,28 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
 
     @Override
     public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        btnClear.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnClear.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        btnClear.setForeground(ColorPalette.POWDER_SKY);
+        btnSubmit.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnSubmit.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel1.setFont(FontManager.getGoogleSansSemiBold().deriveFont(18f));
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+        jLabel2.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel2.setForeground(ColorPalette.POWDER_SKY);
+        jLabel3.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel3.setForeground(ColorPalette.POWDER_SKY);
+        jLabel4.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel4.setForeground(ColorPalette.POWDER_SKY);
+        jLabel5.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel5.setForeground(ColorPalette.POWDER_SKY);
+
+        lblSelectedPaymentId.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblSelectedPaymentId.setForeground(ColorPalette.POWDER_SKY);
+
         addComponentListener(new ComponentAdapter () {
             @Override
             public void componentShown(ComponentEvent e) {
@@ -160,6 +185,7 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
         jLabel1.setText("Patient Feedback & Rating Service");
         add(jLabel1, java.awt.BorderLayout.PAGE_START);
 
+        jPanel1.setOpaque(false);
         jPanel1.setPreferredSize(new java.awt.Dimension(828, 200));
         java.awt.GridBagLayout jPanel1Layout = new java.awt.GridBagLayout();
         jPanel1Layout.columnWidths = new int[] {0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0};
@@ -246,7 +272,7 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
         gridBagConstraints.insets = new java.awt.Insets(5, 200, 5, 5);
         jPanel1.add(btnClear, gridBagConstraints);
 
-        jLabel5.setText("Do not insert  ' , ' in the commet");
+        jLabel5.setText("Do not insert  ' , ' in the comment");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 14;
         gridBagConstraints.gridy = 6;

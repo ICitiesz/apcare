@@ -5,22 +5,26 @@
 package com.islandstudio.apcare.presentation.view.patient;
 
 import com.islandstudio.apcare.constant.AppointmentStatus;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
 
 /**
  *
  * @author ganho
  */
-public class PatientAppointment extends javax.swing.JPanel {
+public class PatientAppointment extends javax.swing.JPanel implements ComponentConfiguration {
     private DefaultTableModel modelAvailable;
     private DefaultTableModel modelMyAppointment;
     private static final int MAX_DAILY_APPOINTMENTS = 5;
@@ -33,9 +37,34 @@ public class PatientAppointment extends javax.swing.JPanel {
         
         initTable();
         initEvent();
-       
+
+        configureCustomComponent();
     }
-    
+
+    @Override
+    public void configureCustomComponent() {
+        btnSearch.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnSearch.setForeground(ColorPalette.POWDER_SKY);
+        btnSearch.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+
+        btnReset.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnReset.setForeground(ColorPalette.POWDER_SKY);
+        btnReset.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+
+        btnBook.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnBook.setForeground(ColorPalette.POWDER_SKY);
+        btnBook.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+
+        jLabel1.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel2.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel2.setForeground(ColorPalette.POWDER_SKY);
+
+        jPanel3.setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+        jPanel4.setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+    }
+
     private long getBookedCountAsDate(String doctorId, LocalDate selectedDate){
         List<Appointment> allDoctorAppointments = AppContext.getContext()
                 .getAppointmentPersistenceHandler()
