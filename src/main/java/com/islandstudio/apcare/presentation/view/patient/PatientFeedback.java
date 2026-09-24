@@ -150,6 +150,7 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
         txtComment = new javax.swing.JTextArea();
         btnSubmit = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
 
@@ -209,7 +210,9 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         jPanel1.add(jLabel4, gridBagConstraints);
 
+        txtComment.setBackground(new java.awt.Color(204, 204, 204));
         txtComment.setColumns(20);
+        txtComment.setForeground(new java.awt.Color(0, 0, 0));
         txtComment.setRows(5);
         jScrollPane2.setViewportView(txtComment);
 
@@ -222,6 +225,8 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
         gridBagConstraints.insets = new java.awt.Insets(2, 4, 2, 4);
         jPanel1.add(jScrollPane2, gridBagConstraints);
 
+        btnSubmit.setBackground(new java.awt.Color(0, 85, 165));
+        btnSubmit.setForeground(new java.awt.Color(176, 224, 230));
         btnSubmit.setText("Submit");
         btnSubmit.addActionListener(this::btnSubmitActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -231,6 +236,8 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
         gridBagConstraints.insets = new java.awt.Insets(5, 200, 5, 5);
         jPanel1.add(btnSubmit, gridBagConstraints);
 
+        btnClear.setBackground(new java.awt.Color(0, 85, 165));
+        btnClear.setForeground(new java.awt.Color(176, 224, 230));
         btnClear.setText("Clear");
         btnClear.addActionListener(this::btnClearActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -238,6 +245,12 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
         gridBagConstraints.gridy = 2;
         gridBagConstraints.insets = new java.awt.Insets(5, 200, 5, 5);
         jPanel1.add(btnClear, gridBagConstraints);
+
+        jLabel5.setText("Do not insert  ' , ' in the commet");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 14;
+        gridBagConstraints.gridy = 6;
+        jPanel1.add(jLabel5, gridBagConstraints);
 
         add(jPanel1, java.awt.BorderLayout.PAGE_END);
 
@@ -291,6 +304,7 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;

@@ -214,8 +214,10 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
 
         jLabel1.setText("Status: ");
 
-        cbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PENDING", "PAID", "ALL", " " }));
+        cbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PENDING", "PAID", "PENDING_BY_INSURANCE", "ALL", " " }));
 
+        btnFilter.setBackground(new java.awt.Color(0, 85, 165));
+        btnFilter.setForeground(new java.awt.Color(176, 224, 230));
         btnFilter.setText("Filter");
         btnFilter.addActionListener(this::btnFilterActionPerformed);
 
@@ -228,7 +230,7 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
                 .addComponent(cbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 167, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnFilter)
                 .addGap(33, 33, 33))
         );
@@ -435,6 +437,8 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         jPanel4.add(txtFinalAmount, gridBagConstraints);
 
+        btnPay.setBackground(new java.awt.Color(0, 85, 165));
+        btnPay.setForeground(new java.awt.Color(176, 224, 230));
         btnPay.setText("Pay");
         btnPay.addActionListener(this::btnPayActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -443,6 +447,8 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         jPanel4.add(btnPay, gridBagConstraints);
 
+        jButton2.setBackground(new java.awt.Color(0, 85, 165));
+        jButton2.setForeground(new java.awt.Color(176, 224, 230));
         jButton2.setText("Apply Insurance");
         jButton2.addActionListener(this::jButton2ActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();

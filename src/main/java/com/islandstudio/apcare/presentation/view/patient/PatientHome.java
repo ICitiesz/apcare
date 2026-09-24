@@ -240,7 +240,7 @@ public class PatientHome extends javax.swing.JPanel {
         
         CategoryPlot plot = lineChart.getCategoryPlot();
         plot.setBackgroundPaint(new Color(245, 247, 250)); //background color
-        plot.setRangeGridlinePaint(Color.WHITE);
+        plot.setRangeGridlinePaint(Color.DARK_GRAY);
         
         LineAndShapeRenderer renderer = (LineAndShapeRenderer) plot.getRenderer();
         renderer.setSeriesPaint(0, new Color(220, 53, 69));   //Systolic (red)
@@ -276,6 +276,7 @@ public class PatientHome extends javax.swing.JPanel {
         pnlPayCard = new javax.swing.JPanel();
         lblPayAmount = new javax.swing.JLabel();
         lblPayStatus = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
         btnQuickPay = new javax.swing.JButton();
         pnlMetricsCard = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -291,7 +292,7 @@ public class PatientHome extends javax.swing.JPanel {
 
         jPanel6.setLayout(new java.awt.GridLayout(2, 2, 15, 15));
 
-        pnlAppCard.setBorder(javax.swing.BorderFactory.createTitledBorder("Upcoming Appointment"));
+        pnlAppCard.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Upcoming Appointment", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Microsoft YaHei UI", 1, 14))); // NOI18N
         pnlAppCard.setLayout(new java.awt.GridLayout(3, 1));
 
         lblAppDate.setText("Date : --");
@@ -305,7 +306,7 @@ public class PatientHome extends javax.swing.JPanel {
 
         jPanel6.add(pnlAppCard);
 
-        pnlPayCard.setBorder(javax.swing.BorderFactory.createTitledBorder("Pending Payment"));
+        pnlPayCard.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Pending Payment", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Microsoft YaHei UI", 1, 14))); // NOI18N
         pnlPayCard.setLayout(new java.awt.GridLayout(3, 1));
 
         lblPayAmount.setText("Amount Due: RM0.00");
@@ -314,14 +315,22 @@ public class PatientHome extends javax.swing.JPanel {
         lblPayStatus.setText("Status: No Pending Payment");
         pnlPayCard.add(lblPayStatus);
 
+        btnQuickPay.setBackground(new java.awt.Color(0, 85, 165));
+        btnQuickPay.setFont(new java.awt.Font("Microsoft YaHei", 1, 12)); // NOI18N
+        btnQuickPay.setForeground(new java.awt.Color(176, 224, 230));
         btnQuickPay.setText("Pay Now");
         btnQuickPay.setEnabled(false);
+        btnQuickPay.setMaximumSize(new java.awt.Dimension(104, 50));
+        btnQuickPay.setMinimumSize(new java.awt.Dimension(104, 15));
+        btnQuickPay.setPreferredSize(new java.awt.Dimension(140, 50));
         btnQuickPay.addActionListener(this::btnQuickPayActionPerformed);
-        pnlPayCard.add(btnQuickPay);
+        jPanel2.add(btnQuickPay);
+
+        pnlPayCard.add(jPanel2);
 
         jPanel6.add(pnlPayCard);
 
-        pnlMetricsCard.setBorder(javax.swing.BorderFactory.createTitledBorder("Health Metrics Trend"));
+        pnlMetricsCard.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Health Metrics", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Microsoft YaHei UI", 1, 14))); // NOI18N
         pnlMetricsCard.setLayout(new java.awt.BorderLayout());
 
         jLabel1.setText("Chart Loading...");
@@ -329,7 +338,7 @@ public class PatientHome extends javax.swing.JPanel {
 
         jPanel6.add(pnlMetricsCard);
 
-        pnlMedicineCard.setBorder(javax.swing.BorderFactory.createTitledBorder("Recent Medicine Record"));
+        pnlMedicineCard.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Recent Medicine Record", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Microsoft YaHei UI", 1, 14))); // NOI18N
         pnlMedicineCard.setLayout(new java.awt.GridLayout(3, 1));
 
         lblMedName.setText("Medication: --");
@@ -347,6 +356,7 @@ public class PatientHome extends javax.swing.JPanel {
 
         jPanel5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
+        lblWelcome.setFont(new java.awt.Font("Microsoft YaHei UI", 1, 18)); // NOI18N
         lblWelcome.setText("Welcome to APCare");
         jPanel5.add(lblWelcome);
 
@@ -397,6 +407,7 @@ public class PatientHome extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnQuickPay;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JLabel lblAppDate;

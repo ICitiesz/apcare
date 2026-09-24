@@ -365,14 +365,23 @@ public class PatientAppointment extends javax.swing.JPanel {
 
         jLabel1.setText("Doctor: ");
 
+        txtDoctor.setBackground(new java.awt.Color(204, 204, 204));
+        txtDoctor.setForeground(new java.awt.Color(0, 0, 0));
+
         jLabel2.setText("Date: ");
 
+        btnSearch.setBackground(new java.awt.Color(0, 85, 165));
+        btnSearch.setForeground(new java.awt.Color(176, 224, 230));
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
 
+        btnReset.setBackground(new java.awt.Color(0, 85, 165));
+        btnReset.setForeground(new java.awt.Color(176, 224, 230));
         btnReset.setText("Reset");
         btnReset.addActionListener(this::btnResetActionPerformed);
 
+        txtDate.setBackground(new java.awt.Color(204, 204, 204));
+        txtDate.setForeground(new java.awt.Color(0, 0, 0));
         txtDate.setText("yyyy-mm-dd");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
@@ -428,6 +437,8 @@ public class PatientAppointment extends javax.swing.JPanel {
 
         jPanel1.add(jScrollPane3, java.awt.BorderLayout.CENTER);
 
+        btnBook.setBackground(new java.awt.Color(0, 85, 165));
+        btnBook.setForeground(new java.awt.Color(176, 224, 230));
         btnBook.setText("Book Appointment");
         btnBook.addActionListener(this::btnBookActionPerformed);
 
@@ -469,9 +480,13 @@ public class PatientAppointment extends javax.swing.JPanel {
 
         jPanel2.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
+        jButton1.setBackground(new java.awt.Color(0, 85, 165));
+        jButton1.setForeground(new java.awt.Color(176, 224, 230));
         jButton1.setText("Reschedule");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
+        btnCancel.setBackground(new java.awt.Color(0, 85, 165));
+        btnCancel.setForeground(new java.awt.Color(176, 224, 230));
         btnCancel.setText("Cancel");
         btnCancel.addActionListener(this::btnCancelActionPerformed);
 
