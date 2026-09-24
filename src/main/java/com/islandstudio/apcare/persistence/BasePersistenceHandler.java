@@ -53,6 +53,7 @@ public abstract class BasePersistenceHandler<T extends SoftDeletable> {
             result = prepareStructuredDataStream(bufferedReader.lines())
                     .map(this::fromDataRow)
                     .filter(Objects::nonNull)
+                    .filter(entity -> !entity.isDeleted())
                     .toList();
         } catch (Exception e) {
             e.printStackTrace();

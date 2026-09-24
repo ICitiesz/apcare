@@ -5,18 +5,32 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
 import com.formdev.flatlaf.FlatClientProperties;
+import com.islandstudio.apcare.constant.Specialization;
 import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
+import com.islandstudio.apcare.constant.view.PanelView;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.Department;
+import com.islandstudio.apcare.entity.domain.Doctor;
+import com.islandstudio.apcare.entity.domain.MedicalManager;
+import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
+import com.islandstudio.apcare.presentation.view.admin.DoctorDetailView;
+import com.islandstudio.apcare.result.DoctorResult;
+
+import javax.swing.*;
+import java.awt.*;
 
 /**
  *
  * @author Aaron
  */
 public class DoctorInformationComponent extends javax.swing.JPanel implements ComponentConfiguration, ResettableComponent {
+    private final DoctorDetailView doctorDetailView;
     private final MainPanel mainPanel;
 
     /**
@@ -24,12 +38,14 @@ public class DoctorInformationComponent extends javax.swing.JPanel implements Co
      */
     public DoctorInformationComponent() {
         this.mainPanel = null;
+        this.doctorDetailView = null;
 
         initComponents();
     }
 
-    public DoctorInformationComponent(MainPanel mainPanel) {
+    public DoctorInformationComponent(MainPanel mainPanel, DoctorDetailView doctorDetailView) {
         this.mainPanel = mainPanel;
+        this.doctorDetailView = doctorDetailView;
 
         initComponents();
         configureCustomComponent();
@@ -43,21 +59,120 @@ public class DoctorInformationComponent extends javax.swing.JPanel implements Co
         doctorInfoLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
         doctorInfoLabel.setForeground(ColorPalette.POWDER_SKY);
 
-        departmentLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
+        departmentLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
         departmentLabel.setForeground(ColorPalette.POWDER_SKY);
-        departmentDisplayLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
+        departmentDisplayLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
         departmentDisplayLabel.setForeground(ColorPalette.POWDER_SKY);
 
-        medicalManagerLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
+        medicalManagerLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
         medicalManagerLabel.setForeground(ColorPalette.POWDER_SKY);
-        medicalManagerDisplayLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
+
+        medicalManagerDisplayLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
         medicalManagerDisplayLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        baseConsultationRateLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
+        baseConsultationRateLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        specializationLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
+        specializationLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        if (doctorDetailView == null) {
+            assignMedicalManagerBtn.setVisible(false);
+            assignMedicalManagerBtn.setEnabled(false);
+            baseConsultationRateFieldComponent.setBaseConsultationRateFieldEditable(false);
+        }
+
+        assignMedicalManagerBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(15f));
+        assignMedicalManagerBtn.setForeground(ColorPalette.POWDER_SKY);
+        assignMedicalManagerBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        assignMedicalManagerBtn.setActionCommand(ActionCommand.RENDER_ASSIGN_MEDICAL_MANAGER_VIEW);
+        assignMedicalManagerBtn.addActionListener(e -> {
+            if (!ActionCommand.validateAction(e.getActionCommand(), ActionCommand.RENDER_ASSIGN_MEDICAL_MANAGER_VIEW)) return;
+
+            if (!assignMedicalManagerBtn.isEnabled() || !assignMedicalManagerBtn.isVisible()) return;
+
+            mainPanel.getContentDisplayComponent().switchContentView(PanelView.MEDICAL_MANAGER_ASSIGNMENT_VIEW);
+        });
+
+        updateDoctorInfoButton.onInsertUpdateInformation(new ValidatableFieldComponent[] {}, () -> {},
+                () -> {
+                    Doctor doctor = doctorDetailView == null // Check if doctor detail view is null
+                            ? UserContext.getInstance().getCurrentActiveUser() instanceof Doctor d // If doctor detail view is null, then check if current active user is a doctor
+                            ? d : null // If current active user is not a doctor, then return null
+                            : doctorDetailView.getDoctorManagementView().getSelectedDoctor(); // If doctor detail view is not null, then get the selected doctor from the doctor management view
+
+                    if (doctor == null) return;
+
+                    doctor.setSpecialization(Specialization.fromString(specializationComboBoxFieldComponent.getFieldValue()));
+                    doctor.setBaseConsultationRate(baseConsultationRateFieldComponent.getFieldValue());
+                    doctor.setQualification(doctorQualificationComponent.getQualificationInString());
+
+                    DoctorResult.UpdateDoctorResult result = AppContext.getContext().getDoctorPersistenceHandler().updateDoctor(doctor);
+
+                    switch (result) {
+                        case DoctorResult.UpdateDoctorResult.Success(Doctor updatedDoctor) -> {
+                            JOptionPane.showMessageDialog(
+                                    mainPanel,
+                                    "Doctor information updated successfully.",
+                                    "Update Doctor Information",
+                                    JOptionPane.INFORMATION_MESSAGE
+                            );
+
+                            User currentActiveUser = UserContext.getInstance().getCurrentActiveUser();
+
+                            if (currentActiveUser instanceof Doctor d && d.getDoctorId().equals(updatedDoctor.getDoctorId())) {
+                                d.setSpecialization(updatedDoctor.getSpecialization());
+                                d.setBaseConsultationRate(updatedDoctor.getBaseConsultationRate());
+                                d.setQualification(updatedDoctor.getQualification());
+                            }
+
+                            loadDoctorInformation();
+                        }
+
+                        case DoctorResult.UpdateDoctorResult.DoctorNotFound(_) -> JOptionPane.showMessageDialog(
+                                mainPanel,
+                                "Doctor not found.",
+                                "Error",
+                                JOptionPane.ERROR_MESSAGE
+                        );
+
+                        case DoctorResult.UpdateDoctorResult.Error(_) -> JOptionPane.showMessageDialog(
+                                mainPanel,
+                                "Error occurred while updating the doctor information.",
+                                "Error",
+                                JOptionPane.ERROR_MESSAGE
+                        );
+                    }
+        });
+    }
+
+    public void loadDoctorInformation() {
+        Doctor doctor = doctorDetailView == null // Check if doctor detail view is null
+                ? UserContext.getInstance().getCurrentActiveUser() instanceof Doctor d // If doctor detail view is null, then check if current active user is a doctor
+                ? d : null // If current active user is not a doctor, then return null
+                : doctorDetailView.getDoctorManagementView().getSelectedDoctor(); // If doctor detail view is not null, then get the selected doctor from the doctor management view
+
+        if (doctor == null) return;
+
+        Department department = doctor.getDepartmentId() != null
+                ? AppContext.getContext().getDepartmentPersistenceHandler().getById(doctor.getDepartmentId())
+                : null;
+        MedicalManager medicalManager = doctor.getMedicalManagerId() != null
+                ? AppContext.getContext().getMedicalManagerPersistenceHandler().getById(doctor.getMedicalManagerId())
+                : null;
+
+        departmentDisplayLabel.setText(department == null ? "Unassigned" : department.getDepartmentName());
+        medicalManagerDisplayLabel.setText(medicalManager == null ? "Unassigned" : medicalManager.getFullName());
+        specializationComboBoxFieldComponent.setFieldValue(doctor.getSpecialization() != null ? doctor.getSpecialization().toString() : null);
+        baseConsultationRateFieldComponent.setFieldValue(doctor.getBaseConsultationRate());
+
+        doctorQualificationComponent.updateQualificationList(doctor.getQualification().split("/"));
     }
 
     @Override
     public void resetComponent() {
-        departmentDisplayLabel.setText("Unknown");
-        medicalManagerDisplayLabel.setText("Unknown");
+        departmentDisplayLabel.setText("Unassigned");
+        specializationComboBoxFieldComponent.resetComponent();
         baseConsultationRateFieldComponent.resetComponent();
     }
 
@@ -75,13 +190,16 @@ public class DoctorInformationComponent extends javax.swing.JPanel implements Co
         departmentLabel = new javax.swing.JLabel();
         departmentDisplayLabel = new javax.swing.JLabel();
         medicalManagerLabel = new javax.swing.JLabel();
-        medicalManagerDisplayLabel = new javax.swing.JLabel();
         baseConsultationRateFieldComponent = new com.islandstudio.apcare.presentation.component.shared.BaseConsultationRateFieldComponent();
         baseConsultationRateLabel = new javax.swing.JLabel();
-        specializationComboBoxFieldComponent1 = new com.islandstudio.apcare.presentation.component.shared.SpecializationComboBoxFieldComponent();
+        specializationComboBoxFieldComponent = new com.islandstudio.apcare.presentation.component.shared.SpecializationComboBoxFieldComponent();
+        specializationLabel = new javax.swing.JLabel();
+        medicalManagerDisplayLabel = new javax.swing.JLabel();
+        assignMedicalManagerBtn = new javax.swing.JButton();
+        doctorQualificationComponent = new com.islandstudio.apcare.presentation.component.shared.DoctorQualificationComponent(this);
 
-        setMaximumSize(new java.awt.Dimension(950, 320));
-        setPreferredSize(new java.awt.Dimension(700, 320));
+        setMaximumSize(new java.awt.Dimension(950, 550));
+        setPreferredSize(new java.awt.Dimension(900, 550));
 
         doctorInfoLabel.setText("Doctor Information");
 
@@ -93,7 +211,7 @@ public class DoctorInformationComponent extends javax.swing.JPanel implements Co
         departmentLabel.setMinimumSize(new java.awt.Dimension(37, 40));
         departmentLabel.setPreferredSize(new java.awt.Dimension(37, 40));
 
-        departmentDisplayLabel.setText("Unknown");
+        departmentDisplayLabel.setText("Unassigned");
         departmentDisplayLabel.setMaximumSize(new java.awt.Dimension(37, 40));
         departmentDisplayLabel.setMinimumSize(new java.awt.Dimension(37, 40));
         departmentDisplayLabel.setPreferredSize(new java.awt.Dimension(37, 40));
@@ -103,15 +221,22 @@ public class DoctorInformationComponent extends javax.swing.JPanel implements Co
         medicalManagerLabel.setMinimumSize(new java.awt.Dimension(37, 40));
         medicalManagerLabel.setPreferredSize(new java.awt.Dimension(37, 40));
 
-        medicalManagerDisplayLabel.setText("Unknown");
-        medicalManagerDisplayLabel.setMaximumSize(new java.awt.Dimension(37, 40));
-        medicalManagerDisplayLabel.setMinimumSize(new java.awt.Dimension(37, 40));
-        medicalManagerDisplayLabel.setPreferredSize(new java.awt.Dimension(37, 40));
-
         baseConsultationRateLabel.setText("Base Consultation Rate:");
         baseConsultationRateLabel.setMaximumSize(new java.awt.Dimension(37, 40));
         baseConsultationRateLabel.setMinimumSize(new java.awt.Dimension(37, 40));
         baseConsultationRateLabel.setPreferredSize(new java.awt.Dimension(37, 40));
+
+        specializationLabel.setText("Specialization:");
+        specializationLabel.setMaximumSize(new java.awt.Dimension(37, 40));
+        specializationLabel.setMinimumSize(new java.awt.Dimension(37, 40));
+        specializationLabel.setPreferredSize(new java.awt.Dimension(37, 40));
+
+        medicalManagerDisplayLabel.setText("Unassigned");
+        medicalManagerDisplayLabel.setMaximumSize(new java.awt.Dimension(37, 40));
+        medicalManagerDisplayLabel.setMinimumSize(new java.awt.Dimension(37, 40));
+        medicalManagerDisplayLabel.setPreferredSize(new java.awt.Dimension(37, 40));
+
+        assignMedicalManagerBtn.setText("Assign Medical Manager");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -121,26 +246,27 @@ public class DoctorInformationComponent extends javax.swing.JPanel implements Co
                 .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(doctorInfoLabel)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(departmentDisplayLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(doctorQualificationComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(updateDoctorInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(35, 35, 35))
+                    .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(departmentLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(doctorInfoLabel)
                             .addComponent(medicalManagerLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(medicalManagerDisplayLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(departmentLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 59, Short.MAX_VALUE)
+                            .addComponent(specializationLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(baseConsultationRateLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(98, 98, 98)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(specializationComboBoxFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(departmentDisplayLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(baseConsultationRateFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(baseConsultationRateLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(specializationComboBoxFieldComponent1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(241, 241, 241))))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(updateDoctorInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(medicalManagerDisplayLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(assignMedicalManagerBtn)))
+                        .addContainerGap(15, Short.MAX_VALUE))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -148,36 +274,45 @@ public class DoctorInformationComponent extends javax.swing.JPanel implements Co
                 .addGap(25, 25, 25)
                 .addComponent(doctorInfoLabel)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(departmentLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(baseConsultationRateLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(baseConsultationRateFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(departmentDisplayLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(22, 22, 22)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(specializationComboBoxFieldComponent1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(medicalManagerLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(medicalManagerDisplayLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(16, 16, 16)
-                .addComponent(updateDoctorInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(26, Short.MAX_VALUE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(departmentLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(departmentDisplayLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(medicalManagerLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(medicalManagerDisplayLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(assignMedicalManagerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addComponent(specializationLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(specializationComboBoxFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(baseConsultationRateLabel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(updateDoctorInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(baseConsultationRateFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(18, 18, 18)
+                            .addComponent(doctorQualificationComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton assignMedicalManagerBtn;
     private com.islandstudio.apcare.presentation.component.shared.BaseConsultationRateFieldComponent baseConsultationRateFieldComponent;
     private javax.swing.JLabel baseConsultationRateLabel;
     private javax.swing.JLabel departmentDisplayLabel;
     private javax.swing.JLabel departmentLabel;
     private javax.swing.JLabel doctorInfoLabel;
+    private com.islandstudio.apcare.presentation.component.shared.DoctorQualificationComponent doctorQualificationComponent;
     private javax.swing.JLabel medicalManagerDisplayLabel;
     private javax.swing.JLabel medicalManagerLabel;
-    private com.islandstudio.apcare.presentation.component.shared.SpecializationComboBoxFieldComponent specializationComboBoxFieldComponent1;
+    private com.islandstudio.apcare.presentation.component.shared.SpecializationComboBoxFieldComponent specializationComboBoxFieldComponent;
+    private javax.swing.JLabel specializationLabel;
     private com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton updateDoctorInfoButton;
     // End of variables declaration//GEN-END:variables
 }

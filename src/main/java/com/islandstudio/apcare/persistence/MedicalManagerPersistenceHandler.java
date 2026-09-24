@@ -51,7 +51,15 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
 
     public synchronized MedicalManager getMedicalManagerByUserId(String userId) {
         return getAllWithUserDetail().stream()
-                .filter(medicalManager -> medicalManager.getUserId().equals(userId) && medicalManager.isDeleted() == false)
+                .filter(medicalManager -> medicalManager.getUserId().equals(userId) && !medicalManager.isDeleted())
+                .findFirst()
+                .orElse(null);
+    }
+
+    @Override
+    public synchronized MedicalManager getById(String id) {
+        return getAllWithUserDetail().stream()
+                .filter(medicalManager -> medicalManager.getMedicalManagerId().equals(id) && !medicalManager.isDeleted())
                 .findFirst()
                 .orElse(null);
     }

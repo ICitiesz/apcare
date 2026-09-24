@@ -1,6 +1,5 @@
 package com.islandstudio.apcare.presentation.component.patient;
 
-import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
@@ -20,13 +19,11 @@ public class EmergencyContactNumberFieldComponent extends ValidatableFieldCompon
     private final JTextField emergencyContactNumberField;
 
     public EmergencyContactNumberFieldComponent() {
-        this(280, 40, true);
+        this(280, 40, false);
     }
 
     public EmergencyContactNumberFieldComponent(int width, int height, boolean isRequired) {
         this.emergencyContactNumberField = createTextField("Emergency Contact No. (Phone)", width, height);
-
-        emergencyContactNumberField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
 
         AbstractDocument abstractDocument = (AbstractDocument) emergencyContactNumberField.getDocument();
 
@@ -155,13 +152,13 @@ public class EmergencyContactNumberFieldComponent extends ValidatableFieldCompon
         String contactNumber = getFieldValue();
 
         if (contactNumber.length() >= MAX_CHAR_SIZE) {
-            addHint(ValidationHintType.INVALID_MAX_VALUE_LENGTH, "Maximum emergency contact number length reached");
+            addHint(ValidationHintType.INVALID_MAX_VALUE_LENGTH, "Maximum digit length reached");
         } else {
             removeHint(ValidationHintType.INVALID_MAX_VALUE_LENGTH);
         }
 
         if (!contactNumber.isBlank() && contactNumber.length() < MIN_CHAR_SIZE) {
-            addHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH, "Emergency contact number should be minimum 9 digits");
+            addHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH, "Should be minimum 9 digits");
         } else {
             removeHint(ValidationHintType.INVALID_MIN_VALUE_LENGTH);
         }

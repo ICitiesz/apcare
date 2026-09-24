@@ -5,7 +5,6 @@
 package com.islandstudio.apcare.presentation.view.admin;
 
 import com.formdev.flatlaf.FlatClientProperties;
-import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
@@ -61,7 +60,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
 
     @Override
     public void configureCustomComponent() {
-        FlatSVGIcon userAddBtnIcon = new FlatSVGIcon("resources/icons/user-add4-outline.svg", 20, 20);
+        //FlatSVGIcon userAddBtnIcon = new FlatSVGIcon("resources/icons/user-add4-outline.svg", 20, 20);
 
         addComponentListener(new ComponentAdapter() {
             @Override
@@ -80,7 +79,6 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search User");
         userSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
         userSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
-        userAddBtn.setIcon(userAddBtnIcon);
         userAddBtn.setForeground(ColorPalette.POWDER_SKY);
         userAddBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         userAddBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
@@ -196,6 +194,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         userListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         userListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
+        userListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updateUserListTable(String searchQuery) {
