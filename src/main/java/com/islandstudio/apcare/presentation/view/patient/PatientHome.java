@@ -30,6 +30,7 @@ import org.jfree.chart.plot.CategoryPlot;
 import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.chart.renderer.category.LineAndShapeRenderer;
 import org.jfree.data.category.DefaultCategoryDataset;
+import javax.swing.*;
 
 /**
  *
@@ -47,10 +48,11 @@ public class PatientHome extends javax.swing.JPanel {
     }
     
     public void loadDashBoard(){
+        
         User currentUser = UserContext.getInstance().getCurrentActiveUser();
         if (currentUser ==null)return;
         
-        Patient patient = AppContext.getContext().getPatientPersistenceHandler().getPatientByUserId(currentUser.getUserId());
+        this.patient = AppContext.getContext().getPatientPersistenceHandler().getPatientByUserId(currentUser.getUserId());
         if(patient == null)return;
         
         lblWelcome.setText("Welcome to APCare " + currentUser.getFullName() + " !");
@@ -63,10 +65,13 @@ public class PatientHome extends javax.swing.JPanel {
         loadHealthMetrics();
     }
     
-    private void loadAppCard(){
+    private void loadAppCard(){      
+        User currentUser = UserContext.getInstance().getCurrentActiveUser();
+        if(currentUser == null)return;
+        
         List<Appointment> appointment = AppContext.getContext()
                 .getAppointmentPersistenceHandler()
-                .getAppointmentsByPatientId(patient.getPatientId());
+                .getAppointmentsByPatientId(currentUser.getUserId());
         
         Appointment nextAppointment = appointment.stream()
                 .filter(a -> !a.isDeleted() && a.getDate().isAfter(LocalDateTime.now()))
@@ -92,9 +97,12 @@ public class PatientHome extends javax.swing.JPanel {
     }
     
     private void loadPaymentCard(){
+        User currentUser = UserContext.getInstance().getCurrentActiveUser();
+        if(currentUser == null)return;
+        
         List <Appointment> appointment = AppContext.getContext()
                 .getAppointmentPersistenceHandler()
-                .getAppointmentsByPatientId(patient.getPatientId());
+                .getAppointmentsByPatientId(currentUser.getUserId());
         
         Payment payment = AppContext.getContext()
                 .getPaymentPersistenceHandler().getAll().stream()
@@ -111,12 +119,21 @@ public class PatientHome extends javax.swing.JPanel {
     }
     
     private void loadMedicenRecord(){
+        User currentUser = UserContext.getInstance().getCurrentActiveUser();
+        if (currentUser == null) return;
+        
+        String patientId = this.patient.getPatientId();
+        String userId = currentUser.getUserId();
+        
         Prescription prescription = AppContext.getContext()
-                .getPrescriptionPersistenceHandler()
-                .getAll().stream()
-                .filter(p -> !p.isDeleted() && p.getPatientId().equals(patient.getPatientId()))
-                .max(Comparator.comparing(Prescription::getIssueDate))
-                .orElse(null);
+                    .getPrescriptionPersistenceHandler()
+                    .getAll().stream()
+                    .filter(p -> p != null && !p.isDeleted()) 
+                    .filter(p -> p.getPatientId() != null && 
+                            (p.getPatientId().equalsIgnoreCase(patientId) || p.getPatientId().equalsIgnoreCase(userId))) 
+                    .filter(p -> p.getIssueDate() != null) 
+                    .max(Comparator.comparing(Prescription::getIssueDate))
+                    .orElse(null);
         
         if (prescription != null){
             List<PrescriptionDetail> details = AppContext.getContext()
@@ -142,7 +159,7 @@ public class PatientHome extends javax.swing.JPanel {
                 String medTitle = (details.size()>1)
                         ? firstMed.getName() + " (+" + (details.size() - 1) + " more)" 
                         : firstMed.getName();
-                
+                lblMedDoctor.setText("Prescribed by: Dr. " + doctorName);
                 lblMedName.setText("Medication: " + medTitle);
                 lblMedDosage.setText(String.format("Dosage: %s | %s (%s)", 
                         firstMed.getDosage(), firstMed.getFrequency(), firstMed.getDuration()));
@@ -176,15 +193,22 @@ public class PatientHome extends javax.swing.JPanel {
         
     }
     
-    private void loadHealthMetrics(){
-        if (patient == null) return;
+    private void loadHealthMetrics(){     
+        User currentUser = UserContext.getInstance().getCurrentActiveUser();
+        if (currentUser == null) return;
         
-        List <MedicalRecord> medicalRecords = AppContext.getContext()
-                .getMedicalRecordPersistenceHandler()
-                .getAll().stream()
-                .filter(r -> !r.isDeleted() && r.getPatientId().equals(patient.getPatientId()))
-                .sorted(Comparator.comparing(MedicalRecord::getRecordDate))
-                .collect(Collectors.toList());
+        String patientId = this.patient.getPatientId();
+        String userId = currentUser.getUserId();
+        
+        List<MedicalRecord> medicalRecords = AppContext.getContext()
+                    .getMedicalRecordPersistenceHandler()
+                    .getAll().stream()
+                    .filter(r -> r != null && !r.isDeleted()) 
+                    .filter(r -> r.getPatientId() != null && 
+                            (r.getPatientId().equalsIgnoreCase(patientId) || r.getPatientId().equalsIgnoreCase(userId)))
+                    .filter(r -> r.getRecordDate() != null) 
+                    .sorted(Comparator.comparing(MedicalRecord::getRecordDate)) 
+                    .collect(Collectors.toList());
         
         DefaultCategoryDataset dataset = new DefaultCategoryDataset();
         
@@ -226,7 +250,7 @@ public class PatientHome extends javax.swing.JPanel {
         ChartPanel chartPanel = new ChartPanel(lineChart);
         chartPanel.setMouseWheelEnabled(true);
         
-        pnlMedicineCard.removeAll();
+        pnlMetricsCard.removeAll();
         pnlMetricsCard.setLayout(new BorderLayout());
         pnlMetricsCard.add(chartPanel, BorderLayout.CENTER);
         pnlMetricsCard.revalidate();
@@ -292,6 +316,7 @@ public class PatientHome extends javax.swing.JPanel {
 
         btnQuickPay.setText("Pay Now");
         btnQuickPay.setEnabled(false);
+        btnQuickPay.addActionListener(this::btnQuickPayActionPerformed);
         pnlPayCard.add(btnQuickPay);
 
         jPanel6.add(pnlPayCard);
@@ -327,6 +352,46 @@ public class PatientHome extends javax.swing.JPanel {
 
         add(jPanel5, java.awt.BorderLayout.PAGE_START);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnQuickPayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuickPayActionPerformed
+        User currentUser= UserContext.getInstance().getCurrentActiveUser();
+        String patientId = (this.patient != null) ? this.patient.getPatientId() : "";
+        String userId = currentUser.getUserId();
+        
+        Set<String> patientAppIds = AppContext.getContext()
+            .getAppointmentPersistenceHandler()
+            .getAll().stream()
+            .filter(a -> a != null && !a.isDeleted())
+            .filter(a -> a.getPatientId() != null && 
+                    (a.getPatientId().equalsIgnoreCase(patientId) || a.getPatientId().equalsIgnoreCase(userId)))
+            .map(Appointment::getAppointmentId)
+            .collect(Collectors.toSet());
+        
+        Payment payment = AppContext.getContext()
+            .getPaymentPersistenceHandler()
+            .getAll().stream()
+            .filter(p -> p != null && !p.isDeleted())
+            .filter(p -> p.getPaymentStatus() == PaymentStatus.PENDING)
+            .filter(p -> patientAppIds.contains(p.getAppointmentId()))
+            .findFirst()
+            .orElse(null);
+        
+        if (payment != null) {
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Confirm payment of RM" + payment.getFinalAmount() + "?",
+                "Payment Confirmation",
+                JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            payment.setPaymentStatus(PaymentStatus.PAID);
+            AppContext.getContext().getPaymentPersistenceHandler().save(payment, true);
+            JOptionPane.showMessageDialog(this, "Payment complete!");
+            loadPaymentCard();
+        }
+    } else {
+        JOptionPane.showMessageDialog(this, "No pending payment found.");
+    }
+    }//GEN-LAST:event_btnQuickPayActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
