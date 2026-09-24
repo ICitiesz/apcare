@@ -43,7 +43,7 @@ public class InsertUpdateInfoButton extends JButton {
         addActionListener(e -> {
             if (!ActionCommand.validateAction(e.getActionCommand(), actionCommand)) return;
 
-            boolean isAllFieldValid = Arrays.stream(validatableFieldComponents).allMatch(ValidatableFieldComponent::isFieldValid);
+            boolean isAllFieldValid = validatableFieldComponents.length == 0 || Arrays.stream(validatableFieldComponents).allMatch(ValidatableFieldComponent::isFieldValid);
 
             if (!isAllFieldValid) {
                 jOptionPaneAction.run();

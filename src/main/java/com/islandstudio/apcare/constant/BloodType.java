@@ -14,4 +14,25 @@ public enum BloodType {
     AB,
     O,
     UNKNOWN;
+
+    @Override
+    public String toString() {
+        if (this == UNKNOWN) {
+            return "Unknown";
+        }
+
+        return this.name();
+    }
+
+    public static BloodType fromString(String bloodType) {
+        if (bloodType == null || bloodType.isEmpty()) {
+            return null;
+        }
+
+        try {
+            return BloodType.valueOf(bloodType.toUpperCase().replace(' ', '_'));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
 }

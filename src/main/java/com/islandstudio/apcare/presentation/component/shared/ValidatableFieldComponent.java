@@ -5,6 +5,9 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
 import com.formdev.flatlaf.FlatClientProperties;
+import com.formdev.flatlaf.ui.FlatRoundBorder;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.*;
@@ -62,6 +65,10 @@ public abstract class ValidatableFieldComponent<T> extends javax.swing.JPanel im
         Dimension size = new Dimension(width, height);
 
         textField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, placeHolderText);
+        textField.putClientProperty(FlatClientProperties.STYLE, "background: #0E0E52;");
+        textField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");;
+        textField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f).deriveFont(Font.BOLD));
+        textField.setForeground(ColorPalette.POWDER_SKY);
         textField.setPreferredSize(size);
         textField.setMinimumSize(size);
         textField.setMaximumSize(size);
@@ -76,7 +83,13 @@ public abstract class ValidatableFieldComponent<T> extends javax.swing.JPanel im
         JPasswordField passwordField = new JPasswordField();
         Dimension size = new Dimension(width, height);
 
+        passwordField.setBorder(new FlatRoundBorder());
+        passwordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true");
         passwordField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, placeHolderText);
+        passwordField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");;
+        //passwordField.setBackground(new Color(14, 14, 82, 255));
+        passwordField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f).deriveFont(Font.BOLD));
+        passwordField.setForeground(ColorPalette.POWDER_SKY);
         passwordField.setPreferredSize(size);
         passwordField.setMinimumSize(size);
         passwordField.setMaximumSize(size);
@@ -91,7 +104,10 @@ public abstract class ValidatableFieldComponent<T> extends javax.swing.JPanel im
         JComboBox<T> comboBoxField = new JComboBox<>();
 
         Dimension size = new Dimension(width, height);
-
+        //comboBoxField.putClientProperty(FlatClientProperties.STYLE, "background: #0E0E52;");
+        comboBoxField.putClientProperty(FlatClientProperties.STYLE, "background: #303030;");
+        comboBoxField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f).deriveFont(Font.BOLD));
+        comboBoxField.setForeground(ColorPalette.POWDER_SKY);
         comboBoxField.setPreferredSize(size);
         comboBoxField.setMinimumSize(size);
         comboBoxField.setMaximumSize(size);
@@ -107,6 +123,10 @@ public abstract class ValidatableFieldComponent<T> extends javax.swing.JPanel im
 
         Dimension size = new Dimension(width, height);
 
+        //jFormattedTextField.putClientProperty(FlatClientProperties.STYLE, "background: #0E0E52;");
+        jFormattedTextField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
+        jFormattedTextField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f).deriveFont(Font.BOLD));
+        jFormattedTextField.setForeground(ColorPalette.POWDER_SKY);
         jFormattedTextField.setPreferredSize(size);
         jFormattedTextField.setMinimumSize(size);
         jFormattedTextField.setMaximumSize(size);

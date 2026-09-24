@@ -79,7 +79,9 @@ public class PatientDetailView extends javax.swing.JPanel implements ComponentCo
                     return true;
                 });
 
-                configureUserDetailDisplay();
+                configurePatientDetailDisplay();
+                patientInformationComponent.getInsuranceCompanyComboBoxFieldComponent().loadInsuranceCompanyOption();
+                patientInformationComponent.loadPatientInformation();
             }
 
             @Override
@@ -89,7 +91,7 @@ public class PatientDetailView extends javax.swing.JPanel implements ComponentCo
         });
     }
 
-    private void configureUserDetailDisplay() {
+    private void configurePatientDetailDisplay() {
         User selectedUser = patientManagementView.getSelectedPatient();
 
         if (selectedUser == null) return;
@@ -119,7 +121,7 @@ public class PatientDetailView extends javax.swing.JPanel implements ComponentCo
         userIdentitySubPanel = new javax.swing.JPanel();
         fullNameLabel = new javax.swing.JLabel();
         nationalIdLabel = new javax.swing.JLabel();
-        patientInformationComponent = new com.islandstudio.apcare.presentation.component.shared.PatientInformationComponent(mainPanel);
+        patientInformationComponent = new com.islandstudio.apcare.presentation.component.shared.PatientInformationComponent(mainPanel, this);
 
         userDetailTabTitlePanel.setOpaque(false);
 
@@ -244,4 +246,9 @@ public class PatientDetailView extends javax.swing.JPanel implements ComponentCo
     private javax.swing.JPanel userIdentifyPanel;
     private javax.swing.JPanel userIdentitySubPanel;
     // End of variables declaration//GEN-END:variables
+
+
+    public PatientManagementView getPatientManagementView() {
+        return patientManagementView;
+    }
 }

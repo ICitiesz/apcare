@@ -1,10 +1,11 @@
 package com.islandstudio.apcare.entity.domain;
 
+import com.islandstudio.apcare.constant.Specialization;
 import com.islandstudio.apcare.persistence.SoftDeletable;
 
 public class Doctor extends User implements SoftDeletable {
     private String doctorId;
-    private String specialization;
+    private Specialization specialization;
     private double baseConsultationRate;
     private String qualification;
     private String departmentId;  // Foreign key
@@ -14,7 +15,7 @@ public class Doctor extends User implements SoftDeletable {
 
     public Doctor(
             String doctorId,
-            String specialization,
+            Specialization specialization,
             double baseConsultationRate,
             String qualification,
             String departmentId,
@@ -33,7 +34,7 @@ public class Doctor extends User implements SoftDeletable {
         this.isDeleted = isDeleted;
     }
 
-    public Doctor(String doctorId, String specialization, double baseConsultationRate,
+    public Doctor(String doctorId, Specialization specialization, double baseConsultationRate,
                   String qualification, String departmentId, String medicalManagerId,
                   User user, boolean isDeleted)
     {
@@ -60,14 +61,26 @@ public class Doctor extends User implements SoftDeletable {
     }
 
     // Used to assign department
-    public Doctor(String doctorId,
-                  String departmentId,
-                  String medicalManagerId)
+    public Doctor(Doctor doctor,
+                  String departmentId)
     {
-        super();
-        this.doctorId = doctorId;
+        super(doctor.getUserId(), 
+                doctor.getFullName(), 
+                doctor.getNationalId(), 
+                doctor.getGender(), 
+                doctor.getContactNum(), 
+                doctor.getEmail(), 
+                doctor.getPassword(), 
+                doctor.getRole(),
+                doctor.isActive(), 
+                doctor.isDeleted());
+        this.doctorId = doctor.getDoctorId();
+        this.specialization = doctor.getSpecialization();
+        this.baseConsultationRate = doctor.getBaseConsultationRate();
+        this.qualification = doctor.getQualification();
         this.departmentId = departmentId;
-        this.medicalManagerId = medicalManagerId;
+        this.medicalManagerId = doctor.getMedicalManagerId();
+        this.isDeleted = doctor.isDeleted();
     }
 
     @Override
@@ -88,11 +101,11 @@ public class Doctor extends User implements SoftDeletable {
         this.doctorId = doctorId;
     }
 
-    public String getSpecialization() {
+    public Specialization getSpecialization() {
         return specialization;
     }
 
-    public void setSpecialization(String specialization) {
+    public void setSpecialization(Specialization specialization) {
         this.specialization = specialization;
     }
 

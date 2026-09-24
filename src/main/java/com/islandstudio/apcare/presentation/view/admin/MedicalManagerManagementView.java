@@ -96,6 +96,7 @@ public class MedicalManagerManagementView extends javax.swing.JPanel implements 
         medicalManagerListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         medicalManagerListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         medicalManagerListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
+        medicalManagerListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updateMedicalManagerListTable(String searchQuery) {

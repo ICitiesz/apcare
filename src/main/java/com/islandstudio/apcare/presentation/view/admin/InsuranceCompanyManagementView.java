@@ -142,6 +142,7 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
         insuranceCompanyListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         insuranceCompanyListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         insuranceCompanyListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
+        insuranceCompanyListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updateInsuranceCompanyListTable(String searchQuery) {

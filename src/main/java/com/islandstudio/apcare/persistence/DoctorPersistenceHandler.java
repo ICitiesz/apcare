@@ -1,12 +1,14 @@
 package com.islandstudio.apcare.persistence;
 
+import com.islandstudio.apcare.constant.Specialization;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.result.DoctorResult;
 import com.islandstudio.apcare.utils.DataUtil;
-import java.util.List;
 
 import java.io.File;
+import java.util.List;
 import java.util.Objects;
 
 public final class DoctorPersistenceHandler extends BasePersistenceHandler<Doctor> {
@@ -14,7 +16,7 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
         super(persistenceFile);
     }
 
-    public synchronized Doctor createDoctor(String userId,  String specialization, double baseConsultationRate, String qualification) {
+    public synchronized Doctor createDoctor(String userId, Specialization specialization, double baseConsultationRate, String qualification) {
         boolean isDoctorExistByUserId = getAll().stream()
                 .anyMatch(doctor -> doctor.getUserId().equals(userId));
 
@@ -40,18 +42,30 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
         return doctor;
     }
 
-    public synchronized Doctor updateDoctorForDepartment(String doctorId,
-            String departmentId,
-            String medicalManagerId) {
-        Doctor doctor = new Doctor(
-                doctorId,
-                departmentId,
-                medicalManagerId
+    public synchronized Doctor updateDoctorForDepartment(Doctor doctor,
+            String departmentId) {
+        Doctor d = new Doctor(
+                doctor,
+                departmentId
         );
 
-        save(doctor, true);
+        save(d, true);
 
-        return doctor;
+        return d;
+    }
+
+    public synchronized DoctorResult.UpdateDoctorResult updateDoctor(Doctor doctor) {
+        if (getById(doctor.getDoctorId()) == null) {
+            return new DoctorResult.UpdateDoctorResult.DoctorNotFound(doctor.getDoctorId());
+        }
+
+        try {
+            save(doctor, true);
+        } catch (Exception e) {
+            return new DoctorResult.UpdateDoctorResult.Error("Error occurred while updating the doctor: " + e.getMessage());
+        }
+
+        return new DoctorResult.UpdateDoctorResult.Success(doctor);
     }
 
     public synchronized String getIdByName(String name) {
@@ -95,9 +109,6 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 .toList();
     }
 
-
-
-
     public String[] getDoctorNamesByMedicalManagerId(String medicalManagerId) {
         return getAllWithUserDetail().stream()
                 .filter(doctor -> doctor.getMedicalManagerId() != null && doctor.getMedicalManagerId().equals(medicalManagerId) && doctor.isDeleted() == false)
@@ -105,16 +116,15 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
                 .toArray(String[]::new);
     }
 
-    public String[] getDoctorNamesWithoutDepartment(String medicalManagerId){
+    public List<Doctor> getDoctorNamesWithoutDepartment(String medicalManagerId){
         return getAllWithUserDetail().stream()
                 .filter(doctor -> doctor.getMedicalManagerId() != null && doctor.getMedicalManagerId().equals(medicalManagerId))
                 .filter(doctor -> doctor.getDepartmentId() == null && doctor.isDeleted() == false)
-                .map(doctor -> doctor.getFullName())
-                .toArray(String[]::new);
+                .toList();
     }
 
     public synchronized List<Doctor> getDoctorsByDepartmentId(String departmentId){
-        return getAll().stream()
+        return getAllWithUserDetail().stream()
                 .filter(doctor -> doctor.getDepartmentId() != null && doctor.getDepartmentId().equals(departmentId) && doctor.isDeleted() == false)
                 .toList();
     }
@@ -135,7 +145,7 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
 
         return new Doctor(
                 getValueFromString(dataRow[0]), // doctorId
-                getValueFromString(dataRow[1]), // specialization
+                getValueFromString(dataRow[1], null, Specialization::fromString), // specialization
                 getValueFromString(dataRow[2], 0.0, Double::parseDouble), // baseConsultantRate
                 getValueFromString(dataRow[3]), // qualification
                 getValueFromString(dataRow[4]), // departmentId

@@ -68,10 +68,10 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
         userCreationTabHeading.setForeground(ColorPalette.POWDER_SKY);
         userCreationTabDesc.setForeground(ColorPalette.POWDER_SKY);
 
-        userInformationPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        userInformationPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         userInformationPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
-        setBackground(ColorPalette.DARK_NAVY_BLUE);
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
 
         addComponentListener(new ComponentAdapter() {
             @Override

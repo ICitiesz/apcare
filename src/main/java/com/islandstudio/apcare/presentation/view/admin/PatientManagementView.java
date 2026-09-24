@@ -134,6 +134,7 @@ public class PatientManagementView extends javax.swing.JPanel implements Compone
         patientListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         patientListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         patientListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
+        patientListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updatePatientListTable(String searchQuery) {
