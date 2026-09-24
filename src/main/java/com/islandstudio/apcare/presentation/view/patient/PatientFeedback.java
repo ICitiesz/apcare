@@ -14,6 +14,8 @@ import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import java.awt.HeadlessException;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.*;
@@ -44,9 +46,16 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
         btnSubmit.setEnabled(false);
         ((JSpinner.DefaultEditor) spnRate.getEditor()).getTextField().setEditable(false);
         
+                txtComment.addKeyListener(new KeyAdapter(){
+            @Override
+            public void keyTyped(KeyEvent e){
+                if(e.getKeyChar()==','){
+                    e.consume();
+                }
+            }
+        });
         initEvents();        
-        configureCustomComponent();
-        
+        configureCustomComponent(); 
     }
 
     @Override

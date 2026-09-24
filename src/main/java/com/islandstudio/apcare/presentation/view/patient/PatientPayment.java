@@ -10,6 +10,9 @@ import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.entity.domain.Payment;
 import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.ListSelectionModel;
@@ -19,7 +22,7 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author ganho
  */
-public class PatientPayment extends javax.swing.JPanel {
+public class PatientPayment extends javax.swing.JPanel implements ComponentConfiguration {
     private String columnName[] = {"Payment ID", "Date", "Fee (Consult/Lab/Med)", "Insured", "Total Amount", "Status"};
     private DefaultTableModel model = new DefaultTableModel(columnName,0){
         @Override
@@ -39,7 +42,19 @@ public class PatientPayment extends javax.swing.JPanel {
         jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         initEvents();
-        loadPayments();
+        configureCustomComponent();
+    }
+    
+    @Override
+    public void configureCustomComponent() {
+        addComponentListener(new ComponentAdapter () {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                loadPayments();
+            }
+            
+        
+        });
     }
     
     
