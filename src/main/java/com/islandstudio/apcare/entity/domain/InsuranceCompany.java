@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.entity.domain;
 
-import com.islandstudio.apcare.persistence.SoftDeletable;
+import com.islandstudio.apcare.entity.SoftDeletable;
 
 public class InsuranceCompany implements SoftDeletable {
     private final String insuranceCompanyId;

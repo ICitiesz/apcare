@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.persistence;
 
+import com.islandstudio.apcare.entity.SoftDeletable;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.*;

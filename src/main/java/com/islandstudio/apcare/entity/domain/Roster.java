@@ -1,7 +1,7 @@
 package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.constant.Job;
-import com.islandstudio.apcare.persistence.SoftDeletable;
+import com.islandstudio.apcare.entity.SoftDeletable;
 import java.time.LocalDate;
 
 
