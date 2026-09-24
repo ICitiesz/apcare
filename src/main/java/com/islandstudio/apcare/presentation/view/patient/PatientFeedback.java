@@ -38,7 +38,6 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
     public PatientFeedback() {
         initComponents();
         
-        model.setColumnIdentifiers(columnName);
         jTable1.setModel(model);
         jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         

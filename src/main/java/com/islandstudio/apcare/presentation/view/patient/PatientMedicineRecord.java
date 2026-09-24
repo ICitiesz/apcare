@@ -1,0 +1,231 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+ */
+package com.islandstudio.apcare.presentation.view.patient;
+
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.Doctor;
+import com.islandstudio.apcare.entity.domain.MedicalRecord;
+import com.islandstudio.apcare.entity.domain.Patient;
+import com.islandstudio.apcare.entity.domain.Prescription;
+import com.islandstudio.apcare.entity.domain.PrescriptionDetail;
+import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.util.List;
+import java.util.stream.Collectors;
+import javax.swing.ListSelectionModel;
+import javax.swing.table.DefaultTableModel;
+
+/**
+ *
+ * @author ganho
+ */
+public class PatientMedicineRecord extends javax.swing.JPanel implements ComponentConfiguration{
+    
+    private String columnName[] = {"Prescription ID", "Issue Date", "Medicine Name", "Dosage", "Frequency", "Duration"};
+    private DefaultTableModel model = new DefaultTableModel(columnName, 0){
+       @Override
+       public boolean isCellEditable(int row, int column){
+           return false;
+       }
+   };
+   
+    /**
+     * Creates new form PatientMedicineRecord
+     */
+    public PatientMedicineRecord() {
+        initComponents();
+        
+        tblMedicine.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        
+        configureCustomComponent();
+        initEvent();
+    }
+    
+    @Override
+    public void configureCustomComponent(){
+        addComponentListener(new ComponentAdapter(){
+            @Override
+            public void componentShown(ComponentEvent e) {
+                loadMedicineData();
+            }
+        });
+    }
+    
+    public void loadMedicineData(){
+        model.setRowCount(0);
+        
+        User currentUser = UserContext.getInstance().getCurrentActiveUser();
+        if(currentUser == null)return;
+        
+        Patient patient = AppContext.getContext().getPatientPersistenceHandler()
+                .getById(currentUser.getUserId());
+        
+        String patientId = patient.getPatientId();
+        String userId = currentUser.getUserId();
+        
+        List<Prescription> prescriptions = AppContext.getContext()
+                .getPrescriptionPersistenceHandler().getAll();
+        
+        for (Prescription p : prescriptions){
+            if (p != null && !p.isDeleted()){
+                boolean ownPrescription = p.getPatientId() != null &&
+                        (p.getPatientId().equalsIgnoreCase(patientId) || p.getPatientId().equalsIgnoreCase(userId));
+                
+                if (ownPrescription){
+                    List<PrescriptionDetail> prescriptionDetails = AppContext.getContext()
+                            .getPrescriptionDetailPersistenceHandler().getAll();
+                    
+                    String date = p.getIssueDate().toString();
+                    
+                    for (PrescriptionDetail d : prescriptionDetails){
+                        if (d != null && !d.isDeleted() && p.getPrescriptionId().equalsIgnoreCase(d.getPrescriptionId())){
+                            model.addRow(new Object[]{
+                                p.getPrescriptionId(),
+                                date,
+                                d.getName(),
+                                d.getDosage(),
+                                d.getFrequency(),
+                                d.getDuration()                               
+                            });
+                        }
+                    }
+                }
+            }
+        }    
+    }
+    
+    private void initEvent(){
+        tblMedicine.getSelectionModel().addListSelectionListener(e ->{
+            if(!e.getValueIsAdjusting()){
+                int selectedRow = tblMedicine.getSelectedRow();
+                if (selectedRow !=-1){
+                    lblPrescriptionId.setText("Prescription ID: "+ tblMedicine.getValueAt(selectedRow, 0));
+                    lblIssueDate.setText("Issue Date: "+ tblMedicine.getValueAt(selectedRow, 1).toString());
+                    lblPresMed.setText(tblMedicine.getValueAt(selectedRow, 2).toString());   
+                    
+                    updatePrescriptionDetails(tblMedicine.getValueAt(selectedRow, 0).toString());
+                }
+                
+            }
+        });
+    }
+
+    private void updatePrescriptionDetails(String prescriptionId){
+        Prescription prescription = AppContext.getContext()
+                .getPrescriptionPersistenceHandler().getById(prescriptionId);
+        
+        if(prescription != null){
+            Doctor doctor = AppContext.getContext()
+                    .getDoctorPersistenceHandler().getById(prescription.getDoctorId());
+            
+            if(doctor !=null){
+                User doctorUser = AppContext.getContext()
+                        .getUserPersistenceHandler().getById(doctor.getUserId());
+                
+                if(doctorUser != null){
+                    lblDoctorName.setText("Prescribed By: Dr."+doctorUser.getFullName());
+                }else{
+                    lblDoctorName.setText("Prescribed By: Dr."+doctorUser.getUserId());
+                }
+            }
+            
+            MedicalRecord record = AppContext.getContext()
+                    .getMedicalRecordPersistenceHandler().getById(prescription.getRecordId());
+            
+            if (record !=null){
+                lblDiagnosis.setText("Diagnosis: "+record.getDiagnosis());
+                lblDoctorNote.setText("Doctor Note: "+record.getConsultationNotes() != null ? record.getConsultationNotes() : "N/A");
+            }
+        }
+    }
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        lblPrescriptionId = new javax.swing.JLabel();
+        lblIssueDate = new javax.swing.JLabel();
+        lblDoctorName = new javax.swing.JLabel();
+        lblDiagnosis = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblMedicine = new javax.swing.JTable();
+        jPanel2 = new javax.swing.JPanel();
+        lblDoctorNote = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        lblPresMed = new javax.swing.JLabel();
+
+        setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        setLayout(new java.awt.BorderLayout());
+
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Prescription Details"));
+        jPanel1.setLayout(new java.awt.GridLayout(2, 2, 10, 10));
+
+        lblPrescriptionId.setText("Prescription ID: --");
+        jPanel1.add(lblPrescriptionId);
+
+        lblIssueDate.setText("Issue Date: --");
+        jPanel1.add(lblIssueDate);
+
+        lblDoctorName.setText("Prescribed By: Dr. --");
+        jPanel1.add(lblDoctorName);
+
+        lblDiagnosis.setText("Diagnosis: --");
+        jPanel1.add(lblDiagnosis);
+
+        add(jPanel1, java.awt.BorderLayout.PAGE_START);
+
+        tblMedicine.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(tblMedicine);
+
+        add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Detailed Consultation View"));
+        jPanel2.setLayout(new java.awt.GridLayout(3, 1, 5, 5));
+
+        lblDoctorNote.setText("Doctor Note: --");
+        jPanel2.add(lblDoctorNote);
+
+        jLabel1.setText("Prescribed Medications:");
+        jPanel2.add(jLabel1);
+
+        lblPresMed.setText("--");
+        jPanel2.add(lblPresMed);
+
+        add(jPanel2, java.awt.BorderLayout.PAGE_END);
+    }// </editor-fold>//GEN-END:initComponents
+
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblDiagnosis;
+    private javax.swing.JLabel lblDoctorName;
+    private javax.swing.JLabel lblDoctorNote;
+    private javax.swing.JLabel lblIssueDate;
+    private javax.swing.JLabel lblPresMed;
+    private javax.swing.JLabel lblPrescriptionId;
+    private javax.swing.JTable tblMedicine;
+    // End of variables declaration//GEN-END:variables
+}
