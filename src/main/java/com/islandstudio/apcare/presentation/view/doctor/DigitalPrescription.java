@@ -11,6 +11,8 @@ import com.islandstudio.apcare.entity.domain.User;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -29,6 +31,27 @@ public class DigitalPrescription extends javax.swing.JPanel
     {
         initComponents();
         configureTables();
+        addComponentListener(new ComponentAdapter()
+        {
+            @Override
+            public void componentShown(ComponentEvent event)
+            {
+                refreshPanelData();
+            }
+        });
+        refreshPanelData();
+    }
+
+    private void refreshPanelData()
+    {
+        selectedRecordId = null;
+        selectedPatientId = null;
+        editingPrescriptionId = null;
+        medicalRecordTable.clearSelection();
+        medicineTable.clearSelection();
+        selectedRecordLabel.setText("");
+        clearSelectedMedicines();
+        saveButton.setText("Save");
         loadMedicalRecords();
         loadMedicines();
     }

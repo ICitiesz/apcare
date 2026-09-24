@@ -7,6 +7,8 @@ import com.islandstudio.apcare.entity.domain.MedicalRecord;
 import com.islandstudio.apcare.entity.domain.Patient;
 import com.islandstudio.apcare.entity.domain.TestType;
 import com.islandstudio.apcare.entity.domain.User;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -67,8 +69,23 @@ public class LabRequest extends javax.swing.JPanel
                 }
             }
         });
+        addComponentListener(new ComponentAdapter()
+        {
+            @Override
+            public void componentShown(ComponentEvent event)
+            {
+                refreshPanelData();
+            }
+        });
+        refreshPanelData();
+    }
+
+    private void refreshPanelData()
+    {
+        medicalRecordTable.clearSelection();
         loadMedicalRecords();
         loadTestTypes();
+        clearRequestForm();
     }
 
     private Doctor getCurrentDoctor()
@@ -302,8 +319,6 @@ public class LabRequest extends javax.swing.JPanel
                         (String) priorityComboBox.getSelectedItem(),
                         reason,
                         "Pending",
-                        isUpdate ? previousRequest.getStartTime() : null,
-                        isUpdate ? previousRequest.getEndTime() : null,
                         selectedPatientId,
                         doctor.getDoctorId(),
                         testType.getTestTypeId(),
