@@ -11,10 +11,7 @@ import com.islandstudio.apcare.presentation.view.doctor.PatientMedicalRecord;
 import com.islandstudio.apcare.presentation.view.medicalmanager.DepartmentView;
 import com.islandstudio.apcare.presentation.view.medicalmanager.SatisticsView;
 import com.islandstudio.apcare.presentation.view.medicalmanager.ShiftRosterView;
-import com.islandstudio.apcare.presentation.view.patient.PatientAppointment;
-import com.islandstudio.apcare.presentation.view.patient.PatientFeedback;
-import com.islandstudio.apcare.presentation.view.patient.PatientHome;
-import com.islandstudio.apcare.presentation.view.patient.PatientPayment;
+import com.islandstudio.apcare.presentation.view.patient.*;
 import com.islandstudio.apcare.presentation.view.shared.UserProfileView;
 
 import javax.swing.*;
@@ -65,6 +62,7 @@ public class ContentDisplayComponent {
                 mainContentPanel.add(new PatientManagementView(mainPanel), PanelView.PATIENT_MANAGEMENT_VIEW);
                 mainContentPanel.add(new InsuranceCompanyManagementView(mainPanel), PanelView.INSURANCE_COMPANY_MANAGEMENT_VIEW);
                 mainContentPanel.add(new RoomManagementView(mainPanel), PanelView.ROOM_MANAGEMENT_VIEW);
+                mainContentPanel.add(new PaymentManagementView(mainPanel), PanelView.PAYMENT_MANAGEMENT_VIEW);
                 mainContentPanel.add(new UserProfileView(mainPanel), PanelView.USER_PROFILE_VIEW);
 
                 switchContentView(PanelView.ADMIN_HOME_VIEW); // Switch to your default view
@@ -85,7 +83,7 @@ public class ContentDisplayComponent {
                 mainContentPanel.add(new PatientFeedback(), PanelView.PATIENT_FEEDBACK_VIEW);
                 mainContentPanel.add(new PatientPayment(), PanelView.PATIENT_PAYMENT_VIEW);
                 mainContentPanel.add(new PatientHome(), PanelView.PATIENT_HOME_VIEW);
-
+                mainContentPanel.add(new PatientMedicineRecord(), PanelView.PATIENT_MEDICINE_RECORD_VIEW);
                 mainContentPanel.add(new UserProfileView(mainPanel), PanelView.USER_PROFILE_VIEW);
 
                 switchContentView(PanelView.PATIENT_HOME_VIEW); // Switch to your default view

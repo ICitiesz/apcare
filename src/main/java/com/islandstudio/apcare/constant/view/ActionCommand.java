@@ -19,10 +19,11 @@ public final class ActionCommand {
     public static final String RENDER_PATIENT_MANAGEMENT_VIEW = "render-patient-management-view";
     public static final String RENDER_INSURANCE_COMPANY_MANAGEMENT_VIEW = "render-insurance-company-management-view";
     public static final String RENDER_ROOM_MANAGEMENT_VIEW = "render-room-management-view";
-    public static final String RENDER_PAYMENT_APPROVAL_VIEW = "render-payment-approval-view";
+    public static final String RENDER_PAYMENT_MANAGEMENT_VIEW = "render-payment-management-view";
     public static final String RENDER_ASSIGN_MEDICAL_MANAGER_VIEW = "render-assign-medical-manager-view";
     public static final String ADD_USER = "add-user";
     public static final String ADD_INSURANCE_COMPANY = "add-insurance-company";
+    public static final String CREATE_PAYMENT = "create-payment";
 
     /* Medical Manager */
     public static final String RENDER_MEDICAL_MANAGER_DEPARTMENT_VIEW = "render-medical-manager-department-view";
@@ -40,6 +41,7 @@ public final class ActionCommand {
     public static final String RENDER_PATIENT_APPOINTMENT_VIEW = "render-patient-appointment-view";
     public static final String RENDER_PATIENT_FEEDBACK_VIEW = "render-patient-feedback-view";
     public static final String RENDER_PATIENT_PAYMENT_VIEW = "render-patient-payment-view";
+    public static final String RENDER_PATIENT_MEDICINE_RECORD_VIEW = "render-patient-medicine-record-view";
 
     public static boolean validateAction(String receivedAction, String targetAction) {
         return receivedAction.equals(targetAction);

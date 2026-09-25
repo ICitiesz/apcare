@@ -6,7 +6,8 @@ import java.util.stream.Collectors;
 public enum PaymentStatus {
     PENDING,
     PAID,
-    PENDING_BY_INSURANCE;
+    PENDING_BY_INSURANCE,
+    PAID_BY_INSURANCE,;
 
     @Override
     public String toString() {

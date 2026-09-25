@@ -186,7 +186,7 @@ public class DoctorInformationComponent extends javax.swing.JPanel implements Co
     private void initComponents() {
 
         doctorInfoLabel = new javax.swing.JLabel();
-        updateDoctorInfoButton = new com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton(mainPanel, ActionCommand.UPDATE_PATIENT_INFO);
+        updateDoctorInfoButton = new com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton(mainPanel, ActionCommand.UPDATE_DOCTOR_INFO);
         departmentLabel = new javax.swing.JLabel();
         departmentDisplayLabel = new javax.swing.JLabel();
         medicalManagerLabel = new javax.swing.JLabel();

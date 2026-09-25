@@ -4,21 +4,18 @@
  */
 package com.islandstudio.apcare.presentation.view.patient;
 
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.entity.domain.Patient;
-import com.islandstudio.apcare.entity.domain.Prescription;
-import com.islandstudio.apcare.entity.domain.PrescriptionDetail;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.domain.*;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.util.List;
-import java.util.stream.Collectors;
-import javax.swing.ListSelectionModel;
-import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -48,6 +45,27 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
     
     @Override
     public void configureCustomComponent(){
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        jPanel1.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        jPanel2.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+
+        lblPrescriptionId.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblIssueDate.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblDoctorName.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblDiagnosis.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblDoctorNote.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblPresMed.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel1.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+
+        lblPrescriptionId.setForeground(ColorPalette.POWDER_SKY);
+        lblIssueDate.setForeground(ColorPalette.POWDER_SKY);
+        lblDoctorName.setForeground(ColorPalette.POWDER_SKY);
+        lblDiagnosis.setForeground(ColorPalette.POWDER_SKY);
+        lblDoctorNote.setForeground(ColorPalette.POWDER_SKY);
+        lblPresMed.setForeground(ColorPalette.POWDER_SKY);
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+
         addComponentListener(new ComponentAdapter(){
             @Override
             public void componentShown(ComponentEvent e) {

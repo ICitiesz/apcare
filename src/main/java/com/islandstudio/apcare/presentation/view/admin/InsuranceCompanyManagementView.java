@@ -5,7 +5,6 @@
 package com.islandstudio.apcare.presentation.view.admin;
 
 import com.formdev.flatlaf.FlatClientProperties;
-import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
@@ -60,8 +59,6 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
 
     @Override
     public void configureCustomComponent() {
-        FlatSVGIcon userAddBtnIcon = new FlatSVGIcon("resources/icons/user-add4-outline.svg", 20, 20);
-
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentShown(ComponentEvent e) {
@@ -77,7 +74,6 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
 
         insuranceSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Insurance Company");
         insuranceSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
-        insuranceCompanyAddBtn.setIcon(userAddBtnIcon);
         insuranceCompanyAddBtn.setForeground(ColorPalette.POWDER_SKY);
         insuranceCompanyAddBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         insuranceCompanyAddBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);

@@ -7,7 +7,7 @@ public enum AppointmentStatus {
     PENDING_APPROVAL,
     APPROVED,
     REJECTED,
-    COMPLETE,
+    COMPLETED,
     CANCELLED;
 
     @Override

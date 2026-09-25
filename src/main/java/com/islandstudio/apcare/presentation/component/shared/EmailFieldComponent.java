@@ -2,6 +2,7 @@ package com.islandstudio.apcare.presentation.component.shared;
 
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
+import com.islandstudio.apcare.presentation.component.admin.RoleComboBoxFieldComponent;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import javax.swing.*;
