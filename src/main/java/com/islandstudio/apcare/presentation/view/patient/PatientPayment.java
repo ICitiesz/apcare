@@ -201,6 +201,8 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
         
         List<Payment> paymentList = AppContext.getContext().getPaymentPersistenceHandler().getAll();
         
+        PaymentStatus selectedStatus = PaymentStatus.fromString(status);
+        
         for (Payment p : paymentList){
             if(!p.isDeleted()){
                 
@@ -209,8 +211,7 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
                 boolean ownPayment = appointment != null && currentUser.getUserId().equals(appointment.getPatientId());
                 
                 if(ownPayment){
-                    String currentStatus = p.getPaymentStatus().name();
-                    boolean matchFilter = "All".equalsIgnoreCase(status) || status.equalsIgnoreCase(currentStatus);
+                    boolean matchFilter = "All".equalsIgnoreCase(status) || p.getPaymentStatus() == selectedStatus;
                     
                     if (matchFilter){
                     String feeSummary = String.format("C:RM%.2f | L:RM%.2f | M:RM%.2f",

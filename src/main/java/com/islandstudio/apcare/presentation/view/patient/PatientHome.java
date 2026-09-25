@@ -310,7 +310,6 @@ public class PatientHome extends javax.swing.JPanel implements ComponentConfigur
         pnlPayCard = new javax.swing.JPanel();
         lblPayAmount = new javax.swing.JLabel();
         lblPayStatus = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
         btnQuickPay = new javax.swing.JButton();
         pnlMetricsCard = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -358,9 +357,7 @@ public class PatientHome extends javax.swing.JPanel implements ComponentConfigur
         btnQuickPay.setMinimumSize(new java.awt.Dimension(104, 15));
         btnQuickPay.setPreferredSize(new java.awt.Dimension(140, 50));
         btnQuickPay.addActionListener(this::btnQuickPayActionPerformed);
-        jPanel2.add(btnQuickPay);
-
-        pnlPayCard.add(jPanel2);
+        pnlPayCard.add(btnQuickPay);
 
         jPanel6.add(pnlPayCard);
 
@@ -441,7 +438,6 @@ public class PatientHome extends javax.swing.JPanel implements ComponentConfigur
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnQuickPay;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JLabel lblAppDate;

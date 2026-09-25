@@ -37,6 +37,7 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
     public PatientMedicineRecord() {
         initComponents();
         
+        tblMedicine.setModel(model);
         tblMedicine.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         configureCustomComponent();
@@ -81,13 +82,16 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
         if(currentUser == null)return;
         
         Patient patient = AppContext.getContext().getPatientPersistenceHandler()
-                .getById(currentUser.getUserId());
+                .getPatientByUserId(currentUser.getUserId());
         
-        String patientId = patient.getPatientId();
+        String patientId = (patient != null) ? patient.getPatientId() : null;
         String userId = currentUser.getUserId();
         
         List<Prescription> prescriptions = AppContext.getContext()
                 .getPrescriptionPersistenceHandler().getAll();
+        
+        List<PrescriptionDetail> prescriptionDetails = AppContext.getContext()
+                .getPrescriptionDetailPersistenceHandler().getAll();
         
         for (Prescription p : prescriptions){
             if (p != null && !p.isDeleted()){
@@ -95,9 +99,6 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
                         (p.getPatientId().equalsIgnoreCase(patientId) || p.getPatientId().equalsIgnoreCase(userId));
                 
                 if (ownPrescription){
-                    List<PrescriptionDetail> prescriptionDetails = AppContext.getContext()
-                            .getPrescriptionDetailPersistenceHandler().getAll();
-                    
                     String date = p.getIssueDate().toString();
                     
                     for (PrescriptionDetail d : prescriptionDetails){
@@ -156,8 +157,12 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
                     .getMedicalRecordPersistenceHandler().getById(prescription.getRecordId());
             
             if (record !=null){
-                lblDiagnosis.setText("Diagnosis: "+record.getDiagnosis());
+                lblDiagnosis.setText("Diagnosis: " + (record.getDiagnosis() != null ? record.getDiagnosis() : "--"));
+                String notes = record.getConsultationNotes();
                 lblDoctorNote.setText("Doctor Note: "+record.getConsultationNotes() != null ? record.getConsultationNotes() : "N/A");
+            } else{
+                lblDiagnosis.setText("Diagnosis: --");
+                lblDoctorNote.setText("Doctor Note: N/A");                
             }
         }
     }
