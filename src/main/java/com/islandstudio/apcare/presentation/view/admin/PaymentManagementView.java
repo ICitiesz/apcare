@@ -285,6 +285,7 @@ public class PaymentManagementView extends javax.swing.JPanel implements Compone
                 return canEdit [columnIndex];
             }
         });
+        paymentListTable.setColumnSelectionAllowed(true);
         paymentListTable.setRowHeight(50);
         paymentListTable.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         paymentListScrollPane.setViewportView(paymentListTable);

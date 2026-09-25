@@ -4,6 +4,7 @@
  */
 package com.islandstudio.apcare.presentation.view.patient;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.PaymentStatus;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
@@ -107,6 +108,8 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
         txtDiscountAmount.setForeground(ColorPalette.POWDER_SKY);
         txtFinalAmount.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
         txtFinalAmount.setForeground(ColorPalette.POWDER_SKY);
+        
+        jScrollPane1.putClientProperty(FlatClientProperties.STYLE, "arc: 5;");
 
         addComponentListener(new ComponentAdapter () {
             @Override

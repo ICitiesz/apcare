@@ -4,6 +4,7 @@
  */
 package com.islandstudio.apcare.presentation.view.patient;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.AppointmentStatus;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
@@ -63,6 +64,12 @@ public class PatientAppointment extends javax.swing.JPanel implements ComponentC
 
         jPanel3.setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
         jPanel4.setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+        jPanel5.setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+        
+        jScrollPane1.putClientProperty(FlatClientProperties.STYLE, "arc: 5;");
+        jScrollPane3.putClientProperty(FlatClientProperties.STYLE, "arc: 5;");
+        txtDate.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
+        txtDoctor.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
     }
 
     private long getBookedCountAsDate(String doctorId, LocalDate selectedDate){

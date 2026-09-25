@@ -42,7 +42,7 @@
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
                 <TitledBorder title="Upcoming Appointment">
-                  <Font PropertyName="font" name="Microsoft YaHei UI" size="14" style="1"/>
+                  <Font PropertyName="font" name="Microsoft YaHei UI" size="16" style="1"/>
                 </TitledBorder>
               </Border>
             </Property>
@@ -75,7 +75,7 @@
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
                 <TitledBorder title="Pending Payment">
-                  <Font PropertyName="font" name="Microsoft YaHei UI" size="14" style="1"/>
+                  <Font PropertyName="font" name="Microsoft YaHei UI" size="16" style="1"/>
                 </TitledBorder>
               </Border>
             </Property>
@@ -130,7 +130,7 @@
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
                 <TitledBorder title="Health Metrics">
-                  <Font PropertyName="font" name="Microsoft YaHei UI" size="14" style="1"/>
+                  <Font PropertyName="font" name="Microsoft YaHei UI" size="16" style="1"/>
                 </TitledBorder>
               </Border>
             </Property>
@@ -155,7 +155,7 @@
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
                 <TitledBorder title="Recent Medicine Record">
-                  <Font PropertyName="font" name="Microsoft YaHei UI" size="14" style="1"/>
+                  <Font PropertyName="font" name="Microsoft YaHei UI" size="16" style="1"/>
                 </TitledBorder>
               </Border>
             </Property>
@@ -199,7 +199,7 @@
         <Component class="javax.swing.JLabel" name="lblWelcome">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-              <Font name="Microsoft YaHei UI" size="18" style="1"/>
+              <Font name="Microsoft YaHei UI" size="24" style="1"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Welcome to APCare"/>
           </Properties>
