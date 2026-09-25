@@ -43,7 +43,7 @@ public class ShiftRosterView extends javax.swing.JPanel{
         for(Doctor d : getDoctors()){
             for (Roster r : getRosters()){
                 if(r.getDoctorId().equals(d.getDoctorId())){
-                    String value[] = {r.getDate().toString(),Job.formatValue(r.getJob().toString()).toString(), d.getFullName()};
+                    String value[] = {r.getDate().toString(),Job.formatValue(r.getJob().toString()), d.getFullName()};
                     rosterTable.addRow(value);
                 }
             }
