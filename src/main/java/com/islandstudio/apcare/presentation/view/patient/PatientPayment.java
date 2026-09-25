@@ -18,6 +18,7 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -115,6 +116,13 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
             
         
         });
+
+        DefaultComboBoxModel<String> cbsStatusModel = new DefaultComboBoxModel<>();
+
+        cbsStatusModel.addElement("All");
+        cbsStatusModel.addAll(Arrays.stream(PaymentStatus.values()).map(PaymentStatus::toString).toList());
+
+        cbStatus.setModel(cbsStatusModel);
     }
     
     
@@ -184,7 +192,7 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
     
     private void filter(){
         String status = (String) cbStatus.getSelectedItem();
-        if (status ==null) status = "ALL";
+        if (status ==null) status = "All";
         
         model.setRowCount(0);
         
@@ -202,7 +210,7 @@ public class PatientPayment extends javax.swing.JPanel implements ComponentConfi
                 
                 if(ownPayment){
                     String currentStatus = p.getPaymentStatus().name();
-                    boolean matchFilter = "ALL".equalsIgnoreCase(status) || status.equalsIgnoreCase(currentStatus);
+                    boolean matchFilter = "All".equalsIgnoreCase(status) || status.equalsIgnoreCase(currentStatus);
                     
                     if (matchFilter){
                     String feeSummary = String.format("C:RM%.2f | L:RM%.2f | M:RM%.2f",

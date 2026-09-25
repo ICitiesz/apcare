@@ -7,6 +7,7 @@ package com.islandstudio.apcare.persistence;
 import com.islandstudio.apcare.constant.PaymentStatus;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.Payment;
+import com.islandstudio.apcare.result.PaymentResult;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
@@ -20,10 +21,17 @@ public final class PaymentPersistenceHandler extends BasePersistenceHandler<Paym
         super(persistenceFile);
     }
 
-    public synchronized Payment createPayment(double consultantFee, double labFee, double medicalFee, 
-                                              boolean isInsured, double discountAmount, LocalDateTime date, 
-                                              PaymentStatus paymentStatus, String appointmentId, String doctorId) {
-        
+    public synchronized PaymentResult.CreatePaymentResult createPayment(double consultantFee, double labFee, double medicalFee,
+                                                                        boolean isInsured, double discountAmount, LocalDateTime date,
+                                                                        PaymentStatus paymentStatus, String appointmentId, String doctorId) {
+
+        boolean isPaymentExistByAppointment = getAll().stream()
+                .anyMatch(payment -> !payment.isDeleted() && payment.getAppointmentId().equals(appointmentId));
+
+        if (isPaymentExistByAppointment) {
+            return new PaymentResult.CreatePaymentResult.PaymentAlreadyExist("Payment already exists for the given appointment ID.");
+        }
+
         String paymentId = AppContext.getContext().getIdCounterManager().getNextSequencePaymentId();
 
         Payment payment = new Payment(
@@ -40,8 +48,12 @@ public final class PaymentPersistenceHandler extends BasePersistenceHandler<Paym
                 false
         );
 
-        save(payment, false);
-        return payment;
+        try {
+            save(payment, false);
+            return new PaymentResult.CreatePaymentResult.Success(payment);
+        } catch (Exception e) {
+            return new PaymentResult.CreatePaymentResult.Error("Error occurred while creating the payment.");
+        }
     }
 
     public synchronized Payment getPaymentByAppointmentId(String appointmentId) {
@@ -79,7 +91,7 @@ public final class PaymentPersistenceHandler extends BasePersistenceHandler<Paym
                 getValueFromString(dataRow[4], false, Boolean::parseBoolean),// isInsured (boolean)
                 getValueFromString(dataRow[5], 0.0, Double::parseDouble),   // discountAmount (double)
                 getValueFromString(dataRow[6], null, LocalDateTime::parse),  // date (LocalDateTime)
-                getValueFromString(dataRow[7], null, PaymentStatus::valueOf), // paymentStatus (PaymentStatus)
+                getValueFromString(dataRow[7], null, PaymentStatus::fromString), // paymentStatus (PaymentStatus)
                 getValueFromString(dataRow[8]),                             // appointmentId (String)
                 getValueFromString(dataRow[9]),                             // doctorId (String)
                 getValueFromString(dataRow[10], false, Boolean::parseBoolean)// isDeleted (boolean)
@@ -88,7 +100,6 @@ public final class PaymentPersistenceHandler extends BasePersistenceHandler<Paym
 
     @Override
     protected String toDataRow(Payment entity) {
-
         return constructDataRow(
                 getValueAsString(entity.getPaymentId()),
                 getValueAsString(entity.getConsultantFee()),

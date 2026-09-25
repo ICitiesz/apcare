@@ -247,7 +247,7 @@
                 <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new com.islandstudio.apcare.presentation.component.shared.EmailFieldComponent(400, 40)"/>
               </AuxValues>
             </Component>
-            <Component class="com.islandstudio.apcare.presentation.component.shared.RoleComboBoxFieldComponent" name="roleComboBoxFieldComponent">
+            <Component class="com.islandstudio.apcare.presentation.component.admin.RoleComboBoxFieldComponent" name="roleComboBoxFieldComponent">
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new com.islandstudio.apcare.presentation.component.shared.RoleComboBoxFieldComponent(400, 40)"/>
               </AuxValues>

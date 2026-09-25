@@ -16,10 +16,10 @@
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Component id="userCreationTabTitlePanel" alignment="1" max="32767" attributes="0"/>
+          <Component id="insuranceCreationTabTitlePanel" alignment="1" max="32767" attributes="0"/>
           <Group type="102" alignment="1" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
-              <Component id="userInformationPanelContainer" max="32767" attributes="0"/>
+              <Component id="insuranceCompanyInfoPanelContainer" max="32767" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
           </Group>
       </Group>
@@ -27,16 +27,16 @@
     <DimensionLayout dim="1">
       <Group type="103" groupAlignment="0" attributes="0">
           <Group type="102" alignment="0" attributes="0">
-              <Component id="userCreationTabTitlePanel" min="-2" max="-2" attributes="0"/>
+              <Component id="insuranceCreationTabTitlePanel" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Component id="userInformationPanelContainer" max="32767" attributes="0"/>
+              <Component id="insuranceCompanyInfoPanelContainer" max="32767" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
   </Layout>
   <SubComponents>
-    <Container class="javax.swing.JPanel" name="userCreationTabTitlePanel">
+    <Container class="javax.swing.JPanel" name="insuranceCreationTabTitlePanel">
       <Properties>
         <Property name="opaque" type="boolean" value="false"/>
       </Properties>
@@ -102,7 +102,7 @@
         </Component>
       </SubComponents>
     </Container>
-    <Container class="javax.swing.JPanel" name="userInformationPanelContainer">
+    <Container class="javax.swing.JPanel" name="insuranceCompanyInfoPanelContainer">
       <Properties>
         <Property name="opaque" type="boolean" value="false"/>
       </Properties>
@@ -209,7 +209,7 @@
                 </Component>
               </SubComponents>
             </Container>
-            <Component class="com.islandstudio.apcare.presentation.component.shared.InsuranceCompanyNameFieldComponent" name="insuranceCompanyNameFieldComponent">
+            <Component class="com.islandstudio.apcare.presentation.component.admin.InsuranceCompanyNameFieldComponent" name="insuranceCompanyNameFieldComponent">
               <AuxValues>
                 <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new com.islandstudio.apcare.presentation.component.shared.InsuranceCompanyNameFieldComponent(250, 40)"/>
               </AuxValues>

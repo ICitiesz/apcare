@@ -1,7 +1,7 @@
 package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.constant.Specialization;
-import com.islandstudio.apcare.persistence.SoftDeletable;
+import com.islandstudio.apcare.entity.SoftDeletable;
 
 public class Doctor extends User implements SoftDeletable {
     private String doctorId;

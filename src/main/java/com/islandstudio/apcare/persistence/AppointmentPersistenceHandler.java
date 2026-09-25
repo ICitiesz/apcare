@@ -92,7 +92,7 @@ public final class AppointmentPersistenceHandler extends BasePersistenceHandler<
         return new Appointment(
                 getValueFromString(dataRow[0]),                           // appointmentId (String)
                 getValueFromString(dataRow[1], null, LocalDateTime::parse),// date (LocalDateTime)
-                getValueFromString(dataRow[2], null, AppointmentStatus::valueOf), // status (AppointmentStatus)
+                getValueFromString(dataRow[2], null, AppointmentStatus::fromString), // status (AppointmentStatus)
                 getValueFromString(dataRow[3]),                           // patientId (String)
                 getValueFromString(dataRow[4]),                           // doctorId (String)
                 getValueFromString(dataRow[5], false, Boolean::parseBoolean) // isDeleted (boolean)

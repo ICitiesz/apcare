@@ -209,7 +209,6 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
             case ADMIN -> {
                 if (Arrays.stream(userDetailContentPane.getComponents()).anyMatch(component -> component == doctorInformationComponent)) return;
 
-                userDetailContentPane.add(patientInformationComponent);
                 userDetailContentPane.add(filler);
             }
 
@@ -341,7 +340,7 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
         userDetailContentPane.setPreferredSize(new java.awt.Dimension(1000, 486));
         userDetailContentPane.setLayout(new javax.swing.BoxLayout(userDetailContentPane, javax.swing.BoxLayout.PAGE_AXIS));
 
-        generalDetailPanel.setMaximumSize(new java.awt.Dimension(950, 32767));
+        generalDetailPanel.setMaximumSize(new java.awt.Dimension(950, 254));
 
         generalInfoLabel.setText("General Information");
 
@@ -396,7 +395,7 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
         userDetailContentPane.add(generalDetailPanel);
         userDetailContentPane.add(filler3);
 
-        newPasswordPanel.setMaximumSize(new java.awt.Dimension(950, 32767));
+        newPasswordPanel.setMaximumSize(new java.awt.Dimension(950, 200));
         newPasswordPanel.setPreferredSize(new java.awt.Dimension(684, 200));
 
         newPasswordLabel.setText("New Password");
@@ -436,7 +435,7 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
                     .addComponent(confirmPasswordFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(updatePassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(47, Short.MAX_VALUE))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
 
         userDetailContentPane.add(newPasswordPanel);
