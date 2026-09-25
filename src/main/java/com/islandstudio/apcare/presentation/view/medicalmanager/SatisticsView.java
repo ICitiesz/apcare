@@ -131,6 +131,7 @@ public class SatisticsView extends javax.swing.JPanel {
 
     private void calculateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_calculateBtnActionPerformed
         satisticsTable.setRowCount(0);
+        feedbackTable.setRowCount(0);
         
         int year = Integer.parseInt(yearTf.getText());
         satisticsTable.addRow(MedicalManager.HCACPSDataRow(year));

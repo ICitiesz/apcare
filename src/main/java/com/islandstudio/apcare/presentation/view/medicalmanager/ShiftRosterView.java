@@ -40,11 +40,12 @@ public class ShiftRosterView extends javax.swing.JPanel{
     
     public ShiftRosterView() {
         rosterTable.setColumnIdentifiers(columnName);  
-        for(Doctor d : getDoctors()){
-            for (Roster r : getRosters()){
+        for(Roster r : getRosters()){
+            for (Doctor d : getDoctors()){
                 if(r.getDoctorId().equals(d.getDoctorId())){
                     String value[] = {r.getDate().toString(),Job.formatValue(r.getJob().toString()), d.getFullName()};
                     rosterTable.addRow(value);
+                    break;
                 }
             }
         }
@@ -157,11 +158,12 @@ public class ShiftRosterView extends javax.swing.JPanel{
     
     private void refreshRosterTable(){
         rosterTable.setRowCount(0);
-        for(Doctor d : getDoctors()){
-            for (Roster r : getRosters()){
+        for(Roster r : getRosters()){
+            for (Doctor d : getDoctors()){
                 if(r.getDoctorId().equals(d.getDoctorId())){
                     String value[] = {r.getDate().toString(),Job.formatValue(r.getJob().toString()), d.getFullName()};
                     rosterTable.addRow(value);
+                    break;
                 }
             }
         }
