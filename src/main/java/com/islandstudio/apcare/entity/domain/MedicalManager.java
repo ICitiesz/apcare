@@ -1,7 +1,10 @@
 package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.constant.Gender;
+import com.islandstudio.apcare.constant.PaymentStatus;
 import com.islandstudio.apcare.constant.Role;
+import com.islandstudio.apcare.core.AppContext;
+import java.util.List;
 
 // SoftDeletable had been interited (Parent class impelmented SoftDeletable)
 /**
@@ -11,7 +14,7 @@ import com.islandstudio.apcare.constant.Role;
 public class MedicalManager extends User {
     private final String medicalManagerId;
 
-    //Used for multiple inheritence in roster
+    //Used to call satistics functions
     public MedicalManager(){
         this.medicalManagerId = null;
     }
@@ -57,4 +60,80 @@ public class MedicalManager extends User {
     public String getMedicalManagerId() {
         return medicalManagerId;
     }
+    
+    
+    // static = the method belongs to the class not the object
+    public static List<Payment> getAllPayments(int year){
+        return AppContext.
+                getContext().
+                getPaymentPersistenceHandler().
+                    getAll().
+                    stream().
+                    filter(p -> p.getDate().getYear() == year && p.isDeleted() == false).
+                    toList();
+    }
+    
+    public static List<Feedback> getAllFeedbacks(int year){
+        List<Feedback> feedbacks =  AppContext.
+                getContext().
+                getFeedbackPersistenceHandler().
+                getAll();
+        for (Payment p : getAllPayments(year)){
+            feedbacks.stream().filter(f -> f.getPaymentID().equals(p.getPaymentId()));
+        }
+        return feedbacks;
+    }
+    
+    private static double calculateHCAHPS(int year){
+        double total = 0;
+        for(Feedback f : getAllFeedbacks(year)){
+            total += f.getRate();
+        }
+        return total / (getAllFeedbacks(year).size() * 5) * 100;
+    }
+ 
+    private static double calculateNetCollectionRate(int year){
+        List<Payment> allPayments = getAllPayments(year);
+        double paidCount = 0;
+        for (Payment p : allPayments){
+            if(p.getPaymentStatus().equals(PaymentStatus.PAID)){
+                paidCount += 1;
+            }
+        }
+
+        return (paidCount/allPayments.size()) * 100;
+    }
+    
+    private static String explainHCACPS(double score){
+        if (score >= 80){
+            return "Patients are very satisfied about our service";
+        }else if (score >= 60){
+            return "Patients are satisfied about our service";
+        }else if (score >= 40){
+            return "Patients are okay about our service";
+        }else if (score >= 20){
+            return "Patients are unsatisfied about our service";
+        }else{
+            return "Patients are very unsatisfied about our service";
+        }
+    }
+    
+    private static String explainNetCollectionRate(double rate){
+        return "There are " + String.valueOf(100-rate) + "% payments haven't received";
+    }
+    
+    public static String[] HCACPSDataRow(int year){
+        String[] value = {"HCACPS", 
+            String.valueOf(calculateHCAHPS(year) )+ '%',
+            explainHCACPS(calculateHCAHPS(year))};
+        return value;
+    }
+    
+    public static String[] NetCollectionDataRow(int year){
+        String[] value = {"Net Collection Rate", 
+            String.valueOf(calculateNetCollectionRate(year)) + '%',
+            explainNetCollectionRate(calculateNetCollectionRate(year))};
+        return value;        
+    }
+    
 }

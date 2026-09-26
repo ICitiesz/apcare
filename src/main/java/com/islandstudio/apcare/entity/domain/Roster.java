@@ -13,22 +13,7 @@ public class Roster implements SoftDeletable{
     private String doctorId;
     private final String medicalManagerId;
     private boolean isDeleted;
-    
-
-    public Roster(String rosterId, 
-            LocalDate date,  
-            Job job, 
-            Doctor doctor, 
-            MedicalManager medicalManager,
-            boolean isDeleted){
-        this.rosterId = rosterId;
-        this.date = date;
-        this.job = job;
-        this.doctorId = doctor.getDoctorId();
-        this.medicalManagerId = medicalManager.getMedicalManagerId();
-        this.isDeleted = isDeleted;
-    }
-    
+        
     public Roster(String rosterId, 
             LocalDate date,  
             Job job, 

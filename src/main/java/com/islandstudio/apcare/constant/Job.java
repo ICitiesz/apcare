@@ -3,24 +3,23 @@ package com.islandstudio.apcare.constant;
 import java.util.ArrayList;
 
 public enum Job {
-    CONSULTATION,
-    PRESCRIPTION,
-    ACCESS_NEW_SYMPTOMS,
+    EDUCATION,
+    DOCUMENTATION,
+    ROUNDING,
     SURGERY,
-    HANDLE_EMERGENCIES;
-    
-    
-    @Override
-    public String toString() {
-        return this.name().toLowerCase().transform((s -> s.replace(s.charAt(0), Character.toUpperCase(s.charAt(0)))));
+    EMERGENCIES,
+    CONSULTATION;
+        
+    public static String formatValue(String value){
+        return Character.toUpperCase(value.charAt(0)) + value.substring(1).toLowerCase();
     }
     
     public static String[] getAllJobs(){
         ArrayList<String> jobArray = new ArrayList();
-        for (Job job:(Job.values())){
-            jobArray.add(job.toString());
+        for (Job job:Job.values()){
+            jobArray.add(formatValue(job.toString()));
         }
-        return (String[]) jobArray.toArray(String[]::new);
+        return jobArray.toArray(String[]::new);
     }
 }
 

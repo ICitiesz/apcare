@@ -5,6 +5,7 @@ import com.islandstudio.apcare.constant.io.PersistenceFile;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.entity.domain.Roster;
 import com.islandstudio.apcare.presentation.MainFrame;
 
 import javax.swing.*;
