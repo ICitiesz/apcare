@@ -1,8 +1,8 @@
-package com.islandstudio.apcare.presentation.component.shared;
+package com.islandstudio.apcare.presentation.component.admin;
 
-import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
+import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import javax.swing.*;
@@ -28,7 +28,6 @@ public class InsuranceCompanyNameFieldComponent extends ValidatableFieldComponen
                 validateNotEmpty();
             }
         });
-        insuranceCompanyNameField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
 
         insuranceCompanyNameField.getDocument().addDocumentListener(new DocumentListener() {
             @Override

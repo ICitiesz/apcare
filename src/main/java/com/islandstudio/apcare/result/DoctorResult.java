@@ -12,4 +12,14 @@ public interface DoctorResult {
         record DoctorAlreadyExist(String doctorId) implements CreateDoctorResult {}
         record Error(String errorMessage) implements CreateDoctorResult {}
     }
+
+    sealed interface UpdateDoctorResult permits
+            UpdateDoctorResult.Success,
+            UpdateDoctorResult.DoctorNotFound,
+            UpdateDoctorResult.Error
+    {
+        record Success(Doctor doctor) implements UpdateDoctorResult {}
+        record DoctorNotFound(String doctorId) implements UpdateDoctorResult {}
+        record Error(String errorMessage) implements UpdateDoctorResult {}
+    }
 }

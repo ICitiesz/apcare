@@ -5,22 +5,34 @@
 package com.islandstudio.apcare.presentation.view.patient;
 
 import com.islandstudio.apcare.constant.PaymentStatus;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.entity.domain.Payment;
 import com.islandstudio.apcare.entity.domain.User;
-import java.util.List;
-import javax.swing.JOptionPane;
-import javax.swing.ListSelectionModel;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
+import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  *
  * @author ganho
  */
-public class PatientPayment extends javax.swing.JPanel {
+public class PatientPayment extends javax.swing.JPanel implements ComponentConfiguration {
     private String columnName[] = {"Payment ID", "Date", "Fee (Consult/Lab/Med)", "Insured", "Total Amount", "Status"};
-    private DefaultTableModel model = new DefaultTableModel();
+    private DefaultTableModel model = new DefaultTableModel(columnName,0){
+        @Override
+        public boolean isCellEditable(int row, int column){
+            return false;
+        }
+    };
 
     /**
      * Creates new form PatientPayment
@@ -33,29 +45,90 @@ public class PatientPayment extends javax.swing.JPanel {
         jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         initEvents();
+        configureCustomComponent();
     }
     
-    public void loadPayments(){
-        User currentUser = UserContext.getInstance().getCurrentActiveUser();
-        if (currentUser == null) return;
-        
-        List<Payment> paymentList = AppContext.getContext().getPaymentPersistenceHandler().getAll();
-        
-        for (Payment p : paymentList) {
-            if (!p.isDeleted() && p.getPaymentId().equals(currentUser.getUserId())){
-                String feeSummary = String.format("C:RM%.2f | L:RM%.2f | M:RM%.2f",p.getConsultantFee(),p.getLabFee(),p.getMedicalFee());
-           
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+        btnFilter.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        btnFilter.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnFilter.setForeground(ColorPalette.POWDER_SKY);
+
+        btnPay.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        btnPay.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnPay.setForeground(ColorPalette.POWDER_SKY);
+
+        jButton2.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jButton2.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        jButton2.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel1.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+        jLabel2.setFont(FontManager.getGoogleSansSemiBold().deriveFont(18f));
+        jLabel2.setForeground(ColorPalette.POWDER_SKY);
+        jLabel3.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel3.setForeground(ColorPalette.POWDER_SKY);
+        jLabel4.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel4.setForeground(ColorPalette.POWDER_SKY);
+        jLabel5.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel5.setForeground(ColorPalette.POWDER_SKY);
+        jLabel6.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel6.setForeground(ColorPalette.POWDER_SKY);
+        jLabel7.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel7.setForeground(ColorPalette.POWDER_SKY);
+        jLabel8.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel8.setForeground(ColorPalette.POWDER_SKY);
+        jLabel9.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel9.setForeground(ColorPalette.POWDER_SKY);
+        jLabel10.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel10.setForeground(ColorPalette.POWDER_SKY);
+        jLabel11.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel11.setForeground(ColorPalette.POWDER_SKY);
+
+        jcInsurance.setFont(FontManager.getGoogleSansMedium().deriveFont(13f));
+        jcInsurance.setForeground(ColorPalette.POWDER_SKY);
+
+        txtPaymentId.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtPaymentId.setForeground(ColorPalette.POWDER_SKY);
+        txtAppointmentId.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtAppointmentId.setForeground(ColorPalette.POWDER_SKY);
+        txtDoctorId.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtDoctorId.setForeground(ColorPalette.POWDER_SKY);
+        txtConsultantFee.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtConsultantFee.setForeground(ColorPalette.POWDER_SKY);
+        txtLabFee.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtLabFee.setForeground(ColorPalette.POWDER_SKY);
+        txtMedicalFee.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtMedicalFee.setForeground(ColorPalette.POWDER_SKY);
+        txtAmount.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtAmount.setForeground(ColorPalette.POWDER_SKY);
+        txtDiscountAmount.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtDiscountAmount.setForeground(ColorPalette.POWDER_SKY);
+        txtFinalAmount.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        txtFinalAmount.setForeground(ColorPalette.POWDER_SKY);
+
+        addComponentListener(new ComponentAdapter () {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                loadPayments();
+            }
             
-            model.addRow(new Object[]{
-                p.getPaymentId(),
-                p.getDate() != null ? p.getDate().toLocalDate().toString():"",
-                feeSummary,
-                p.getIsInsured(),
-                "RM" + p.getFinalAmount(),
-                p.getPaymentStatus()
-            });
-        }
-        }
+        
+        });
+
+        DefaultComboBoxModel<String> cbsStatusModel = new DefaultComboBoxModel<>();
+
+        cbsStatusModel.addElement("All");
+        cbsStatusModel.addAll(Arrays.stream(PaymentStatus.values()).map(PaymentStatus::toString).toList());
+
+        cbStatus.setModel(cbsStatusModel);
+    }
+    
+    
+    
+    private void loadPayments(){
+        filter();
     }
     
     private void initEvents(){
@@ -66,10 +139,16 @@ public class PatientPayment extends javax.swing.JPanel {
                 String paymentId = (String) model.getValueAt(selectedRow, 0);
                 Payment payment = AppContext.getContext().getPaymentPersistenceHandler().getById(paymentId);
                 
+                
                 if (payment != null) {
                     displayPaymentDetails(payment);
                     btnPay.setEnabled("PENDING".equalsIgnoreCase(payment.getPaymentStatus().name()));
+                    jButton2.setEnabled(payment.getIsInsured());
                 }
+               
+            }else{
+                btnPay.setEnabled(false);
+                jButton2.setEnabled(false);
             }
         }
     });
@@ -78,6 +157,8 @@ public class PatientPayment extends javax.swing.JPanel {
     
     private void displayPaymentDetails(Payment p){
         txtPaymentId.setText(p.getPaymentId());
+        txtAppointmentId.setText(p.getAppointmentId());
+        txtDoctorId.setText(p.getDoctorId());
         txtConsultantFee.setText(String.valueOf(p.getConsultantFee()));
         txtLabFee.setText(String.valueOf(p.getLabFee()));
         txtMedicalFee.setText(String.valueOf(p.getMedicalFee()));
@@ -105,6 +186,47 @@ public class PatientPayment extends javax.swing.JPanel {
                 AppContext.getContext().getPaymentPersistenceHandler().save(payment, true);
                 JOptionPane.showMessageDialog(this, "Payment complete!");
                 loadPayments();
+            }
+        }
+    }
+    
+    private void filter(){
+        String status = (String) cbStatus.getSelectedItem();
+        if (status ==null) status = "All";
+        
+        model.setRowCount(0);
+        
+        User currentUser = UserContext.getInstance().getCurrentActiveUser();
+        if(currentUser == null) return;
+        
+        List<Payment> paymentList = AppContext.getContext().getPaymentPersistenceHandler().getAll();
+        
+        for (Payment p : paymentList){
+            if(!p.isDeleted()){
+                
+                Appointment appointment = AppContext.getContext().getAppointmentPersistenceHandler().getById(p.getAppointmentId());
+                
+                boolean ownPayment = appointment != null && currentUser.getUserId().equals(appointment.getPatientId());
+                
+                if(ownPayment){
+                    String currentStatus = p.getPaymentStatus().name();
+                    boolean matchFilter = "All".equalsIgnoreCase(status) || status.equalsIgnoreCase(currentStatus);
+                    
+                    if (matchFilter){
+                    String feeSummary = String.format("C:RM%.2f | L:RM%.2f | M:RM%.2f",
+                        p.getConsultantFee(), p.getLabFee(), p.getMedicalFee());
+                    
+                    model.addRow(new Object[]{
+                    p.getPaymentId(),
+                    p.getDate() != null ? p.getDate().toLocalDate().toString() : "",
+                    feeSummary,
+                    p.getIsInsured(),
+                    "RM" + p.getFinalAmount(),
+                    p.getPaymentStatus()
+                    });
+                }
+                }
+   
             }
         }
     }
@@ -153,17 +275,22 @@ public class PatientPayment extends javax.swing.JPanel {
         setLayout(new java.awt.BorderLayout());
 
         jSplitPane2.setResizeWeight(0.5);
+        jSplitPane2.setOpaque(false);
 
+        jPanel1.setOpaque(false);
         jPanel1.setLayout(new java.awt.BorderLayout());
 
+        jPanel2.setOpaque(false);
         jPanel2.setPreferredSize(new java.awt.Dimension(443, 45));
 
         jLabel1.setText("Status: ");
 
-        cbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PENDING", "PAID", "ALL", " " }));
-        cbStatus.addActionListener(this::cbStatusActionPerformed);
+        cbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PENDING", "PAID", "PENDING_BY_INSURANCE", "ALL", " " }));
 
+        btnFilter.setBackground(new java.awt.Color(0, 85, 165));
+        btnFilter.setForeground(new java.awt.Color(176, 224, 230));
         btnFilter.setText("Filter");
+        btnFilter.addActionListener(this::btnFilterActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -174,7 +301,7 @@ public class PatientPayment extends javax.swing.JPanel {
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
                 .addComponent(cbStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 167, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnFilter)
                 .addGap(33, 33, 33))
         );
@@ -208,6 +335,7 @@ public class PatientPayment extends javax.swing.JPanel {
 
         jSplitPane2.setLeftComponent(jPanel1);
 
+        jPanel4.setOpaque(false);
         jPanel4.setLayout(new java.awt.GridBagLayout());
 
         jLabel2.setFont(new java.awt.Font("Microsoft YaHei UI", 1, 14)); // NOI18N
@@ -381,6 +509,8 @@ public class PatientPayment extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         jPanel4.add(txtFinalAmount, gridBagConstraints);
 
+        btnPay.setBackground(new java.awt.Color(0, 85, 165));
+        btnPay.setForeground(new java.awt.Color(176, 224, 230));
         btnPay.setText("Pay");
         btnPay.addActionListener(this::btnPayActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -389,6 +519,8 @@ public class PatientPayment extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         jPanel4.add(btnPay, gridBagConstraints);
 
+        jButton2.setBackground(new java.awt.Color(0, 85, 165));
+        jButton2.setForeground(new java.awt.Color(176, 224, 230));
         jButton2.setText("Apply Insurance");
         jButton2.addActionListener(this::jButton2ActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -402,17 +534,28 @@ public class PatientPayment extends javax.swing.JPanel {
         add(jSplitPane2, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void cbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbStatusActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cbStatusActionPerformed
-
     private void btnPayActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPayActionPerformed
         handlePayment();
     }//GEN-LAST:event_btnPayActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        JOptionPane.showMessageDialog(this, "We will contact with your insurance company, please wait 3-4 working days...");
+     
+        int selectedRow = jTable1.getSelectedRow();
+        if (selectedRow == -1)return;
+            JOptionPane.showMessageDialog(this, "We will contact with your insurance company, please wait 3-4 working days...");  
+            
+            String paymentId = (String) model.getValueAt(selectedRow, 0);
+            Payment payment = AppContext.getContext().getPaymentPersistenceHandler().getById(paymentId);
+            payment.setPaymentStatus(PaymentStatus.PENDING_BY_INSURANCE);
+            AppContext.getContext().getPaymentPersistenceHandler().save(payment, true);
+            
+            
+            loadPayments();
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    private void btnFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFilterActionPerformed
+        filter();
+    }//GEN-LAST:event_btnFilterActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

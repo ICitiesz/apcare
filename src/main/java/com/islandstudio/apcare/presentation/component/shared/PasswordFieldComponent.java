@@ -1,6 +1,5 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
-import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 import com.islandstudio.apcare.utils.DataUtil;
@@ -28,8 +27,6 @@ public class PasswordFieldComponent extends ValidatableFieldComponent<String> im
 
     public PasswordFieldComponent(int width, int height) {
         this.passwordField = createPasswordField("Password", width, height);
-
-        passwordField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
 
         AbstractDocument abstractDocument = (AbstractDocument) passwordField.getDocument();
 
@@ -64,8 +61,6 @@ public class PasswordFieldComponent extends ValidatableFieldComponent<String> im
                 }
             }
         });
-
-        passwordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true");
 
         passwordField.getDocument().addDocumentListener(new DocumentListener() {
             @Override

@@ -18,6 +18,7 @@ import com.islandstudio.apcare.entity.domain.Patient;
 import com.islandstudio.apcare.entity.domain.User;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+import com.islandstudio.apcare.presentation.component.admin.RoleComboBoxFieldComponent;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
 import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
 import com.islandstudio.apcare.result.UserResult;
@@ -68,10 +69,10 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
         userCreationTabHeading.setForeground(ColorPalette.POWDER_SKY);
         userCreationTabDesc.setForeground(ColorPalette.POWDER_SKY);
 
-        userInformationPanel.setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        userInformationPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         userInformationPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
-        setBackground(ColorPalette.DARK_NAVY_BLUE);
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
 
         addComponentListener(new ComponentAdapter() {
             @Override
@@ -208,7 +209,7 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
         confirmPasswordFieldComponent = new com.islandstudio.apcare.presentation.component.shared.ConfirmPasswordFieldComponent(400, 40);
         contactNumberFieldComponent = new com.islandstudio.apcare.presentation.component.shared.ContactNumberFieldComponent(400, 40, true);
         emailFieldComponent = new com.islandstudio.apcare.presentation.component.shared.EmailFieldComponent(400, 40);
-        roleComboBoxFieldComponent = new com.islandstudio.apcare.presentation.component.shared.RoleComboBoxFieldComponent(400, 40);
+        roleComboBoxFieldComponent = new RoleComboBoxFieldComponent(400, 40);
         jPanel1 = new javax.swing.JPanel();
         isActiveCheckbox = new javax.swing.JCheckBox();
         filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 15), new java.awt.Dimension(0, 15), new java.awt.Dimension(32767, 15));
@@ -377,7 +378,7 @@ public class UserCreationView extends javax.swing.JPanel implements ComponentCon
     private com.islandstudio.apcare.presentation.component.shared.NationalIdFieldComponent nationalIdFieldComponent;
     private javax.swing.JPanel navSectionDisplayPanel;
     private com.islandstudio.apcare.presentation.component.shared.PasswordFieldComponent passwordFieldComponent;
-    private com.islandstudio.apcare.presentation.component.shared.RoleComboBoxFieldComponent roleComboBoxFieldComponent;
+    private RoleComboBoxFieldComponent roleComboBoxFieldComponent;
     private javax.swing.JLabel userCreationTabDesc;
     private javax.swing.JLabel userCreationTabHeading;
     private javax.swing.JPanel userCreationTabTitlePanel;

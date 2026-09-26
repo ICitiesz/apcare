@@ -255,7 +255,7 @@ public class UserDetailView extends javax.swing.JPanel implements ComponentConfi
         userDetailTabHeading.setText("User Detail");
 
         userDetailTabDesc.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        userDetailTabDesc.setText("Manage user details");
+        userDetailTabDesc.setText("Manage user detail");
 
         javax.swing.GroupLayout userDetailTabTitlePanelLayout = new javax.swing.GroupLayout(userDetailTabTitlePanel);
         userDetailTabTitlePanel.setLayout(userDetailTabTitlePanelLayout);

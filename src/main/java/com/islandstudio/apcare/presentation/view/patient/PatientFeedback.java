@@ -5,23 +5,37 @@
 package com.islandstudio.apcare.presentation.view.patient;
 
 import com.islandstudio.apcare.constant.PaymentStatus;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
+import com.islandstudio.apcare.entity.domain.Appointment;
 import com.islandstudio.apcare.entity.domain.Payment;
 import com.islandstudio.apcare.entity.domain.User;
-import java.awt.HeadlessException;
-import java.util.List;
-import javax.swing.table.DefaultTableModel;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.List;
 
 /**
  *
  * @author ganho
  */
-public class PatientFeedback extends javax.swing.JPanel {
-
-    private DefaultTableModel model = new DefaultTableModel();
-    private String columnName[] = {"Payment ID", "Appointment ID", "Date", "Amount ($)", "Status"};
+public class PatientFeedback extends javax.swing.JPanel implements ComponentConfiguration {
+    private String columnName[] = {"Payment ID", "Appointment ID", "Date", "Amount (RM)", "Status"};
+    private DefaultTableModel model = new DefaultTableModel(columnName,0){
+        @Override
+        public boolean isCellEditable(int row, int column){
+            return false;
+        }
+    };
+    
     
     /**
      * Creates new form PatientFeedback
@@ -29,17 +43,58 @@ public class PatientFeedback extends javax.swing.JPanel {
     public PatientFeedback() {
         initComponents();
         
-        model.setColumnIdentifiers(columnName);
         jTable1.setModel(model);
         jTable1.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         btnSubmit.setEnabled(false);
+        ((JSpinner.DefaultEditor) spnRate.getEditor()).getTextField().setEditable(false);
         
-        initEvents();
-        
-        loadPaidPayments();
-        
+                txtComment.addKeyListener(new KeyAdapter(){
+            @Override
+            public void keyTyped(KeyEvent e){
+                if(e.getKeyChar()==','){
+                    e.consume();
+                }
+            }
+        });
+        initEvents();        
+        configureCustomComponent(); 
     }
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        btnClear.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnClear.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        btnClear.setForeground(ColorPalette.POWDER_SKY);
+        btnSubmit.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnSubmit.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel1.setFont(FontManager.getGoogleSansSemiBold().deriveFont(18f));
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+        jLabel2.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel2.setForeground(ColorPalette.POWDER_SKY);
+        jLabel3.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel3.setForeground(ColorPalette.POWDER_SKY);
+        jLabel4.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel4.setForeground(ColorPalette.POWDER_SKY);
+        jLabel5.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel5.setForeground(ColorPalette.POWDER_SKY);
+
+        lblSelectedPaymentId.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        lblSelectedPaymentId.setForeground(ColorPalette.POWDER_SKY);
+
+        addComponentListener(new ComponentAdapter () {
+            @Override
+            public void componentShown(ComponentEvent e) {
+                loadPaidPayments();
+            }
+            
+        
+        });
+    }
+    
     
     public void loadPaidPayments(){
         model.setRowCount(0);
@@ -51,7 +106,12 @@ public class PatientFeedback extends javax.swing.JPanel {
         
         for (Payment p : allPayments){
             if(!p.isDeleted() && p.getPaymentStatus() == PaymentStatus.PAID){
-                boolean hasFeedback = AppContext.getContext().
+                
+                Appointment appointment = AppContext.getContext().getAppointmentPersistenceHandler().getById(p.getAppointmentId());
+                boolean ownPayment = appointment != null && currentUser.getUserId().equals(appointment.getPatientId());
+                
+                if (ownPayment){
+                    boolean hasFeedback = AppContext.getContext().
                         getFeedbackPersistenceHandler().
                         getFeedbackByPaymentId(p.getPaymentId()) != null;
                 
@@ -62,8 +122,10 @@ public class PatientFeedback extends javax.swing.JPanel {
                     p.getDate() !=null ? p.getDate().toLocalDate().toString() : "",
                         "$" + p.getFinalAmount(),
                         p.getPaymentStatus().name()
-                });
+                        });
+                    }
                 }
+                
             }
         }
     }
@@ -85,6 +147,7 @@ public class PatientFeedback extends javax.swing.JPanel {
     }
     
     private void clear(){
+        jTable1.clearSelection();
         lblSelectedPaymentId.setText("None selected");
         spnRate.setValue(1);
         txtComment.setText("");
@@ -112,6 +175,7 @@ public class PatientFeedback extends javax.swing.JPanel {
         txtComment = new javax.swing.JTextArea();
         btnSubmit = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
 
@@ -121,6 +185,7 @@ public class PatientFeedback extends javax.swing.JPanel {
         jLabel1.setText("Patient Feedback & Rating Service");
         add(jLabel1, java.awt.BorderLayout.PAGE_START);
 
+        jPanel1.setOpaque(false);
         jPanel1.setPreferredSize(new java.awt.Dimension(828, 200));
         java.awt.GridBagLayout jPanel1Layout = new java.awt.GridBagLayout();
         jPanel1Layout.columnWidths = new int[] {0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0, 5, 0};
@@ -171,7 +236,9 @@ public class PatientFeedback extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
         jPanel1.add(jLabel4, gridBagConstraints);
 
+        txtComment.setBackground(new java.awt.Color(204, 204, 204));
         txtComment.setColumns(20);
+        txtComment.setForeground(new java.awt.Color(0, 0, 0));
         txtComment.setRows(5);
         jScrollPane2.setViewportView(txtComment);
 
@@ -184,6 +251,8 @@ public class PatientFeedback extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(2, 4, 2, 4);
         jPanel1.add(jScrollPane2, gridBagConstraints);
 
+        btnSubmit.setBackground(new java.awt.Color(0, 85, 165));
+        btnSubmit.setForeground(new java.awt.Color(176, 224, 230));
         btnSubmit.setText("Submit");
         btnSubmit.addActionListener(this::btnSubmitActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -193,6 +262,8 @@ public class PatientFeedback extends javax.swing.JPanel {
         gridBagConstraints.insets = new java.awt.Insets(5, 200, 5, 5);
         jPanel1.add(btnSubmit, gridBagConstraints);
 
+        btnClear.setBackground(new java.awt.Color(0, 85, 165));
+        btnClear.setForeground(new java.awt.Color(176, 224, 230));
         btnClear.setText("Clear");
         btnClear.addActionListener(this::btnClearActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -200,6 +271,12 @@ public class PatientFeedback extends javax.swing.JPanel {
         gridBagConstraints.gridy = 2;
         gridBagConstraints.insets = new java.awt.Insets(5, 200, 5, 5);
         jPanel1.add(btnClear, gridBagConstraints);
+
+        jLabel5.setText("Do not insert  ' , ' in the comment");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 14;
+        gridBagConstraints.gridy = 6;
+        jPanel1.add(jLabel5, gridBagConstraints);
 
         add(jPanel1, java.awt.BorderLayout.PAGE_END);
 
@@ -253,6 +330,7 @@ public class PatientFeedback extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;

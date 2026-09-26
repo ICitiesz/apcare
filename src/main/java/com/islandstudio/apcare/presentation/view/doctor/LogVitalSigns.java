@@ -67,7 +67,7 @@ public class LogVitalSigns extends javax.swing.JPanel
             AppContext.getContext().getAppointmentPersistenceHandler().getAll().stream()
                     .filter(appointment -> doctor.getDoctorId().equals(appointment.getDoctorId()))
                     .filter(appointment -> appointment.getStatus() == AppointmentStatus.APPROVED
-                            || appointment.getStatus() == AppointmentStatus.COMPLETE)
+                            || appointment.getStatus() == AppointmentStatus.COMPLETED)
                     .forEach(appointment -> model.addRow(new Object[]{appointment.getAppointmentId(), appointment.getDate(), appointment.getStatus(), appointment.getPatientId()}));
         }
         catch (Exception exception)
@@ -131,7 +131,7 @@ public class LogVitalSigns extends javax.swing.JPanel
     private boolean markAppointmentComplete(String appointmentId)
     {
         Appointment appointment = AppContext.getContext().getAppointmentPersistenceHandler()
-                .updateAppointmentStatus(appointmentId, AppointmentStatus.COMPLETE);
+                .updateAppointmentStatus(appointmentId, AppointmentStatus.COMPLETED);
 
         return appointment != null;
     }
@@ -185,7 +185,7 @@ public class LogVitalSigns extends javax.swing.JPanel
         JOptionPane.showMessageDialog(this, "Medical record " + record.getRecordId() + (isUpdate ? " updated" : " saved") + " successfully.");
         if (!appointmentCompleted)
         {
-            JOptionPane.showMessageDialog(this, "The record was saved, but the appointment status could not be changed to COMPLETE.", "Appointment Status", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "The record was saved, but the appointment status could not be changed to COMPLETED.", "Appointment Status", JOptionPane.WARNING_MESSAGE);
         }
         clearRecordForm();
         loadAppointments();

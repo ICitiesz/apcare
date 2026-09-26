@@ -25,8 +25,6 @@ public class ContactNumberFieldComponent extends ValidatableFieldComponent<Strin
     public ContactNumberFieldComponent(int width, int height, boolean isRequired) {
         this.contactNumberField = createTextField("Contact No. (Phone)", width, height);
 
-        contactNumberField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
-
         AbstractDocument abstractDocument = (AbstractDocument) contactNumberField.getDocument();
 
         abstractDocument.setDocumentFilter(new DocumentFilter() {

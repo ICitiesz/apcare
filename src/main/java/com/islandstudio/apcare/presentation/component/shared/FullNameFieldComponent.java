@@ -27,7 +27,6 @@ public class FullNameFieldComponent extends ValidatableFieldComponent<String> im
                 validateNotEmpty();
             }
         });
-        fullNameField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
 
         fullNameField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
