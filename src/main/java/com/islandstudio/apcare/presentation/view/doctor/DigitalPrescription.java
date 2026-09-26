@@ -1,27 +1,26 @@
 package com.islandstudio.apcare.presentation.view.doctor;
 
+import com.islandstudio.apcare.constant.io.PersistenceFile;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
-import com.islandstudio.apcare.constant.io.PersistenceFile;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.entity.domain.Prescription;
-import com.islandstudio.apcare.entity.domain.PrescriptionDetail;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.domain.*;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.awt.event.ComponentAdapter;
-import java.awt.event.ComponentEvent;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.swing.JOptionPane;
-import javax.swing.ListSelectionModel;
-import javax.swing.table.DefaultTableModel;
 
-public class DigitalPrescription extends javax.swing.JPanel
+public class DigitalPrescription extends javax.swing.JPanel implements ComponentConfiguration
 {
     private String selectedRecordId;
     private String selectedPatientId;
@@ -40,6 +39,36 @@ public class DigitalPrescription extends javax.swing.JPanel
             }
         });
         refreshPanelData();
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        titleLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(28f));
+        titleLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        medicalRecordSectionLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(17f));
+        medicalRecordSectionLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        medicineSectionLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(17f));
+        medicineSectionLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        selectedMedicineSectionLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(17f));
+        selectedMedicineSectionLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        selectButton.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        selectButton.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        selectButton.setForeground(ColorPalette.POWDER_SKY);
+
+        deleteButton.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        deleteButton.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        deleteButton.setForeground(ColorPalette.POWDER_SKY);
+
+        saveButton.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        saveButton.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        saveButton.setForeground(ColorPalette.POWDER_SKY);
     }
 
     private void refreshPanelData()
@@ -380,6 +409,7 @@ public class DigitalPrescription extends javax.swing.JPanel
         saveButton = new javax.swing.JButton();
 
         titleLabel.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        titleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLabel.setText("Digital Prescription");
 
         medicalRecordSectionLabel.setFont(new java.awt.Font("Segoe UI", 1, 17)); // NOI18N
@@ -482,8 +512,8 @@ public class DigitalPrescription extends javax.swing.JPanel
                 .addGap(30, 30, 30))
             .addGroup(layout.createSequentialGroup()
                 .addGap(322, 322, 322)
-                .addComponent(titleLabel)
-                .addContainerGap(316, Short.MAX_VALUE))
+                .addComponent(titleLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(316, 316, 316))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
