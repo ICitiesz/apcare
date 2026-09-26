@@ -12,6 +12,7 @@ import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.table.DefaultTableModel;
 import java.time.LocalDate;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -146,18 +147,28 @@ public class SatisticsView extends javax.swing.JPanel implements ComponentConfig
     }// </editor-fold>//GEN-END:initComponents
 
     private void calculateBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_calculateBtnActionPerformed
-        satisticsTable.setRowCount(0);
-        feedbackTable.setRowCount(0);
-        
-        int year = Integer.parseInt(yearTf.getText());
-        satisticsTable.addRow(MedicalManager.HCACPSDataRow(year));
-        satisticsTable.addRow(MedicalManager.NetCollectionDataRow(year));
-        
-        int count = 1;
-        for(Feedback f : MedicalManager.getAllFeedbacks(year)){
-            String feedback[] = {String.valueOf(count) + '.',f.getComment().replace('|', ',')};
-            feedbackTable.addRow(feedback);
-            count += 1;
+        try{
+            int year = Integer.parseInt(yearTf.getText());
+            satisticsTable.setRowCount(0);
+            feedbackTable.setRowCount(0);
+            satisticsTable.addRow(MedicalManager.HCACPSDataRow(year));
+            satisticsTable.addRow(MedicalManager.NetCollectionDataRow(year));
+
+            int count = 1;
+            for(Feedback f : MedicalManager.getAllFeedbacks(year)){
+                String feedback[] = {String.valueOf(count) + '.',f.getComment().replace('|', ',')};
+                feedbackTable.addRow(feedback);
+                count += 1;
+            }
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(null, 
+                    "Invalid information! ", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(Exception e){
+            JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_calculateBtnActionPerformed
 

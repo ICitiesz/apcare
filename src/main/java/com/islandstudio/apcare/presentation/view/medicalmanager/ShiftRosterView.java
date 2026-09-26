@@ -68,6 +68,7 @@ public class ShiftRosterView extends javax.swing.JPanel implements ComponentConf
         } 
         initComponents();
         yearTf.setText(Integer.toString(LocalDate.now().getYear()));
+        refreshDayComboBox();
         configureCustomComponent();
     }
 
@@ -457,18 +458,11 @@ public class ShiftRosterView extends javax.swing.JPanel implements ComponentConf
                                 name,
                             "Info",
                             JOptionPane.INFORMATION_MESSAGE);
-                    yearTf.setText("");
                 }
             }
-            // No text field to retrieve (originally purpose for NullPointerException)
-        }catch(NullPointerException e){
-            JOptionPane.showMessageDialog(null, "Invalid information! ",
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE);
-            //When a string is converted to num 
         }catch(NumberFormatException e){
             JOptionPane.showMessageDialog(null, 
-                    "Strings are entered! ", 
+                    "Invalid information! ", 
                     "Error", 
                     JOptionPane.ERROR_MESSAGE);
         }catch(DataRedundantException e){
@@ -485,6 +479,8 @@ public class ShiftRosterView extends javax.swing.JPanel implements ComponentConf
             JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
+        }finally{
+            yearTf.setText("");
         }
     }//GEN-LAST:event_createBtnActionPerformed
 
@@ -527,18 +523,11 @@ public class ShiftRosterView extends javax.swing.JPanel implements ComponentConf
                                 name,
                             "Info",
                             JOptionPane.INFORMATION_MESSAGE);
-                    yearTf.setText("");
                 }
             }
-            // No text field to retrieve (originally purpose for NullPointerException)
-        }catch(NullPointerException e){
-            JOptionPane.showMessageDialog(null, "Invalid information! ",
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE);
-            //When a string is converted to num 
         }catch(NumberFormatException e){
             JOptionPane.showMessageDialog(null, 
-                    "Strings are entered! ", 
+                    "Invalid information! ", 
                     "Error", 
                     JOptionPane.ERROR_MESSAGE);
         }catch(DataRedundantException e){
@@ -555,6 +544,8 @@ public class ShiftRosterView extends javax.swing.JPanel implements ComponentConf
             JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
+        }finally{
+            yearTf.setText("");
         }
     }//GEN-LAST:event_updateBtnActionPerformed
 

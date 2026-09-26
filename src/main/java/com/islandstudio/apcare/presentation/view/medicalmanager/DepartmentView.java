@@ -354,8 +354,6 @@ public class DepartmentView extends javax.swing.JPanel implements ComponentConfi
                             department.getDepartmentDescription(),
                         "Info",
                         JOptionPane.INFORMATION_MESSAGE);
-                nameTf.setText("");
-                descriptionTf.setText("");
             }
             
             // No text field to retrieve (originally purpose for NullPointerException)
@@ -377,6 +375,9 @@ public class DepartmentView extends javax.swing.JPanel implements ComponentConfi
             JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
+        }finally{
+            nameTf.setText("");
+            descriptionTf.setText("");
         }
     }//GEN-LAST:event_updateBtnActionPerformed
 
@@ -418,8 +419,6 @@ public class DepartmentView extends javax.swing.JPanel implements ComponentConfi
                                 department.getDepartmentDescription(),
                             "Info",
                             JOptionPane.INFORMATION_MESSAGE);
-                nameTf.setText("");
-                descriptionTf.setText("");
             }
             
             // No text field to retrieve (originally purpose for NullPointerException)
@@ -442,6 +441,9 @@ public class DepartmentView extends javax.swing.JPanel implements ComponentConfi
             JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
                     "Error",
                     JOptionPane.ERROR_MESSAGE);
+        }finally{
+            nameTf.setText("");
+            descriptionTf.setText("");
         }
     }//GEN-LAST:event_createBtnActionPerformed
 
