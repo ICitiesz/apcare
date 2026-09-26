@@ -296,66 +296,75 @@ public class PatientAppointment extends javax.swing.JPanel implements ComponentC
         
     }
     
-    private void reschedueAppointment(){
-        int rowSelected = jTable1.getSelectedRow();
-        if (rowSelected == -1){
-            JOptionPane.showMessageDialog(this, "Please select an appointment to reschedule!");
-            return;
-        }
-        
-        String appointmentId = (String) modelMyAppointment.getValueAt(rowSelected, 0);
-        Appointment appointment = AppContext.getContext().getAppointmentPersistenceHandler().getById(appointmentId);
-        
-        if (appointment == null) return;
-        
-        if (appointment.getStatus() == AppointmentStatus.CANCELLED){
-            JOptionPane.showMessageDialog(this, "This appointment is already cancelled!");
-            return;
-        }
-        
-        String currentDate = appointment.getDate().toLocalDate().toString();
-        String newDate = JOptionPane.showInputDialog(this, "Enter new appointment date (yyyy-mm-dd):", currentDate);
-        
-        if (newDate == null || newDate.trim().isEmpty()){
-            return;
-        }
-        
-        try {
-            LocalDate newLocalDate = LocalDate.parse(newDate.trim());
-            
-            if (newLocalDate.isBefore(LocalDate.now())) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Cannot reschedule an appointment to a past date!",
-                    "Invalid Date",
-                    JOptionPane.WARNING_MESSAGE
-                    );
-                return;
-            }
-            
-            long bookedCount = getBookedCountAsDate(appointment.getDoctorId(), newLocalDate);
-            if(bookedCount >= MAX_DAILY_APPOINTMENTS) {
-                JOptionPane.showMessageDialog(this, "Doctor is FULL on " + newDate + "Please select another date.",
-                        "Doctor FULL",
-                        JOptionPane.WARNING_MESSAGE);
-            }
-            
-            
-            LocalDateTime newLocalDateTime = newLocalDate.atTime(9, 0);
-            appointment.setDate(newLocalDateTime);
-            
-            AppContext.getContext().getAppointmentPersistenceHandler().save(appointment, true);
-            
-            JOptionPane.showMessageDialog(this, "Appointment rescheduled successfully to " + newDate + "!");
-            
-            loadMyAppointment();
-            search();
-        }catch(Exception e){
-            JOptionPane.showMessageDialog(this, "Invalid date format! Please enter as yyyy-mm-dd");
-        }
-        
-        
+    private void reschedueAppointment() {
+    int rowSelected = jTable1.getSelectedRow();
+    if (rowSelected == -1) {
+        JOptionPane.showMessageDialog(this, "Please select an appointment to reschedule!");
+        return;
     }
+
+    String appointmentId = (String) modelMyAppointment.getValueAt(rowSelected, 0);
+    Appointment appointment = AppContext.getContext().getAppointmentPersistenceHandler().getById(appointmentId);
+
+    if (appointment == null) return;
+
+    if (appointment.getStatus() == AppointmentStatus.CANCELLED) {
+        JOptionPane.showMessageDialog(this, "This appointment is already cancelled!", "Warning", JOptionPane.WARNING_MESSAGE);
+        return;
+    }
+
+    String currentDate = appointment.getDate() != null ? appointment.getDate().toLocalDate().toString() : "";
+    String newDate = JOptionPane.showInputDialog(this, "Enter new appointment date (yyyy-mm-dd):", currentDate);
+
+    if (newDate == null || newDate.trim().isEmpty()) {
+        return;
+    }
+
+    LocalDate newLocalDate;
+    try {
+        newLocalDate = LocalDate.parse(newDate.trim());
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(this, "Invalid date format! Please enter as YYYY-MM-DD (e.g. 2026-09-30)");
+        return;
+    }
+
+    if (newLocalDate.isBefore(LocalDate.now())) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Cannot reschedule an appointment to a past date!",
+                "Invalid Date",
+                JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    long bookedCount = getBookedCountAsDate(appointment.getDoctorId(), newLocalDate);
+    if (bookedCount >= MAX_DAILY_APPOINTMENTS) {
+        JOptionPane.showMessageDialog(
+                this, 
+                "Doctor is FULL on " + newDate.trim() + "! Please select another date.",
+                "Doctor FULL",
+                JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    LocalDateTime newLocalDateTime = newLocalDate.atTime(9, 0);
+    appointment.setDate(newLocalDateTime);
+    appointment.setStatus(AppointmentStatus.PENDING_APPROVAL);
+
+    AppContext.getContext().getAppointmentPersistenceHandler().save(appointment, true);
+
+    JOptionPane.showMessageDialog(this, "Appointment rescheduled successfully to " + newDate.trim() + "!");
+
+    loadMyAppointment();
+    
+    if (txtDate.getText() != null && !txtDate.getText().equals("yyyy-mm-dd") && !txtDate.getText().trim().isEmpty()) {
+        try {
+            search();
+        } catch (Exception e) {}
+    }
+}
     
     private void initEvent(){
         jTabbedPane1.addChangeListener(e -> {
