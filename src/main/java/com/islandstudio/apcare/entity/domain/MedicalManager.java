@@ -14,11 +14,6 @@ import java.util.List;
 public class MedicalManager extends User {
     private final String medicalManagerId;
 
-    //Used to call satistics functions
-    public MedicalManager(){
-        this.medicalManagerId = null;
-    }
-
     //Profile
     public MedicalManager(String userId, String fullName, String nationalId, Gender gender, String contactNum, String email, String password, Role role, boolean isActive, boolean isDeleted, String medicalManagerId) {
         super(userId, fullName, nationalId, gender, contactNum, email, password, role, isActive, isDeleted);
