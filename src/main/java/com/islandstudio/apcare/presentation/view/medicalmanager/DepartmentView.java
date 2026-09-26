@@ -1,17 +1,20 @@
 package com.islandstudio.apcare.presentation.view.medicalmanager;
 
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.core.exception.DataRedundantException;
 import com.islandstudio.apcare.entity.domain.Department;
 import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.util.List;
 
-public class DepartmentView extends javax.swing.JPanel {
+public class DepartmentView extends javax.swing.JPanel implements ComponentConfiguration {
     private final DefaultTableModel departmentTable = new DefaultTableModel()
     {
         @Override
@@ -100,6 +103,54 @@ public class DepartmentView extends javax.swing.JPanel {
         initComponents();
         // lambda expression (parameter -> body to execute) 
         descriptionTf.addActionListener(e -> createBtn.doClick());
+
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        jLabel1.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel2.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel2.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel3.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel3.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel4.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel4.setForeground(ColorPalette.POWDER_SKY);
+
+        nameTf.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        nameTf.setForeground(ColorPalette.POWDER_SKY);
+
+        descriptionTf.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        descriptionTf.setForeground(ColorPalette.POWDER_SKY);
+
+        doctorCmb.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        doctorCmb.setForeground(ColorPalette.POWDER_SKY);
+
+        createBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        createBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        createBtn.setForeground(ColorPalette.POWDER_SKY);
+
+        updateBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        updateBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        updateBtn.setForeground(ColorPalette.POWDER_SKY);
+
+        deleteBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        deleteBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        deleteBtn.setForeground(ColorPalette.POWDER_SKY);
+
+        assignBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        assignBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        assignBtn.setForeground(ColorPalette.POWDER_SKY);
+
+        unassignBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        unassignBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        unassignBtn.setForeground(ColorPalette.POWDER_SKY);
     }
 
     /**

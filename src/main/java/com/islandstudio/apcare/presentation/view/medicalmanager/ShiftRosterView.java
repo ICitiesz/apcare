@@ -1,20 +1,24 @@
 package com.islandstudio.apcare.presentation.view.medicalmanager;
 
 import com.islandstudio.apcare.constant.Job;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.DefaultComboBoxModel;
 import com.islandstudio.apcare.constant.Month;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
-import com.islandstudio.apcare.core.*;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
+import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.core.exception.DataRedundantException;
 import com.islandstudio.apcare.core.exception.PastDateException;
 import com.islandstudio.apcare.entity.domain.Doctor;
+import com.islandstudio.apcare.entity.domain.MedicalManager;
 import com.islandstudio.apcare.entity.domain.Roster;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.time.LocalDate;
 import java.util.List;
-import javax.swing.JOptionPane;
 
-public class ShiftRosterView extends javax.swing.JPanel{
+public class ShiftRosterView extends javax.swing.JPanel implements ComponentConfiguration {
     
     private final DefaultTableModel rosterTable = new DefaultTableModel(){
         @Override
@@ -64,8 +68,56 @@ public class ShiftRosterView extends javax.swing.JPanel{
         } 
         initComponents();
         yearTf.setText(Integer.toString(LocalDate.now().getYear()));
-    }    
-    
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        jLabel1.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel2.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel2.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel3.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel3.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel4.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel4.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel5.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel5.setForeground(ColorPalette.POWDER_SKY);
+
+        yearTf.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        yearTf.setForeground(ColorPalette.POWDER_SKY);
+
+        monthCmb.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        monthCmb.setForeground(ColorPalette.POWDER_SKY);
+
+        dayCmb.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        dayCmb.setForeground(ColorPalette.POWDER_SKY);
+
+        jobCmb.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jobCmb.setForeground(ColorPalette.POWDER_SKY);
+
+        doctorCmb.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        doctorCmb.setForeground(ColorPalette.POWDER_SKY);
+
+        createBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        createBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        createBtn.setForeground(ColorPalette.POWDER_SKY);
+
+        updateBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        updateBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        updateBtn.setForeground(ColorPalette.POWDER_SKY);
+
+        deleteRoster.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        deleteRoster.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        deleteRoster.setForeground(ColorPalette.POWDER_SKY);
+    }
+
     private List<Doctor> getDoctors(){
         return AppContext.
                 getContext().

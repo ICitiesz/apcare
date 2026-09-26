@@ -4,20 +4,20 @@
  */
 package com.islandstudio.apcare.presentation.view.medicalmanager;
 
-import com.islandstudio.apcare.core.AppContext;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.entity.domain.Feedback;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
-import com.islandstudio.apcare.entity.domain.Patient;
-import com.islandstudio.apcare.entity.domain.Payment;
-import java.time.LocalDate;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
 import javax.swing.table.DefaultTableModel;
-import java.util.List;
+import java.time.LocalDate;
 
 /**
  *
  * @author USER
  */
-public class SatisticsView extends javax.swing.JPanel {
+public class SatisticsView extends javax.swing.JPanel implements ComponentConfiguration {
     private final DefaultTableModel satisticsTable = new DefaultTableModel()
     {
         @Override
@@ -45,6 +45,22 @@ public class SatisticsView extends javax.swing.JPanel {
         initComponents();
         yearTf.setText(String.valueOf(LocalDate.now().getYear()));
         calculateBtn.doClick();
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        jLabel1.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+
+        yearTf.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        yearTf.setForeground(ColorPalette.POWDER_SKY);
+
+        calculateBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        calculateBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        calculateBtn.setForeground(ColorPalette.POWDER_SKY);
     }
 
     /**
