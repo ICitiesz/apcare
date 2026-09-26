@@ -1,8 +1,9 @@
-package com.islandstudio.apcare.presentation.component.shared;
+package com.islandstudio.apcare.presentation.component.admin;
 
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
+import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
 
 import javax.swing.*;
 import java.awt.event.FocusAdapter;

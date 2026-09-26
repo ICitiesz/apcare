@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.entity.domain;
 
-import com.islandstudio.apcare.persistence.SoftDeletable;
+import com.islandstudio.apcare.entity.SoftDeletable;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license

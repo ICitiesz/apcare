@@ -6,10 +6,10 @@ import com.islandstudio.apcare.core.exception.DataRedundantException;
 import com.islandstudio.apcare.entity.domain.Department;
 import com.islandstudio.apcare.entity.domain.Doctor;
 import com.islandstudio.apcare.entity.domain.MedicalManager;
-import java.util.List;
-import javax.swing.DefaultComboBoxModel;
-import javax.swing.JOptionPane;
+
+import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.util.List;
 
 public class DepartmentView extends javax.swing.JPanel {
     private final DefaultTableModel departmentTable = new DefaultTableModel()
@@ -74,7 +74,7 @@ public class DepartmentView extends javax.swing.JPanel {
                 getDoctorsByDepartmentId(getDepartments().get(row).getDepartmentId());  
         
         for(Doctor d : doctors){
-            String value[] = {d.getFullName(),d.getSpecialization()};
+            String value[] = {d.getFullName(),d.getSpecialization().toString()};
             doctorTable.addRow(value);
         }
     }

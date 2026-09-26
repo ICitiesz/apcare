@@ -7,6 +7,7 @@ package com.islandstudio.apcare.presentation.view.shared;
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.islandstudio.apcare.constant.Gender;
+import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
@@ -48,8 +49,8 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
 
     public UserProfileView(MainPanel mainPanel) {
         this.mainPanel = mainPanel;
-        this.patientInformationComponent = new PatientInformationComponent(mainPanel);
-        this.doctorInformationComponent = new DoctorInformationComponent(mainPanel);
+        this.patientInformationComponent = new PatientInformationComponent(mainPanel, null);
+        this.doctorInformationComponent = new DoctorInformationComponent(mainPanel, null);
 
         initComponents();
         configureCustomComponent();
@@ -84,6 +85,15 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
             @Override
             public void componentShown(ComponentEvent e) {
                 configureUserDetailDisplay();
+
+                if (UserContext.getInstance().getCurrentActiveUser().getRole() == Role.DOCTOR) {
+                    doctorInformationComponent.loadDoctorInformation();
+                }
+
+                if (UserContext.getInstance().getCurrentActiveUser().getRole() == Role.PATIENT) {
+                    patientInformationComponent.getInsuranceCompanyComboBoxFieldComponent().loadInsuranceCompanyOption();
+                    patientInformationComponent.loadPatientInformation();
+                }
             }
         });
 
@@ -199,8 +209,6 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
             case ADMIN -> {
                 if (Arrays.stream(userDetailContentPane.getComponents()).anyMatch(component -> component == doctorInformationComponent)) return;
 
-                userDetailContentPane.add(doctorInformationComponent);
-                //userDetailContentPane.add(patientInformationComponent);
                 userDetailContentPane.add(filler);
             }
 
@@ -332,7 +340,7 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
         userDetailContentPane.setPreferredSize(new java.awt.Dimension(1000, 486));
         userDetailContentPane.setLayout(new javax.swing.BoxLayout(userDetailContentPane, javax.swing.BoxLayout.PAGE_AXIS));
 
-        generalDetailPanel.setMaximumSize(new java.awt.Dimension(950, 32767));
+        generalDetailPanel.setMaximumSize(new java.awt.Dimension(950, 254));
 
         generalInfoLabel.setText("General Information");
 
@@ -387,7 +395,7 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
         userDetailContentPane.add(generalDetailPanel);
         userDetailContentPane.add(filler3);
 
-        newPasswordPanel.setMaximumSize(new java.awt.Dimension(950, 32767));
+        newPasswordPanel.setMaximumSize(new java.awt.Dimension(950, 200));
         newPasswordPanel.setPreferredSize(new java.awt.Dimension(684, 200));
 
         newPasswordLabel.setText("New Password");
@@ -427,7 +435,7 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
                     .addComponent(confirmPasswordFieldComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(updatePassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(47, Short.MAX_VALUE))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
 
         userDetailContentPane.add(newPasswordPanel);

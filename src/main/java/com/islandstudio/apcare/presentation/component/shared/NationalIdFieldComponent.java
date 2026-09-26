@@ -23,8 +23,6 @@ public class NationalIdFieldComponent extends ValidatableFieldComponent<String> 
     public NationalIdFieldComponent(int width, int height) {
         this.nationalIdField = createTextField("National ID (IC)", width, height);
 
-        nationalIdField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
-
         AbstractDocument abstractDocument = (AbstractDocument) nationalIdField.getDocument();
 
         abstractDocument.setDocumentFilter(new DocumentFilter() {

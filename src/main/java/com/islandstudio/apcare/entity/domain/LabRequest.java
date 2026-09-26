@@ -4,9 +4,8 @@
  */
 package com.islandstudio.apcare.entity.domain;
 
-import com.islandstudio.apcare.persistence.SoftDeletable;
+import com.islandstudio.apcare.entity.SoftDeletable;
 import java.time.LocalDate;
-import java.time.LocalTime;
 
 /**
  * JJ
@@ -18,8 +17,6 @@ public class LabRequest implements SoftDeletable
     private String priority;
     private String reason;
     private String requestStatus;
-    private LocalTime startTime;
-    private LocalTime endTime;
 
     /* Foreign keys */
     private final String patientId;
@@ -30,17 +27,14 @@ public class LabRequest implements SoftDeletable
     private boolean isDeleted;
 
     public LabRequest(String requestId, LocalDate requestDate, String priority, String reason,
-                      String requestStatus, LocalTime startTime, LocalTime endTime,
-                      String patientId, String doctorId, String testTypeId, String recordId,
-                      String roomId) 
+                      String requestStatus, String patientId, String doctorId,
+                      String testTypeId, String recordId, String roomId)
     {
         this.requestId = requestId;
         this.requestDate = requestDate;
         this.priority = priority;
         this.reason = reason;
         this.requestStatus = requestStatus;
-        this.startTime = startTime;
-        this.endTime = endTime;
         this.patientId = patientId;
         this.doctorId = doctorId;
         this.testTypeId = testTypeId;
@@ -72,16 +66,6 @@ public class LabRequest implements SoftDeletable
     public String getRequestStatus()
     {
         return requestStatus;
-    }
-
-    public LocalTime getStartTime()
-    {
-        return startTime;
-    }
-
-    public LocalTime getEndTime()
-    {
-        return endTime;
     }
 
     public String getPatientId()
@@ -127,16 +111,6 @@ public class LabRequest implements SoftDeletable
     public void setRequestStatus(String requestStatus)
     {
         this.requestStatus = requestStatus;
-    }
-
-    public void setStartTime(LocalTime startTime)
-    {
-        this.startTime = startTime;
-    }
-
-    public void setEndTime(LocalTime endTime)
-    {
-        this.endTime = endTime;
     }
 
     public void setRoomId(String roomId)

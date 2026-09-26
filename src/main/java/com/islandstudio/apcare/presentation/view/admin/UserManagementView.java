@@ -5,7 +5,6 @@
 package com.islandstudio.apcare.presentation.view.admin;
 
 import com.formdev.flatlaf.FlatClientProperties;
-import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
@@ -61,8 +60,6 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
 
     @Override
     public void configureCustomComponent() {
-        FlatSVGIcon userAddBtnIcon = new FlatSVGIcon("resources/icons/user-add4-outline.svg", 20, 20);
-
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentShown(ComponentEvent e) {
@@ -78,9 +75,8 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         navSectionDisplayPanel.add(navigationSectionComponent);
 
         userSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search User");
-        userSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
+        userSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
         userSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
-        userAddBtn.setIcon(userAddBtnIcon);
         userAddBtn.setForeground(ColorPalette.POWDER_SKY);
         userAddBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         userAddBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
@@ -196,18 +192,19 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         userListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         userListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
+        userListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
-    private void updateUserListTable(String searchQuery) {
+    private void updateUserListTable(String searchCriteria) {
         if (userListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
             defaultTableModel.setRowCount(0);
 
             List<User> allUsers = AppContext.getContext().getUserPersistenceHandler().getAll();
 
-            if (searchQuery != null && !searchQuery.isBlank()) {
+            if (searchCriteria != null && !searchCriteria.isBlank()) {
                 allUsers = allUsers.stream()
-                        .filter(user -> user.getFullName().toLowerCase().contains(searchQuery.toLowerCase()) ||
-                                (user.getEmail() != null && user.getEmail().toLowerCase().contains(searchQuery.toLowerCase())))
+                        .filter(user -> user.getFullName().toLowerCase().contains(searchCriteria.toLowerCase()) ||
+                                (user.getEmail() != null && user.getEmail().toLowerCase().contains(searchCriteria.toLowerCase())))
                         .toList();
             }
 

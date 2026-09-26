@@ -1,7 +1,7 @@
 package com.islandstudio.apcare.entity.domain;
 
 import com.islandstudio.apcare.constant.RoomStatus;
-import com.islandstudio.apcare.persistence.SoftDeletable;
+import com.islandstudio.apcare.entity.SoftDeletable;
 
 import java.util.ArrayList;
 

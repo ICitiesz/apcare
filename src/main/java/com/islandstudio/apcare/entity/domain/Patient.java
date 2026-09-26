@@ -3,7 +3,7 @@ package com.islandstudio.apcare.entity.domain;
 import com.islandstudio.apcare.constant.BloodType;
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
-import com.islandstudio.apcare.persistence.SoftDeletable;
+import com.islandstudio.apcare.entity.SoftDeletable;
 
 public class Patient extends User implements SoftDeletable {
     private final String patientId;

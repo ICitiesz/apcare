@@ -23,7 +23,10 @@ public final class PanelView {
     public static final String INSURANCE_COMPANY_DETAIL_VIEW = "INSURANCE_COMPANY_DETAIL_VIEW";
     public static final String ROOM_DETAIL_VIEW = "ROOM_DETAIL_VIEW";
     public static final String INSURANCE_COMPANY_CREATION_VIEW = "INSURANCE_COMPANY_CREATION_VIEW";
-    public static final String PAYMENT_APPROVAL_VIEW = "PAYMENT_APPROVAL_VIEW";
+    public static final String PAYMENT_MANAGEMENT_VIEW = "PAYMENT_MANAGEMENT_VIEW";
+    public static final String PAYMENT_CREATION_VIEW = "PAYMENT_CREATION_VIEW";
+    public static final String PAYMENT_DETAIL_VIEW = "PAYMENT_DETAIL_VIEW";
+    public static final String MEDICAL_MANAGER_ASSIGNMENT_VIEW = "MEDICAL_MANAGER_ASSIGNMENT_VIEW";
 
     /* Doctor */
     public static final String DOCTOR_EDIT_PROFILE_VIEW = "DOCTOR_EDIT_PROFILE_VIEW";
@@ -42,4 +45,5 @@ public final class PanelView {
     public static final String PATIENT_FEEDBACK_VIEW = "PATIENT_FEEDBACK_VIEW";
     public static final String PATIENT_PAYMENT_VIEW = "PATIENT_PAYMENT_VIEW";
     public static final String PATIENT_HOME_VIEW = "PATIENT_HOMW_VIEW";
+    public static final String PATIENT_MEDICINE_RECORD_VIEW = "PATIENT_MEDICINE_RECORD_VIEW";
 }

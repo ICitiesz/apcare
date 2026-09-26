@@ -12,6 +12,7 @@ import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+import com.islandstudio.apcare.presentation.component.admin.InsuranceCompanyNameFieldComponent;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
 import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
 import com.islandstudio.apcare.result.InsuranceCompanyResult;
@@ -123,19 +124,19 @@ public class InsuranceCompanyCreationView extends javax.swing.JPanel implements 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        userCreationTabTitlePanel = new javax.swing.JPanel();
+        insuranceCreationTabTitlePanel = new javax.swing.JPanel();
         navSectionDisplayPanel = new javax.swing.JPanel();
         insuranceCompanyCreationTabHeading = new javax.swing.JLabel();
         insuranceCompanyCreationTabDesc = new javax.swing.JLabel();
-        userInformationPanelContainer = new javax.swing.JPanel();
+        insuranceCompanyInfoPanelContainer = new javax.swing.JPanel();
         insuranceCompanyInformationPanel = new javax.swing.JPanel();
         emailFieldComponent = new com.islandstudio.apcare.presentation.component.shared.EmailFieldComponent(250, 40);
         jPanel1 = new javax.swing.JPanel();
         addInsuranceCompanyButton = new com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton(mainPanel, ActionCommand.ADD_INSURANCE_COMPANY);
-        insuranceCompanyNameFieldComponent = new com.islandstudio.apcare.presentation.component.shared.InsuranceCompanyNameFieldComponent(250, 40);
+        insuranceCompanyNameFieldComponent = new InsuranceCompanyNameFieldComponent(250, 40);
         companyContactNumberFieldComponent = new com.islandstudio.apcare.presentation.component.shared.CompanyContactNumberFieldComponent(250, 40, true);
 
-        userCreationTabTitlePanel.setOpaque(false);
+        insuranceCreationTabTitlePanel.setOpaque(false);
 
         navSectionDisplayPanel.setOpaque(false);
         navSectionDisplayPanel.setPreferredSize(new java.awt.Dimension(0, 40));
@@ -147,24 +148,24 @@ public class InsuranceCompanyCreationView extends javax.swing.JPanel implements 
         insuranceCompanyCreationTabDesc.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         insuranceCompanyCreationTabDesc.setText("Add new insurance company to the system");
 
-        javax.swing.GroupLayout userCreationTabTitlePanelLayout = new javax.swing.GroupLayout(userCreationTabTitlePanel);
-        userCreationTabTitlePanel.setLayout(userCreationTabTitlePanelLayout);
-        userCreationTabTitlePanelLayout.setHorizontalGroup(
-            userCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(userCreationTabTitlePanelLayout.createSequentialGroup()
+        javax.swing.GroupLayout insuranceCreationTabTitlePanelLayout = new javax.swing.GroupLayout(insuranceCreationTabTitlePanel);
+        insuranceCreationTabTitlePanel.setLayout(insuranceCreationTabTitlePanelLayout);
+        insuranceCreationTabTitlePanelLayout.setHorizontalGroup(
+            insuranceCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(insuranceCreationTabTitlePanelLayout.createSequentialGroup()
                 .addGap(30, 30, 30)
-                .addGroup(userCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(insuranceCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(insuranceCompanyCreationTabDesc)
                     .addComponent(insuranceCompanyCreationTabHeading))
                 .addContainerGap(622, Short.MAX_VALUE))
-            .addGroup(userCreationTabTitlePanelLayout.createSequentialGroup()
+            .addGroup(insuranceCreationTabTitlePanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
-        userCreationTabTitlePanelLayout.setVerticalGroup(
-            userCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(userCreationTabTitlePanelLayout.createSequentialGroup()
+        insuranceCreationTabTitlePanelLayout.setVerticalGroup(
+            insuranceCreationTabTitlePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(insuranceCreationTabTitlePanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(navSectionDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -174,7 +175,7 @@ public class InsuranceCompanyCreationView extends javax.swing.JPanel implements 
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        userInformationPanelContainer.setOpaque(false);
+        insuranceCompanyInfoPanelContainer.setOpaque(false);
 
         insuranceCompanyInformationPanel.setPreferredSize(new java.awt.Dimension(627, 209));
 
@@ -221,18 +222,18 @@ public class InsuranceCompanyCreationView extends javax.swing.JPanel implements 
                 .addGap(25, 25, 25))
         );
 
-        javax.swing.GroupLayout userInformationPanelContainerLayout = new javax.swing.GroupLayout(userInformationPanelContainer);
-        userInformationPanelContainer.setLayout(userInformationPanelContainerLayout);
-        userInformationPanelContainerLayout.setHorizontalGroup(
-            userInformationPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(userInformationPanelContainerLayout.createSequentialGroup()
+        javax.swing.GroupLayout insuranceCompanyInfoPanelContainerLayout = new javax.swing.GroupLayout(insuranceCompanyInfoPanelContainer);
+        insuranceCompanyInfoPanelContainer.setLayout(insuranceCompanyInfoPanelContainerLayout);
+        insuranceCompanyInfoPanelContainerLayout.setHorizontalGroup(
+            insuranceCompanyInfoPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(insuranceCompanyInfoPanelContainerLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
                 .addComponent(insuranceCompanyInformationPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 696, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        userInformationPanelContainerLayout.setVerticalGroup(
-            userInformationPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(userInformationPanelContainerLayout.createSequentialGroup()
+        insuranceCompanyInfoPanelContainerLayout.setVerticalGroup(
+            insuranceCompanyInfoPanelContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(insuranceCompanyInfoPanelContainerLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(insuranceCompanyInformationPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 238, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(299, Short.MAX_VALUE))
@@ -242,18 +243,18 @@ public class InsuranceCompanyCreationView extends javax.swing.JPanel implements 
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(userCreationTabTitlePanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(insuranceCreationTabTitlePanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(userInformationPanelContainer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(insuranceCompanyInfoPanelContainer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(userCreationTabTitlePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(insuranceCreationTabTitlePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(userInformationPanelContainer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(insuranceCompanyInfoPanelContainer, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -265,11 +266,11 @@ public class InsuranceCompanyCreationView extends javax.swing.JPanel implements 
     private com.islandstudio.apcare.presentation.component.shared.EmailFieldComponent emailFieldComponent;
     private javax.swing.JLabel insuranceCompanyCreationTabDesc;
     private javax.swing.JLabel insuranceCompanyCreationTabHeading;
+    private javax.swing.JPanel insuranceCompanyInfoPanelContainer;
     private javax.swing.JPanel insuranceCompanyInformationPanel;
-    private com.islandstudio.apcare.presentation.component.shared.InsuranceCompanyNameFieldComponent insuranceCompanyNameFieldComponent;
+    private InsuranceCompanyNameFieldComponent insuranceCompanyNameFieldComponent;
+    private javax.swing.JPanel insuranceCreationTabTitlePanel;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel navSectionDisplayPanel;
-    private javax.swing.JPanel userCreationTabTitlePanel;
-    private javax.swing.JPanel userInformationPanelContainer;
     // End of variables declaration//GEN-END:variables
 }

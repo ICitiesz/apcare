@@ -132,6 +132,7 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         doctorListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         doctorListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         doctorListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
+        doctorListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updateDoctorListTable(String searchQuery) {
@@ -144,7 +145,7 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
                 allDoctors = allDoctors.stream()
                         .filter(doctor -> doctor.getFullName().toLowerCase().contains(searchQuery.toLowerCase()) ||
                                 (doctor.getEmail() != null && doctor.getEmail().toLowerCase().contains(searchQuery.toLowerCase())) ||
-                                (doctor.getSpecialization() != null && doctor.getSpecialization().toLowerCase().contains(searchQuery.toLowerCase())) ||
+                                (doctor.getSpecialization() != null && doctor.getSpecialization().name().toLowerCase().contains(searchQuery.toLowerCase())) ||
                                 (doctor.getQualification() != null && doctor.getQualification().toLowerCase().contains(searchQuery.toLowerCase())))
                         .toList();
             }

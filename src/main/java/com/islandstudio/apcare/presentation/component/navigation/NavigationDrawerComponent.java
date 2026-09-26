@@ -195,7 +195,7 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
                 );
 
                 navDrawerButtons.add(new NavigationDrawerButton("Medical Managers", "resources/icons/medical-kit-outline.svg")
-                        .onNavContentButtonPressed(ActionCommand.RENDER_MEDICAL_MANAGER_DEPARTMENT_VIEW, (_)
+                        .onNavContentButtonPressed(ActionCommand.RENDER_MEDICAL_MANAGER_MANAGEMENT_VIEW, (_)
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.MEDICAL_MANAGER_MANAGEMENT_VIEW))
                 );
 
@@ -219,9 +219,9 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.ROOM_MANAGEMENT_VIEW))
                 );
 
-                navDrawerButtons.add(new NavigationDrawerButton("Payment Approvals", "resources/icons/bill-list-outline.svg")
-                        .onNavContentButtonPressed(ActionCommand.RENDER_PAYMENT_APPROVAL_VIEW, (_)
-                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PAYMENT_APPROVAL_VIEW))
+                navDrawerButtons.add(new NavigationDrawerButton("Payment", "resources/icons/bill-list-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_PAYMENT_MANAGEMENT_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PAYMENT_MANAGEMENT_VIEW))
                 );
 
             }
@@ -250,6 +250,11 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
             }
 
             case PATIENT -> {
+                navDrawerButtons.add(new NavigationDrawerButton("Home", "resources/icons/home6-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_PATIENT_HOME_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_HOME_VIEW))
+                );
+
                 navDrawerButtons.add(new NavigationDrawerButton("Appointment", "resources/icons/calendar-days-outline.svg")
                         .onNavContentButtonPressed(ActionCommand.RENDER_PATIENT_APPOINTMENT_VIEW, (_)
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_APPOINTMENT_VIEW))
@@ -263,6 +268,11 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
                 navDrawerButtons.add(new NavigationDrawerButton("Payment", "resources/icons/money-wave-outline.svg")
                         .onNavContentButtonPressed(ActionCommand.RENDER_PATIENT_PAYMENT_VIEW, (_)
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_PAYMENT_VIEW))
+                );
+
+                navDrawerButtons.add(new NavigationDrawerButton("Medicine Record", "resources/icons/pill-jar2-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_PATIENT_MEDICINE_RECORD_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.PATIENT_MEDICINE_RECORD_VIEW))
                 );
             }
 

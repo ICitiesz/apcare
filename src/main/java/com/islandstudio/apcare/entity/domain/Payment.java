@@ -6,7 +6,7 @@ package com.islandstudio.apcare.entity.domain;
 
 
 import com.islandstudio.apcare.constant.PaymentStatus;
-import com.islandstudio.apcare.persistence.SoftDeletable;
+import com.islandstudio.apcare.entity.SoftDeletable;
 import java.time.LocalDateTime;
 
 public class Payment implements SoftDeletable {
