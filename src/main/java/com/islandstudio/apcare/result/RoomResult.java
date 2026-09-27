@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.result;
 
-import com.islandstudio.apcare.entity.domain.Room;
+import com.islandstudio.apcare.entity.Room;
 
 public interface RoomResult {
     sealed interface CreateRoomResult {

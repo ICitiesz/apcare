@@ -5,7 +5,7 @@
 package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Department;
+import com.islandstudio.apcare.entity.Department;
 import com.islandstudio.apcare.utils.DataUtil;
 import java.io.File;
 import java.util.List;

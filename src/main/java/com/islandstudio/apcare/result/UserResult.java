@@ -1,7 +1,7 @@
 package com.islandstudio.apcare.result;
 
 import com.islandstudio.apcare.constant.Role;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.User;
 
 public interface UserResult {
     sealed interface CreateUserResult {

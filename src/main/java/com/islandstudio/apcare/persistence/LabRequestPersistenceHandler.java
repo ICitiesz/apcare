@@ -4,7 +4,7 @@
  */
 package com.islandstudio.apcare.persistence;
 
-import com.islandstudio.apcare.entity.domain.LabRequest;
+import com.islandstudio.apcare.entity.LabRequest;
 import com.islandstudio.apcare.result.LabRequestResult;
 import com.islandstudio.apcare.utils.DataUtil;
 

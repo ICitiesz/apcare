@@ -3,7 +3,7 @@ package com.islandstudio.apcare.persistence;
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.User;
 import com.islandstudio.apcare.result.DoctorResult;
 import com.islandstudio.apcare.result.MedicalManagerResult;
 import com.islandstudio.apcare.result.PatientResult;

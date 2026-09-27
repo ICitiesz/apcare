@@ -2,11 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.islandstudio.apcare.entity.domain;
+package com.islandstudio.apcare.entity;
 
 
 import com.islandstudio.apcare.constant.PaymentStatus;
-import com.islandstudio.apcare.entity.SoftDeletable;
+
 import java.time.LocalDateTime;
 
 public class Payment implements SoftDeletable {

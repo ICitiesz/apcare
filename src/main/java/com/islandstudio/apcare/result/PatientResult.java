@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.result;
 
-import com.islandstudio.apcare.entity.domain.Patient;
+import com.islandstudio.apcare.entity.Patient;
 
 public interface PatientResult {
     sealed interface CreatePatientResult {

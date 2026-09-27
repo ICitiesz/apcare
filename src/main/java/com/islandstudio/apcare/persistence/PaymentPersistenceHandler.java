@@ -6,7 +6,7 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.constant.PaymentStatus;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Payment;
+import com.islandstudio.apcare.entity.Payment;
 import com.islandstudio.apcare.result.PaymentResult;
 import com.islandstudio.apcare.utils.DataUtil;
 

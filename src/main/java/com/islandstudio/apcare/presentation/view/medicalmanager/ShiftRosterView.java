@@ -8,9 +8,9 @@ import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.core.exception.DataRedundantException;
 import com.islandstudio.apcare.core.exception.PastDateException;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
-import com.islandstudio.apcare.entity.domain.Roster;
+import com.islandstudio.apcare.entity.Doctor;
+import com.islandstudio.apcare.entity.MedicalManager;
+import com.islandstudio.apcare.entity.Roster;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.*;

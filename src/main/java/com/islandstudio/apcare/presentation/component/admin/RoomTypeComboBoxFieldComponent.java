@@ -2,7 +2,7 @@ package com.islandstudio.apcare.presentation.component.admin;
 
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.TestType;
+import com.islandstudio.apcare.entity.TestType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
 

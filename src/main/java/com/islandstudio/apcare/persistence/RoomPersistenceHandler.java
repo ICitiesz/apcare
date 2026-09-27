@@ -2,7 +2,7 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.constant.RoomStatus;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Room;
+import com.islandstudio.apcare.entity.Room;
 import com.islandstudio.apcare.result.RoomResult;
 import com.islandstudio.apcare.utils.DataUtil;
 

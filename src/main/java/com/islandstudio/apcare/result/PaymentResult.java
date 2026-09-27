@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.result;
 
-import com.islandstudio.apcare.entity.domain.Payment;
+import com.islandstudio.apcare.entity.Payment;
 
 public interface PaymentResult {
     sealed interface CreatePaymentResult {

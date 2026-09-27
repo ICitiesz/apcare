@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.result;
 
-import com.islandstudio.apcare.entity.domain.LabRequest;
+import com.islandstudio.apcare.entity.LabRequest;
 
 public interface LabRequestResult {
     sealed interface UpdateLabRequestResult {
