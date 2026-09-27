@@ -5,8 +5,10 @@
 package com.islandstudio.apcare.presentation.component.auth;
 
 import com.formdev.flatlaf.FlatClientProperties;
-import com.formdev.flatlaf.ui.FlatTextBorder;
-import com.islandstudio.apcare.constant.view.*;
+import com.islandstudio.apcare.constant.view.ActionCommand;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
+import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.MainFrame;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.view.shared.LandingView;
@@ -67,13 +69,8 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
         passwordField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Password");
         passwordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true");
 
-        if (authKeyField.getBorder() instanceof FlatTextBorder flatTextBorder) {
-            flatTextBorder.applyStyleProperty(ArcPalette.ARC_PROPERTY_TEXT, ArcPalette.ARC_12);
-        }
-
-        if (passwordField.getBorder() instanceof FlatTextBorder flatTextBorder) {
-            flatTextBorder.applyStyleProperty(ArcPalette.ARC_PROPERTY_TEXT, ArcPalette.ARC_12);
-        }
+        authKeyField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
+        passwordField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
 
         registerLabel.addMouseListener(new MouseAdapter() {
             @Override
