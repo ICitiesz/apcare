@@ -10,7 +10,7 @@ import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
-import com.islandstudio.apcare.entity.domain.*;
+import com.islandstudio.apcare.entity.*;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;

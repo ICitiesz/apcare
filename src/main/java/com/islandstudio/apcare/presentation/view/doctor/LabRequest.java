@@ -1,26 +1,27 @@
 package com.islandstudio.apcare.presentation.view.doctor;
 
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.entity.domain.Patient;
-import com.islandstudio.apcare.entity.domain.TestType;
-import com.islandstudio.apcare.entity.domain.User;
-import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import javax.swing.JOptionPane;
-import javax.swing.ListSelectionModel;
+import com.islandstudio.apcare.entity.*;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
+import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
-public class LabRequest extends javax.swing.JPanel
+public class LabRequest extends javax.swing.JPanel implements ComponentConfiguration
 {
     private String selectedRecordId;
     private String selectedPatientId;
@@ -67,8 +68,76 @@ public class LabRequest extends javax.swing.JPanel
                 }
             }
         });
+        addComponentListener(new ComponentAdapter()
+        {
+            @Override
+            public void componentShown(ComponentEvent event)
+            {
+                refreshPanelData();
+            }
+        });
+        refreshPanelData();
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        titleLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(28f));
+        titleLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        recordSectionLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(17f));
+        recordSectionLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        detailsSectionLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(17f));
+        detailsSectionLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        patientNameLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        patientNameLabel.setForeground(ColorPalette.POWDER_SKY);
+        recordIdLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        recordIdLabel.setForeground(ColorPalette.POWDER_SKY);
+        diagnosisLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        diagnosisLabel.setForeground(ColorPalette.POWDER_SKY);
+        requestDateLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        requestDateLabel.setForeground(ColorPalette.POWDER_SKY);
+        reasonLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        reasonLabel.setForeground(ColorPalette.POWDER_SKY);
+        priorityLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        priorityLabel.setForeground(ColorPalette.POWDER_SKY);
+        testTypeLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        testTypeLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        patientNameTextField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        patientNameTextField.setForeground(ColorPalette.POWDER_SKY);
+        recordIdTextField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        recordIdTextField.setForeground(ColorPalette.POWDER_SKY);
+        diagnosisTextField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        diagnosisTextField.setForeground(ColorPalette.POWDER_SKY);
+        requestDateChooser.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        requestDateChooser.setForeground(ColorPalette.POWDER_SKY);
+        reasonTextField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        reasonTextField.setForeground(ColorPalette.POWDER_SKY);
+        testTypeComboBox.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        testTypeComboBox.setForeground(ColorPalette.POWDER_SKY);
+        priorityComboBox.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        priorityComboBox.setForeground(ColorPalette.POWDER_SKY);
+
+        selectButton.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        selectButton.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        selectButton.setForeground(ColorPalette.POWDER_SKY);
+
+        requestButton.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        requestButton.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        requestButton.setForeground(ColorPalette.POWDER_SKY);
+    }
+
+    private void refreshPanelData()
+    {
+        medicalRecordTable.clearSelection();
         loadMedicalRecords();
         loadTestTypes();
+        clearRequestForm();
     }
 
     private Doctor getCurrentDoctor()
@@ -92,7 +161,7 @@ public class LabRequest extends javax.swing.JPanel
             return;
         }
 
-        List<com.islandstudio.apcare.entity.domain.LabRequest> requests = AppContext
+        List<com.islandstudio.apcare.entity.LabRequest> requests = AppContext
                 .getContext().getLabRequestPersistenceHandler().getAll();
         AppContext.getContext().getMedicalRecordPersistenceHandler().getAll().stream()
                 .filter(record -> !record.isDeleted())
@@ -134,7 +203,7 @@ public class LabRequest extends javax.swing.JPanel
                 ? availableTestTypes.get(index) : null;
     }
 
-    private com.islandstudio.apcare.entity.domain.LabRequest getPendingRequest(String recordId)
+    private com.islandstudio.apcare.entity.LabRequest getPendingRequest(String recordId)
     {
         return AppContext.getContext().getLabRequestPersistenceHandler().getAll().stream()
                 .filter(request -> !request.isDeleted())
@@ -168,7 +237,7 @@ public class LabRequest extends javax.swing.JPanel
         patientNameTextField.setText(getPatientName(selectedPatientId));
         recordIdTextField.setText(selectedRecordId);
         diagnosisTextField.setText(record.getDiagnosis());
-        com.islandstudio.apcare.entity.domain.LabRequest pendingRequest =
+        com.islandstudio.apcare.entity.LabRequest pendingRequest =
                 getPendingRequest(selectedRecordId);
         if (pendingRequest == null)
         {
@@ -202,7 +271,7 @@ public class LabRequest extends javax.swing.JPanel
     private String getNextRequestId()
     {
         int maximum = AppContext.getContext().getLabRequestPersistenceHandler().getAll()
-                .stream().map(com.islandstudio.apcare.entity.domain.LabRequest::getRequestId)
+                .stream().map(com.islandstudio.apcare.entity.LabRequest::getRequestId)
                 .filter(id -> id != null && id.matches("REQ\\d{5}"))
                 .mapToInt(id -> Integer.parseInt(id.substring(3)))
                 .max().orElse(0);
@@ -267,7 +336,7 @@ public class LabRequest extends javax.swing.JPanel
             return;
         }
 
-        com.islandstudio.apcare.entity.domain.LabRequest previousRequest =
+        com.islandstudio.apcare.entity.LabRequest previousRequest =
                 editingRequestId == null ? null : AppContext.getContext()
                         .getLabRequestPersistenceHandler().getById(editingRequestId);
         if (editingRequestId != null && (previousRequest == null
@@ -295,15 +364,13 @@ public class LabRequest extends javax.swing.JPanel
 
         LocalDate requestDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         boolean isUpdate = previousRequest != null;
-        com.islandstudio.apcare.entity.domain.LabRequest request =
-                new com.islandstudio.apcare.entity.domain.LabRequest(
+        com.islandstudio.apcare.entity.LabRequest request =
+                new com.islandstudio.apcare.entity.LabRequest(
                         isUpdate ? previousRequest.getRequestId() : getNextRequestId(),
                         requestDate,
                         (String) priorityComboBox.getSelectedItem(),
                         reason,
                         "Pending",
-                        isUpdate ? previousRequest.getStartTime() : null,
-                        isUpdate ? previousRequest.getEndTime() : null,
                         selectedPatientId,
                         doctor.getDoctorId(),
                         testType.getTestTypeId(),
@@ -376,6 +443,7 @@ public class LabRequest extends javax.swing.JPanel
         requestButton = new javax.swing.JButton();
 
         titleLabel.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        titleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLabel.setText("Issue Lab Request");
 
         recordSectionLabel.setFont(new java.awt.Font("Segoe UI", 1, 17)); // NOI18N
@@ -450,7 +518,7 @@ public class LabRequest extends javax.swing.JPanel
             .addGroup(layout.createSequentialGroup()
                 .addGap(30, 30, 30)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(recordScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 780, Short.MAX_VALUE)
+                    .addComponent(recordScrollPane)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(patientNameLabel)
@@ -480,9 +548,9 @@ public class LabRequest extends javax.swing.JPanel
                         .addComponent(requestButton, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(30, 30, 30))
             .addGroup(layout.createSequentialGroup()
-                .addGap(278, 278, 278)
-                .addComponent(titleLabel)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(293, 293, 293)
+                .addComponent(titleLabel, javax.swing.GroupLayout.DEFAULT_SIZE, 522, Short.MAX_VALUE)
+                .addGap(315, 315, 315))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

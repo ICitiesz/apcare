@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.core;
 
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.User;
 
 public class UserContext<T extends User> {
     private static UserContext<User> INSTANCE;

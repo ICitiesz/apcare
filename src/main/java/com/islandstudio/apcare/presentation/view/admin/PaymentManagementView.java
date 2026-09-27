@@ -9,7 +9,7 @@ import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Payment;
+import com.islandstudio.apcare.entity.Payment;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
@@ -74,7 +74,9 @@ public class PaymentManagementView extends javax.swing.JPanel implements Compone
         navSectionDisplayPanel.add(navigationSectionComponent);
 
         paymentSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Payment");
-        paymentSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
+        paymentSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
+        paymentSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        paymentSearchField.setForeground(ColorPalette.POWDER_SKY);
         patientPaymentCreateBtn.setForeground(ColorPalette.POWDER_SKY);
         patientPaymentCreateBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         patientPaymentCreateBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
@@ -136,8 +138,10 @@ public class PaymentManagementView extends javax.swing.JPanel implements Compone
         tableHeaderPrefSize.height = 35;
 
         paymentListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        paymentListTable.setForeground(ColorPalette.POWDER_SKY);
         paymentListTable.getTableHeader().setPreferredSize(tableHeaderPrefSize);
         paymentListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        paymentListTable.getTableHeader().setForeground(ColorPalette.POWDER_SKY);
         paymentListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         paymentListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
         paymentListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
@@ -239,7 +243,9 @@ public class PaymentManagementView extends javax.swing.JPanel implements Compone
 
         patientPaymentCreateBtn.setText("Create Payment");
         patientPaymentCreateBtn.setIconTextGap(8);
-        patientPaymentCreateBtn.setMinimumSize(new java.awt.Dimension(80, 20));
+        patientPaymentCreateBtn.setMaximumSize(new java.awt.Dimension(180, 35));
+        patientPaymentCreateBtn.setMinimumSize(new java.awt.Dimension(180, 35));
+        patientPaymentCreateBtn.setPreferredSize(new java.awt.Dimension(180, 35));
 
         javax.swing.GroupLayout searchPaymentPanelLayout = new javax.swing.GroupLayout(searchPaymentPanel);
         searchPaymentPanel.setLayout(searchPaymentPanelLayout);
@@ -310,7 +316,7 @@ public class PaymentManagementView extends javax.swing.JPanel implements Compone
                 .addContainerGap()
                 .addComponent(searchPaymentPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(paymentListScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 522, Short.MAX_VALUE)
+                .addComponent(paymentListScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE)
                 .addGap(15, 15, 15))
         );
 

@@ -6,7 +6,7 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.constant.PaymentStatus;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Payment;
+import com.islandstudio.apcare.entity.Payment;
 import com.islandstudio.apcare.result.PaymentResult;
 import com.islandstudio.apcare.utils.DataUtil;
 
@@ -53,6 +53,21 @@ public final class PaymentPersistenceHandler extends BasePersistenceHandler<Paym
             return new PaymentResult.CreatePaymentResult.Success(payment);
         } catch (Exception e) {
             return new PaymentResult.CreatePaymentResult.Error("Error occurred while creating the payment.");
+        }
+    }
+
+    public synchronized Payment updatePayment(Payment payment) {
+        boolean isPaymentExist = getAll().stream()
+                .anyMatch(existingPayment -> existingPayment.getPaymentId().equals(payment.getPaymentId()) && !existingPayment.isDeleted());
+
+        if (!isPaymentExist) return null;
+
+        try {
+            save(payment, true);
+            return payment;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
         }
     }
 

@@ -38,8 +38,7 @@ public class LoginButton extends JButton {
         setForeground(ColorPalette.POWDER_SKY);
         setActionCommand(ActionCommand.LOGIN_AS_PATIENT); // Default
         addActionListener(this::executeLogin);
-
-        EventQueue.invokeLater(() -> setFont(FontManager.getGoogleSansMedium().deriveFont(15f)));
+        setFont(FontManager.getGoogleSansMedium().deriveFont(15f));
     }
 
     public void updateAction() {
@@ -68,6 +67,16 @@ public class LoginButton extends JButton {
         if (ActionCommand.validateAction(e.getActionCommand(), ActionCommand.LOGIN_AS_STAFF)) {
             switch (AppContext.getContext().getAuthenticationHandler().authenticate(AuthIdentifier.STAFF, authKey, password)) {
                 case AuthenticationResult.Success result -> {
+                    if (!result.isActive()) {
+                        JOptionPane.showMessageDialog(mainFrame, "Your account is inactive. Please contact administrator for assistance.", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
+                    if (result.isDeleted()) {
+                        JOptionPane.showMessageDialog(mainFrame, "Your account has been deleted. Please contact administrator for assistance.", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
                     List<Component> components = Arrays.stream(mainFrame.getContentPane().getComponents()).toList();
 
                     Optional<MainPanel> mainPanel = components.stream()
@@ -92,6 +101,16 @@ public class LoginButton extends JButton {
         if (ActionCommand.validateAction(e.getActionCommand(), ActionCommand.LOGIN_AS_PATIENT)) {
             switch (AppContext.getContext().getAuthenticationHandler().authenticate(AuthIdentifier.PATIENT, authKey, password)) {
                 case AuthenticationResult.Success result -> {
+                    if (!result.isActive()) {
+                        JOptionPane.showMessageDialog(mainFrame, "Your account is inactive. Please contact administrator for assistance.", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
+                    if (result.isDeleted()) {
+                        JOptionPane.showMessageDialog(mainFrame, "Your account has been deleted. Please contact administrator for assistance.", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
                     List<Component> components = Arrays.stream(mainFrame.getContentPane().getComponents()).toList();
 
                     Optional<MainPanel> mainPanel = components.stream()

@@ -1,16 +1,16 @@
 package com.islandstudio.apcare.presentation.view.doctor;
 
+import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.LabRequest;
-import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.entity.domain.Prescription;
-import com.islandstudio.apcare.entity.domain.PrescriptionDetail;
-import com.islandstudio.apcare.entity.domain.TestType;
-import java.util.List;
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
+import com.islandstudio.apcare.entity.*;
+import com.islandstudio.apcare.entity.LabRequest;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
-public class PatientMedicalRecordDetails extends javax.swing.JPanel
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.util.List;
+
+public class PatientMedicalRecordDetails extends javax.swing.JPanel implements ComponentConfiguration
 {
     private Runnable closeAction;
 
@@ -24,6 +24,12 @@ public class PatientMedicalRecordDetails extends javax.swing.JPanel
         this();
         this.closeAction = closeAction;
         loadDetails(recordId);
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
     }
 
     private void loadDetails(String recordId)

@@ -9,15 +9,11 @@ import com.islandstudio.apcare.presentation.MainFrame;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.logging.LogManager;
-import java.util.logging.Logger;
 
 public class APCare {
     public static final String APP_TITLE = "APCare";
 
     private static MainFrame mainFrame;
-    private static LogManager logManager;
-    private static Logger logger;
 
     public static void main(String[] args) {
         /* Initialize app context */
@@ -30,7 +26,7 @@ public class APCare {
         EventQueue.invokeLater(() -> {
             mainFrame = new MainFrame();
             mainFrame.setVisible(true);
-            mainFrame.switchView(PanelView.LANDING_VIEW);
+            mainFrame.switchView(PanelView.LOADING_VIEW);
         });
     }
 
@@ -40,9 +36,5 @@ public class APCare {
 
     public Container getMainFrameContentPane() {
         return mainFrame.getContentPane();
-    }
-
-    public static Logger getMainLogger() {
-        return logger;
     }
 }

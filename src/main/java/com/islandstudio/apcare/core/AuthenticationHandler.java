@@ -2,7 +2,7 @@ package com.islandstudio.apcare.core;
 
 import com.islandstudio.apcare.constant.AuthIdentifier;
 import com.islandstudio.apcare.constant.Role;
-import com.islandstudio.apcare.entity.domain.*;
+import com.islandstudio.apcare.entity.*;
 import com.islandstudio.apcare.persistence.PatientPersistenceHandler;
 import com.islandstudio.apcare.persistence.UserPersistenceHandler;
 import com.islandstudio.apcare.result.AuthenticationResult;
@@ -35,7 +35,7 @@ public final class AuthenticationHandler {
 
                         UserContext.getInstance().createContext(admin);
 
-                        yield new AuthenticationResult.Success(Role.ADMIN);
+                        yield new AuthenticationResult.Success(Role.ADMIN, user.isActive(), user.isDeleted());
                     }
 
                     case DOCTOR -> {
@@ -49,7 +49,7 @@ public final class AuthenticationHandler {
 
                         UserContext.getInstance().createContext(doctor);
 
-                        yield new AuthenticationResult.Success(Role.DOCTOR);
+                        yield new AuthenticationResult.Success(Role.DOCTOR, user.isActive(), user.isDeleted());
                     }
 
                     case MEDICAL_MANAGER -> {
@@ -59,7 +59,7 @@ public final class AuthenticationHandler {
 
                         UserContext.getInstance().createContext(medicalManager);
 
-                        yield new AuthenticationResult.Success(Role.MEDICAL_MANAGER);
+                        yield new AuthenticationResult.Success(Role.MEDICAL_MANAGER, user.isActive(), user.isDeleted());
                     }
                 }
 
@@ -76,8 +76,7 @@ public final class AuthenticationHandler {
                 if (patient == null) yield new AuthenticationResult.InvalidCredentials();
 
                 UserContext.getInstance().createContext(patient);
-
-                yield new AuthenticationResult.Success(Role.PATIENT);
+                yield new AuthenticationResult.Success(Role.PATIENT, user.isActive(), user.isDeleted());
             }
 
             default -> new AuthenticationResult.Error("Invalid authentication! Please contact admin for inquiries!");

@@ -1,12 +1,15 @@
 package com.islandstudio.apcare.presentation.view.doctor;
 
 import com.islandstudio.apcare.constant.AppointmentStatus;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
-import com.islandstudio.apcare.entity.domain.Appointment;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.Appointment;
+import com.islandstudio.apcare.entity.Doctor;
+import com.islandstudio.apcare.entity.MedicalRecord;
+import com.islandstudio.apcare.entity.User;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -14,7 +17,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
 
-public class LogVitalSigns extends javax.swing.JPanel
+public class LogVitalSigns extends javax.swing.JPanel implements ComponentConfiguration
 {
     private String editingRecordId;
 
@@ -23,6 +26,40 @@ public class LogVitalSigns extends javax.swing.JPanel
         initComponents();
         configureForm();
         loadAppointments();
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        titleLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(28f));
+        titleLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        detailsSectionLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        detailsSectionLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        patientIdLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        patientIdLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        appointmentIdLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        appointmentIdLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        recordDateLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        recordDateLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        vitalSignsLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        vitalSignsLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        diagnosisLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        diagnosisLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        notesLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        notesLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        saveButton.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        saveButton.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        saveButton.setForeground(ColorPalette.POWDER_SKY);
     }
 
     private void configureForm()
@@ -218,6 +255,7 @@ public class LogVitalSigns extends javax.swing.JPanel
         saveButton = new javax.swing.JButton();
 
         titleLabel.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        titleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLabel.setText("Log Patient Vital Signs");
 
         appointmentTable.setModel(new javax.swing.table.DefaultTableModel(
@@ -238,6 +276,7 @@ public class LogVitalSigns extends javax.swing.JPanel
         });
         appointmentScrollPane.setViewportView(appointmentTable);
 
+        detailsSectionLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         detailsSectionLabel.setText("——————— Record Details Area———————");
 
         patientIdLabel.setText("Patient ID");
@@ -275,7 +314,7 @@ public class LogVitalSigns extends javax.swing.JPanel
             .addGroup(layout.createSequentialGroup()
                 .addGap(30, 30, 30)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(appointmentScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 780, Short.MAX_VALUE)
+                    .addComponent(appointmentScrollPane)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(patientIdLabel)
@@ -300,13 +339,13 @@ public class LogVitalSigns extends javax.swing.JPanel
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addGap(30, 30, 30))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(titleLabel)
+                .addGap(275, 275, 275)
+                .addComponent(titleLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(268, 268, 268))
             .addGroup(layout.createSequentialGroup()
                 .addGap(276, 276, 276)
-                .addComponent(detailsSectionLabel)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(detailsSectionLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                .addGap(291, 291, 291))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

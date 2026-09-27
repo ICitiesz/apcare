@@ -1,17 +1,21 @@
 package com.islandstudio.apcare.presentation.view.medicalmanager;
 
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
-import com.islandstudio.apcare.entity.domain.Department;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
+import com.islandstudio.apcare.core.exception.DataRedundantException;
+import com.islandstudio.apcare.entity.Department;
+import com.islandstudio.apcare.entity.Doctor;
+import com.islandstudio.apcare.entity.MedicalManager;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.util.List;
 
-public class DepartmentView extends javax.swing.JPanel {
-    private DefaultTableModel model = new DefaultTableModel()
+public class DepartmentView extends javax.swing.JPanel implements ComponentConfiguration {
+    private final DefaultTableModel departmentTable = new DefaultTableModel()
     {
         @Override
         // To make the table uneditable
@@ -20,25 +24,23 @@ public class DepartmentView extends javax.swing.JPanel {
             return false;
         }
     };
-    private String columnName[] = {"Department", "Description"};
-    private DefaultTableModel doctorTable = new DefaultTableModel(){
+    private final String columnName[] = {"Department", "Description"};
+    private final DefaultTableModel doctorTable = new DefaultTableModel(){
         @Override
         public boolean isCellEditable(int row, int column){
             return false;
         }
     };
-    private String columnDoctor[]= {"Name", "Specialization"};
-    private DefaultComboBoxModel doctorWithoutDepartment = new DefaultComboBoxModel();
+    private final String columnDoctor[]= {"Name", "Specialization"};
+    private final DefaultComboBoxModel doctorWithoutDepartment = new DefaultComboBoxModel();
     // get the current user's object
-    private MedicalManager medicalManager = AppContext.
+    private final MedicalManager medicalManager = AppContext.
                 getContext().
                 getMedicalManagerPersistenceHandler().
                 getMedicalManagerByUserId(UserContext.
                         getInstance().
                         getCurrentActiveUser().
                         getUserId());
-    // a collection of Department objects
-    private List<Department> allDepartments = getDepartments();
     
     private List<Department> getDepartments(){
         return AppContext.
@@ -51,7 +53,7 @@ public class DepartmentView extends javax.swing.JPanel {
         return AppContext.
                 getContext().
                 getDoctorPersistenceHandler().
-                getDoctorNamesWithoutDepartment(medicalManager.getMedicalManagerId());
+                getDoctorWithoutDepartment(medicalManager.getMedicalManagerId());
     }
     
     private static String capitalize(String s) {
@@ -60,21 +62,19 @@ public class DepartmentView extends javax.swing.JPanel {
     }
     
     private void refreshDepartmentTable(){
-        model.setRowCount(0);
-        model.setColumnIdentifiers(columnName);
+        departmentTable.setRowCount(0);
         for(Department d : getDepartments()){
             String value[] = {d.getDepartmentName(),d.getDepartmentDescription()};
-            model.addRow(value);
+            departmentTable.addRow(value);
         }
     }
     
     private void refreshDoctorTable(int row){
         doctorTable.setRowCount(0);
-        doctorTable.setColumnIdentifiers(columnDoctor);
         List<Doctor> doctors = AppContext.
                 getContext().
                 getDoctorPersistenceHandler().
-                getDoctorsByDepartmentId(allDepartments.get(row).getDepartmentId());  
+                getDoctorsByDepartmentId(getDepartments().get(row).getDepartmentId());  
         
         for(Doctor d : doctors){
             String value[] = {d.getFullName(),d.getSpecialization().toString()};
@@ -86,15 +86,14 @@ public class DepartmentView extends javax.swing.JPanel {
         doctorCmb.removeAllItems();
         for(Doctor d : getDoctorsWithoutDepartment()){
             doctorWithoutDepartment.addElement(d.getFullName());
-        }
-        
+        }  
     }
     
     public DepartmentView() {
-        model.setColumnIdentifiers(columnName);
+        departmentTable.setColumnIdentifiers(columnName);
         for(Department d : getDepartments()){
             String value[] = {d.getDepartmentName(),d.getDepartmentDescription()};
-            model.addRow(value);
+            departmentTable.addRow(value);
         }
         doctorTable.setColumnIdentifiers(columnDoctor);
         for(Doctor d : getDoctorsWithoutDepartment()){
@@ -104,6 +103,54 @@ public class DepartmentView extends javax.swing.JPanel {
         initComponents();
         // lambda expression (parameter -> body to execute) 
         descriptionTf.addActionListener(e -> createBtn.doClick());
+
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        jLabel1.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel1.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel2.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel2.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel3.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel3.setForeground(ColorPalette.POWDER_SKY);
+
+        jLabel4.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        jLabel4.setForeground(ColorPalette.POWDER_SKY);
+
+        nameTf.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        nameTf.setForeground(ColorPalette.POWDER_SKY);
+
+        descriptionTf.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        descriptionTf.setForeground(ColorPalette.POWDER_SKY);
+
+        doctorCmb.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        doctorCmb.setForeground(ColorPalette.POWDER_SKY);
+
+        createBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        createBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        createBtn.setForeground(ColorPalette.POWDER_SKY);
+
+        updateBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        updateBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        updateBtn.setForeground(ColorPalette.POWDER_SKY);
+
+        deleteBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        deleteBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        deleteBtn.setForeground(ColorPalette.POWDER_SKY);
+
+        assignBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        assignBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        assignBtn.setForeground(ColorPalette.POWDER_SKY);
+
+        unassignBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        unassignBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        unassignBtn.setForeground(ColorPalette.POWDER_SKY);
     }
 
     /**
@@ -144,8 +191,7 @@ public class DepartmentView extends javax.swing.JPanel {
         updateBtn.setText("Update Department");
         updateBtn.addActionListener(this::updateBtnActionPerformed);
 
-        jTable1.setModel(model
-        );
+        jTable1.setModel(departmentTable);
         jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseReleased(java.awt.event.MouseEvent evt) {
                 jTable1MouseReleased(evt);
@@ -256,10 +302,8 @@ public class DepartmentView extends javax.swing.JPanel {
             }
             String name = capitalize(nameTf.getText());
             String description = capitalize(descriptionTf.getText());
-            // .trim() = remove spaces
-            if(name.trim().isEmpty() || description.trim().isEmpty()){
-                throw new NullPointerException();
-            }else if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
+            
+            if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
                 //^[^0-9]+$ = 
                 //    ^ (Anchors) "start",
                 //    [0-9](negated character class) "any character that match 0 to 9",
@@ -267,6 +311,35 @@ public class DepartmentView extends javax.swing.JPanel {
                 //    + (Quantifier) "move to next character 1 or more times"
                 //    $ (Anchors) "end"
                 throw new NumberFormatException();
+            }
+            int count = 0;
+            // Check if the input is already existed
+            for (int i = 0; i < departmentTable.getRowCount(); i++){
+                // If the name or the description is the target roster to modify                
+                // Ignores the target roster
+                // But remove this condition when name or description repeat once
+                // As we are looking by row, there must be a cell that is redundant
+                // To avoid name and description redundant at the same time, the check is separated into by cells per row
+                if (name.equals(departmentTable.getValueAt(i, 0)) && count == 0){
+                    count += 1;
+                    continue;
+                }
+                if(description.equals(departmentTable.getValueAt(i, 1)) && count == 0){
+                    count += 1;
+                    continue;
+                }
+                
+                if(name.equals(departmentTable.getValueAt(i,0)) 
+                        ||
+                        description.equals(departmentTable.getValueAt(i, 1))){
+                // Self-made exception
+                throw new DataRedundantException();
+                }
+                
+            }
+            // .trim() = remove spaces
+            if(name.trim().isEmpty() || description.trim().isEmpty()){
+                throw new NullPointerException();
             }else{
                 Department department = AppContext.
                     getContext().
@@ -284,6 +357,7 @@ public class DepartmentView extends javax.swing.JPanel {
                 nameTf.setText("");
                 descriptionTf.setText("");
             }
+            
             // No text field to retrieve (originally purpose for NullPointerException)
         }catch(NullPointerException e){
             JOptionPane.showMessageDialog(null, "Invalid information! ",
@@ -294,6 +368,11 @@ public class DepartmentView extends javax.swing.JPanel {
                     "Numbers are entered! ", 
                     "Error", 
                     JOptionPane.ERROR_MESSAGE);
+        }catch(DataRedundantException e){
+            JOptionPane.showMessageDialog(null, 
+                    "Department existed! ", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
         }catch(Exception e){
             JOptionPane.showMessageDialog(null, "Unexpected error occured! ",
                     "Error",
@@ -301,14 +380,14 @@ public class DepartmentView extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_updateBtnActionPerformed
 
+    
+
     private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
         try{
             String name = capitalize(nameTf.getText());
             String description = capitalize(descriptionTf.getText());
-            // .trim() = remove spaces
-            if(name.trim().isEmpty() || description.trim().isEmpty()){
-                throw new NullPointerException();
-            }else if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
+            
+            if(name.matches("^[0-9]+$") || description.matches("^[0-9]+$")){
                 //^[^0-9]+$ = 
                 //    ^ (Anchors) "start",
                 //    [0-9](character class) "any character that match 0 to 9",
@@ -316,6 +395,18 @@ public class DepartmentView extends javax.swing.JPanel {
                 //    + (Quantifier) "move to next character 1 or more times"
                 //    $ (Anchors) "end"
                 throw new NumberFormatException();
+            }
+            // Check if the input is already existed
+            for (int i = 0; i < departmentTable.getRowCount(); i++){
+                if(name.equals(departmentTable.getValueAt(i,0)) || description.equals(departmentTable.getValueAt(i, 1))){
+                    // Self-made exception
+                    throw new DataRedundantException();
+                }
+            }
+
+            // .trim() = remove spaces
+            if(name.trim().isEmpty() || description.trim().isEmpty()){
+                throw new NullPointerException();
             }else{
                 Department department = AppContext.
                         getContext().
@@ -325,13 +416,12 @@ public class DepartmentView extends javax.swing.JPanel {
                 JOptionPane.showMessageDialog(null, "Department created! \nName: " + 
                                 department.getDepartmentName() + "\nDescription: " + 
                                 department.getDepartmentDescription(),
-                            "Error",
+                            "Info",
                             JOptionPane.INFORMATION_MESSAGE);
                 nameTf.setText("");
                 descriptionTf.setText("");
-                // Refresh allDepartments List
-                allDepartments = getDepartments();
             }
+            
             // No text field to retrieve (originally purpose for NullPointerException)
         }catch(NullPointerException e){
             JOptionPane.showMessageDialog(null, "Invalid information! ",
@@ -341,6 +431,11 @@ public class DepartmentView extends javax.swing.JPanel {
         }catch(NumberFormatException e){
             JOptionPane.showMessageDialog(null, 
                     "Numbers are entered! ", 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+        }catch(DataRedundantException e){
+            JOptionPane.showMessageDialog(null, 
+                    "Department existed! ", 
                     "Error", 
                     JOptionPane.ERROR_MESSAGE);
         }catch(Exception e){
@@ -395,12 +490,12 @@ public class DepartmentView extends javax.swing.JPanel {
             List<Doctor> doctors = AppContext.
                 getContext().
                 getDoctorPersistenceHandler().
-                getDoctorsByDepartmentId(allDepartments.get(row).getDepartmentId());
+                getDoctorsByDepartmentId(getDepartments().get(row).getDepartmentId());
             for(Doctor d : doctors){
                 AppContext.getContext().getDoctorPersistenceHandler().updateDoctorForDepartment(d,null);
             }
             
-            String currentDepId = getDepartments().get(jTable1.getSelectedRow()).getDepartmentId();
+            String currentDepId = getDepartments().get(row).getDepartmentId();
             
             AppContext.
                 getContext().
@@ -409,13 +504,12 @@ public class DepartmentView extends javax.swing.JPanel {
             
             refreshDepartmentTable();
             refreshDoctorComboBox();
-            refreshDoctorTable(row);
+            doctorTable.setRowCount(0);
             nameTf.setText("");
             descriptionTf.setText("");
             JOptionPane.showMessageDialog(null, "Department deleted!",
                     "Info",
                     JOptionPane.INFORMATION_MESSAGE);
-            // Refresh allDepartments List
             }              
             // No text field to retrieve (originally purpose for NullPointerException)
         }catch(NullPointerException e){
@@ -432,8 +526,8 @@ public class DepartmentView extends javax.swing.JPanel {
     private void jTable1MouseReleased(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTable1MouseReleased
         int row = jTable1.getSelectedRow();
         
-        String name = String.valueOf(model.getValueAt(row, 0));
-        String description = String.valueOf(model.getValueAt(row, 1));
+        String name = String.valueOf(departmentTable.getValueAt(row, 0));
+        String description = String.valueOf(departmentTable.getValueAt(row, 1));
         nameTf.setText(name);
         descriptionTf.setText(description);
            
@@ -452,7 +546,7 @@ public class DepartmentView extends javax.swing.JPanel {
                 List<Doctor> doctors = AppContext.
                         getContext().
                         getDoctorPersistenceHandler().
-                        getDoctorsByDepartmentId(allDepartments.get(depRow).getDepartmentId());  
+                        getDoctorsByDepartmentId(getDepartments().get(depRow).getDepartmentId());  
 
                 for(int i = 0;i < doctors.size();i++){
                     Doctor value = doctors.get(i);

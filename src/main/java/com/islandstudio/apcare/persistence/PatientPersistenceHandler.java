@@ -2,8 +2,8 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.constant.BloodType;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Patient;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.Patient;
+import com.islandstudio.apcare.entity.User;
 import com.islandstudio.apcare.result.PatientResult;
 import com.islandstudio.apcare.utils.DataUtil;
 
@@ -52,6 +52,24 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
         }
 
         return new PatientResult.UpdatePatientResult.Success(patient);
+    }
+
+    public synchronized PatientResult.DeletePatientResult deletePatientByUserId(String userId) {
+        Patient patient = getPatientByUserId(userId);
+
+        if (patient == null) {
+            return new PatientResult.DeletePatientResult.PatientNotFound(userId);
+        }
+
+        patient.setDeleted(true);
+
+        try {
+            save(patient, true);
+        } catch (Exception e) {
+            return new PatientResult.DeletePatientResult.Error("Error occurred while deleting the patient: " + e.getMessage());
+        }
+
+        return new PatientResult.DeletePatientResult.Success(patient.getPatientId());
     }
 
     public synchronized Patient getPatientByUserId(String userId) {

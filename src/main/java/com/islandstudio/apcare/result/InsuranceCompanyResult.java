@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.result;
 
-import com.islandstudio.apcare.entity.domain.InsuranceCompany;
+import com.islandstudio.apcare.entity.InsuranceCompany;
 
 public interface InsuranceCompanyResult {
     sealed interface CreateInsuranceCompanyResult {

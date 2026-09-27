@@ -1,7 +1,7 @@
 package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.InsuranceCompany;
+import com.islandstudio.apcare.entity.InsuranceCompany;
 import com.islandstudio.apcare.result.InsuranceCompanyResult;
 import com.islandstudio.apcare.utils.DataUtil;
 

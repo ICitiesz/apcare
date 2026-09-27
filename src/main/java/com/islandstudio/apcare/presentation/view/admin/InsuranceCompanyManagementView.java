@@ -9,7 +9,7 @@ import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.InsuranceCompany;
+import com.islandstudio.apcare.entity.InsuranceCompany;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
@@ -73,7 +73,9 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
         navSectionDisplayPanel.add(navigationSectionComponent);
 
         insuranceSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Insurance Company");
-        insuranceSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
+        insuranceSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
+        insuranceSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        insuranceSearchField.setForeground(ColorPalette.POWDER_SKY);
         insuranceCompanyAddBtn.setForeground(ColorPalette.POWDER_SKY);
         insuranceCompanyAddBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         insuranceCompanyAddBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
@@ -92,30 +94,6 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
 
         insuranceCompanyAddBtn.addActionListener(_ -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.INSURANCE_COMPANY_CREATION_VIEW));
 
-        insuranceCompanyListTable.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if (e.getButton() != MouseEvent.BUTTON1) return;
-
-                if (e.getClickCount() != 2) return;
-
-                int selectedRow = insuranceCompanyListTable.getSelectedRow();
-
-                if (selectedRow == -1) return;
-
-                String selectedInsuranceCompanyId = (String) insuranceCompanyListTable.getValueAt(selectedRow, 0);
-
-                selectedInsuranceCompany = AppContext.getContext().getInsuranceCompanyPersistenceHandler().getById(selectedInsuranceCompanyId);
-
-                if (selectedInsuranceCompany == null) {
-                    JOptionPane.showMessageDialog(InsuranceCompanyManagementView.this, "Selected insurance company not found.", "Error", JOptionPane.ERROR_MESSAGE);
-                    return;
-                }
-
-                mainPanel.getContentDisplayComponent().switchContentView(PanelView.INSURANCE_COMPANY_DETAIL_VIEW);
-            }
-        });
-
         insuranceSearchField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyReleased(KeyEvent e) {
@@ -124,24 +102,24 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
         });
     }
 
-    public InsuranceCompany getSelectedInsuranceCompany() {
-        return selectedInsuranceCompany;
-    }
-
     private void configureInsuranceCompanyListTable() {
-        Dimension userListTableHeaderPrefSize = insuranceCompanyListTable.getTableHeader().getPreferredSize();
+        Dimension tableHeaderPrefSize = insuranceCompanyListTable.getTableHeader().getPreferredSize();
 
-        userListTableHeaderPrefSize.height = 35;
+        tableHeaderPrefSize.height = 35;
 
         insuranceCompanyListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
-        insuranceCompanyListTable.getTableHeader().setPreferredSize(userListTableHeaderPrefSize);
+        insuranceCompanyListTable.setForeground(ColorPalette.POWDER_SKY);
+        insuranceCompanyListTable.getTableHeader().setPreferredSize(tableHeaderPrefSize);
         insuranceCompanyListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        insuranceCompanyListTable.getTableHeader().setForeground(ColorPalette.POWDER_SKY);
         insuranceCompanyListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         insuranceCompanyListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
         insuranceCompanyListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updateInsuranceCompanyListTable(String searchQuery) {
+        insuranceCompanyListScrollPane.getVerticalScrollBar().setValue(0);
+
         if (insuranceCompanyListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
             defaultTableModel.setRowCount(0);
 
@@ -235,7 +213,9 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
 
         insuranceCompanyAddBtn.setText("Add Insurance Company");
         insuranceCompanyAddBtn.setIconTextGap(8);
-        insuranceCompanyAddBtn.setMinimumSize(new java.awt.Dimension(80, 20));
+        insuranceCompanyAddBtn.setMaximumSize(new java.awt.Dimension(220, 35));
+        insuranceCompanyAddBtn.setMinimumSize(new java.awt.Dimension(220, 35));
+        insuranceCompanyAddBtn.setPreferredSize(new java.awt.Dimension(220, 35));
 
         javax.swing.GroupLayout searchInsuranceCompanyPanelLayout = new javax.swing.GroupLayout(searchInsuranceCompanyPanel);
         searchInsuranceCompanyPanel.setLayout(searchInsuranceCompanyPanelLayout);
@@ -305,7 +285,7 @@ public class InsuranceCompanyManagementView extends javax.swing.JPanel implement
                 .addContainerGap()
                 .addComponent(searchInsuranceCompanyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(insuranceCompanyListScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 522, Short.MAX_VALUE)
+                .addComponent(insuranceCompanyListScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE)
                 .addGap(15, 15, 15))
         );
 

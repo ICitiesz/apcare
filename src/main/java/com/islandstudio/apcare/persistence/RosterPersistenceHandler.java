@@ -1,18 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.constant.Job;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
-import com.islandstudio.apcare.entity.domain.Roster;
+import com.islandstudio.apcare.entity.Roster;
 import com.islandstudio.apcare.utils.DataUtil;
 import java.time.*;
 
 import java.io.*;
+import java.util.List;
 
 /**
  *
@@ -23,15 +18,7 @@ public class RosterPersistenceHandler extends BasePersistenceHandler<Roster>{
         super(persistenceFile);
     }
     
-    public synchronized Roster createRoster(LocalDate date, Job job, Doctor doctorId, MedicalManager medicalManagerId){       
-        // later decide if to add condition to check repitition of data
-//        boolean isDoctorExistByUserId = getAll().stream()
-//                .anyMatch(doctor -> doctor.getUserId().equals(userId));
-//
-//        if (isDoctorExistByUserId) {
-//            throw new IllegalArgumentException("Doctor already exist with the given user id!");
-//        }
-
+    public synchronized Roster createRoster(LocalDate date, Job job, String doctorId, String medicalManagerId){       
         String rosterId = AppContext.getContext().getIdCounterManager().getNextSequenceRosterId();
         
         Roster roster = new Roster(rosterId, date, job, doctorId, medicalManagerId, false);
@@ -39,6 +26,22 @@ public class RosterPersistenceHandler extends BasePersistenceHandler<Roster>{
         save(roster, false);
         
         return roster;
+    }
+    
+    public synchronized Roster updateRoster(String rosterId, LocalDate date, Job job, String doctorId, String medicalManagerId){       
+        Roster roster = new Roster(rosterId, date, job, doctorId, medicalManagerId, false);
+        
+        save(roster, true);
+        
+        return roster;
+    }
+    
+    
+    
+    public List<Roster> getRostersByMedicalManagerId(String medicalManagerId) {
+        return getAll().stream()
+            .filter(roster -> roster.getMedicalManagerId().equals(medicalManagerId) && roster.isDeleted() == false)
+            .toList();
     }
 
    @Override
@@ -57,12 +60,12 @@ public class RosterPersistenceHandler extends BasePersistenceHandler<Roster>{
             return null;
         
         return new Roster(
-                getValueFromString(dataRow[0]),
-                getValueFromString(dataRow[1], null, LocalDate::parse),
-                getValueFromString(dataRow[2], null, Job::valueOf),
-                getValueFromString(dataRow[3]),
-                getValueFromString(dataRow[4]),
-                getValueFromString(dataRow[5], false, Boolean::parseBoolean)
+                getValueFromString(dataRow[0]), //rosterId
+                getValueFromString(dataRow[1], null, LocalDate::parse), //date
+                getValueFromString(dataRow[2], null, Job::valueOf), //job
+                getValueFromString(dataRow[3]), //doctorId
+                getValueFromString(dataRow[4]), //medicalManagerId
+                getValueFromString(dataRow[5], false, Boolean::parseBoolean) //isDeleted
                 );
     } 
     

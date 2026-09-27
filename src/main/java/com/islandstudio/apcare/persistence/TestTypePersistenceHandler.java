@@ -4,7 +4,7 @@
  */
 package com.islandstudio.apcare.persistence;
 
-import com.islandstudio.apcare.entity.domain.TestType;
+import com.islandstudio.apcare.entity.TestType;
 import com.islandstudio.apcare.utils.DataUtil;
 import java.io.File;
 

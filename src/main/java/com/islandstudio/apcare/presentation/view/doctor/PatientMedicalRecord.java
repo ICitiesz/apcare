@@ -1,21 +1,24 @@
 package com.islandstudio.apcare.presentation.view.doctor;
 
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.entity.domain.Patient;
-import java.awt.BorderLayout;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.util.Comparator;
-import javax.swing.JOptionPane;
-import javax.swing.ListSelectionModel;
+import com.islandstudio.apcare.entity.MedicalRecord;
+import com.islandstudio.apcare.entity.Patient;
+import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+
+import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.text.AbstractDocument;
 import javax.swing.text.AttributeSet;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.DocumentFilter;
+import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.util.Comparator;
 
-public class PatientMedicalRecord extends javax.swing.JPanel
+public class PatientMedicalRecord extends javax.swing.JPanel implements ComponentConfiguration
 {
     private String selectedPatientId;
     private String searchQuery = "";
@@ -38,6 +41,35 @@ public class PatientMedicalRecord extends javax.swing.JPanel
         }
         revalidate();
         repaint();
+        configureCustomComponent();
+    }
+
+    @Override
+    public void configureCustomComponent() {
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
+
+        titleLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(28f));
+        titleLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        searchLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        searchLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        patientNameSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        searchButton.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+
+        patientSectionLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(17f));
+        patientSectionLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        recordSectionLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(17f));
+        recordSectionLabel.setForeground(ColorPalette.POWDER_SKY);
+
+        searchButton.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        searchButton.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        searchButton.setForeground(ColorPalette.POWDER_SKY);
+
+        selectButton.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        selectButton.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        selectButton.setForeground(ColorPalette.POWDER_SKY);
     }
 
     private void configurePatientList()
@@ -203,6 +235,7 @@ public class PatientMedicalRecord extends javax.swing.JPanel
         recordHintLabel = new javax.swing.JLabel();
 
         titleLabel.setFont(new java.awt.Font("Segoe UI", 1, 28)); // NOI18N
+        titleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLabel.setText("Patient Medical Records");
 
         searchLabel.setText("Name :");
@@ -268,8 +301,8 @@ public class PatientMedicalRecord extends javax.swing.JPanel
                         .addComponent(patientNameSearchField)
                         .addGap(12, 12, 12)
                         .addComponent(searchButton, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(patientScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 780, Short.MAX_VALUE)
-                    .addComponent(recordScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 780, Short.MAX_VALUE)
+                    .addComponent(patientScrollPane)
+                    .addComponent(recordScrollPane)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(patientSectionLabel)
@@ -281,8 +314,8 @@ public class PatientMedicalRecord extends javax.swing.JPanel
                             .addComponent(recordHintLabel)
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(205, 205, 205)
-                                .addComponent(titleLabel)))
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                                .addComponent(titleLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(259, 259, 259)))
                 .addGap(30, 30, 30))
         );
         layout.setVerticalGroup(

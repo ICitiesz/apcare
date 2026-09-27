@@ -9,8 +9,8 @@ import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
+import com.islandstudio.apcare.entity.Doctor;
+import com.islandstudio.apcare.entity.MedicalManager;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
@@ -84,9 +84,24 @@ public class MedicalManagerAssignmentView extends javax.swing.JPanel implements 
         medicalManagerTabDesc.setForeground(ColorPalette.POWDER_SKY);
         setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
 
-        medicalManagerTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
         medicalManagerListContentPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         medicalManagerListContentPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
+
+        unassignedMedicalManagerBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(15f));
+        unassignedMedicalManagerBtn.setForeground(ColorPalette.POWDER_SKY);
+        unassignedMedicalManagerBtn.setBackground(ColorPalette.BLOOD);
+
+        medicalManagerSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        medicalManagerSearchField.setForeground(ColorPalette.POWDER_SKY);
+
+        assignedMedManagerDetailPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        assignedMedManagerDetailPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
+        assignedMedManagerTextLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        assignedMedManagerTextLabel.setForeground(ColorPalette.POWDER_SKY);
+        assignedMedManagerDisplayLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
+        assignedMedManagerDisplayLabel.setForeground(ColorPalette.POWDER_SKY);
+        assignedMedManagerEmailLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        assignedMedManagerEmailLabel.setForeground(ColorPalette.POWDER_SKY);
 
         configureMedicalManagerListTable();
 
@@ -209,19 +224,6 @@ public class MedicalManagerAssignmentView extends javax.swing.JPanel implements 
                 updateMedicalManagerListTable(medicalManagerSearchField.getText());
             }
         });
-
-        unassignedMedicalManagerBtn.setFont(FontManager.getGoogleSansMedium().deriveFont(15f));
-        unassignedMedicalManagerBtn.setForeground(ColorPalette.POWDER_SKY);
-        unassignedMedicalManagerBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
-
-        assignedMedManagerDetailPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
-        assignedMedManagerDetailPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
-        assignedMedManagerTextLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
-        assignedMedManagerTextLabel.setForeground(ColorPalette.POWDER_SKY);
-        assignedMedManagerDisplayLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(16f));
-        assignedMedManagerDisplayLabel.setForeground(ColorPalette.POWDER_SKY);
-        assignedMedManagerEmailLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
-        assignedMedManagerEmailLabel.setForeground(ColorPalette.POWDER_SKY);
     }
 
     private void updateAssignedMedicalManagerDetail(Doctor doctor) {
@@ -240,19 +242,23 @@ public class MedicalManagerAssignmentView extends javax.swing.JPanel implements 
     }
 
     private void configureMedicalManagerListTable() {
-        Dimension medicalManagerListTableHeaderPrefSize = medicalManagerListTable.getTableHeader().getPreferredSize();
+        Dimension tableHeaderPrefSize = medicalManagerListTable.getTableHeader().getPreferredSize();
 
-        medicalManagerListTableHeaderPrefSize.height = 35;
+        tableHeaderPrefSize.height = 35;
 
         medicalManagerListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
-        medicalManagerListTable.getTableHeader().setPreferredSize(medicalManagerListTableHeaderPrefSize);
+        medicalManagerListTable.setForeground(ColorPalette.POWDER_SKY);
+        medicalManagerListTable.getTableHeader().setPreferredSize(tableHeaderPrefSize);
         medicalManagerListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        medicalManagerListTable.getTableHeader().setForeground(ColorPalette.POWDER_SKY);
         medicalManagerListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         medicalManagerListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
         medicalManagerListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updateMedicalManagerListTable(String searchQuery) {
+        medicalManagerListScrollPane.getVerticalScrollBar().setValue(0);
+
         if (medicalManagerListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
             defaultTableModel.setRowCount(0);
 
