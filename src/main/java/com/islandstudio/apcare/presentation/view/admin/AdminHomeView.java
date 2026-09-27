@@ -5,40 +5,29 @@
 package com.islandstudio.apcare.presentation.view.admin;
 
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
+import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
-import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
 
 import java.awt.*;
-import java.util.Random;
-import java.util.random.RandomGenerator;
 
 /**
  *
  * @author Aaron
  */
 public class AdminHomeView extends javax.swing.JPanel implements ComponentConfiguration {
-    private final NavigationSectionComponent.Handler navSectionComponentHandler;
 
     /**
      * Creates new form AdminHomeView
      */
     public AdminHomeView() {
         FlatMacDarkLaf.setup();
-
-        this.navSectionComponentHandler = new NavigationSectionComponent.Handler("Home", null);
         initComponents();
         configureCustomComponent();
     }
 
     @Override
     public void configureCustomComponent() {
-        setBackground(new Color(225, 225, 225));
-
-        NavigationSectionComponent navigationSectionComponent = navSectionComponentHandler.createNavSectionComponent();
-
-        navDisplayPanel.add(navigationSectionComponent);
-
-        jButton1.addActionListener(e -> navigationSectionComponent.addNavSection("Testing section " + Random.from(RandomGenerator.getDefault()).nextInt(100), null));
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
     }
 
     /**
@@ -50,58 +39,355 @@ public class AdminHomeView extends javax.swing.JPanel implements ComponentConfig
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        navDisplayPanel = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
+        userStatisticPanel = new javax.swing.JPanel();
+        totalUserCountPanel = new javax.swing.JPanel();
+        totalUserCountLabel = new javax.swing.JLabel();
+        totalUserCount = new javax.swing.JLabel();
+        totalAdminCountPanel = new javax.swing.JPanel();
+        totalAdminCountLabel = new javax.swing.JLabel();
+        totalAdminCount = new javax.swing.JLabel();
+        totalMedicalManagerCountPanel = new javax.swing.JPanel();
+        totalMedicalManagerCountLabel = new javax.swing.JLabel();
+        totalMedicalManagerCount = new javax.swing.JLabel();
+        totalDoctorCountPanel = new javax.swing.JPanel();
+        totalDoctorCountLabel = new javax.swing.JLabel();
+        totalDoctorCount = new javax.swing.JLabel();
+        totalPatientCountPanel = new javax.swing.JPanel();
+        totalPatientCountLabel = new javax.swing.JLabel();
+        totalPatientCount = new javax.swing.JLabel();
+        userStatisticPanel1 = new javax.swing.JPanel();
+        totalUserCountPanel1 = new javax.swing.JPanel();
+        totalUserCountLabel1 = new javax.swing.JLabel();
+        totalUserCount1 = new javax.swing.JLabel();
+        totalAdminCountPanel1 = new javax.swing.JPanel();
+        totalAdminCountLabel1 = new javax.swing.JLabel();
+        totalAdminCount1 = new javax.swing.JLabel();
+        totalMedicalManagerCountPanel1 = new javax.swing.JPanel();
+        totalMedicalManagerCountLabel1 = new javax.swing.JLabel();
+        totalMedicalManagerCount1 = new javax.swing.JLabel();
+        totalDoctorCountPanel1 = new javax.swing.JPanel();
+        totalDoctorCountLabel1 = new javax.swing.JLabel();
+        totalDoctorCount1 = new javax.swing.JLabel();
+        totalPatientCountPanel1 = new javax.swing.JPanel();
+        totalPatientCountLabel1 = new javax.swing.JLabel();
+        totalPatientCount1 = new javax.swing.JLabel();
+        userStatisticPanel2 = new javax.swing.JPanel();
+        totalUserCountPanel2 = new javax.swing.JPanel();
+        totalUserCountLabel2 = new javax.swing.JLabel();
+        totalUserCount2 = new javax.swing.JLabel();
+        totalAdminCountPanel2 = new javax.swing.JPanel();
+        totalAdminCountLabel2 = new javax.swing.JLabel();
+        totalAdminCount2 = new javax.swing.JLabel();
+        totalMedicalManagerCountPanel2 = new javax.swing.JPanel();
+        totalMedicalManagerCountLabel2 = new javax.swing.JLabel();
+        totalMedicalManagerCount2 = new javax.swing.JLabel();
+        totalDoctorCountPanel2 = new javax.swing.JPanel();
+        totalDoctorCountLabel2 = new javax.swing.JLabel();
+        totalDoctorCount2 = new javax.swing.JLabel();
+        totalPatientCountPanel2 = new javax.swing.JPanel();
+        totalPatientCountLabel2 = new javax.swing.JLabel();
+        totalPatientCount2 = new javax.swing.JLabel();
 
-        navDisplayPanel.setLayout(new java.awt.BorderLayout());
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 557, Short.MAX_VALUE)
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 131, Short.MAX_VALUE)
+        );
 
-        jButton1.setText("Debug: Nav Section");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        userStatisticPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        userStatisticPanel.setOpaque(false);
+        userStatisticPanel.setPreferredSize(new java.awt.Dimension(0, 120));
+        userStatisticPanel.setLayout(new java.awt.GridLayout(1, 5, 15, 0));
 
-        jButton2.setText("Debug: Remove Nav Section");
+        totalUserCountPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalUserCountPanel.setLayout(new java.awt.BorderLayout());
+
+        totalUserCountLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalUserCountLabel.setText("Total User");
+        totalUserCountPanel.add(totalUserCountLabel, java.awt.BorderLayout.PAGE_START);
+
+        totalUserCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalUserCount.setText("0");
+        totalUserCountPanel.add(totalUserCount, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel.add(totalUserCountPanel);
+
+        totalAdminCountPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalAdminCountPanel.setLayout(new java.awt.BorderLayout());
+
+        totalAdminCountLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalAdminCountLabel.setText("Admin");
+        totalAdminCountPanel.add(totalAdminCountLabel, java.awt.BorderLayout.PAGE_START);
+
+        totalAdminCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalAdminCount.setText("0");
+        totalAdminCountPanel.add(totalAdminCount, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel.add(totalAdminCountPanel);
+
+        totalMedicalManagerCountPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalMedicalManagerCountPanel.setLayout(new java.awt.BorderLayout());
+
+        totalMedicalManagerCountLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalMedicalManagerCountLabel.setText("Medical Manager");
+        totalMedicalManagerCountPanel.add(totalMedicalManagerCountLabel, java.awt.BorderLayout.PAGE_START);
+
+        totalMedicalManagerCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalMedicalManagerCount.setText("0");
+        totalMedicalManagerCountPanel.add(totalMedicalManagerCount, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel.add(totalMedicalManagerCountPanel);
+
+        totalDoctorCountPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalDoctorCountPanel.setLayout(new java.awt.BorderLayout());
+
+        totalDoctorCountLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalDoctorCountLabel.setText("Doctor");
+        totalDoctorCountPanel.add(totalDoctorCountLabel, java.awt.BorderLayout.PAGE_START);
+
+        totalDoctorCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalDoctorCount.setText("0");
+        totalDoctorCountPanel.add(totalDoctorCount, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel.add(totalDoctorCountPanel);
+
+        totalPatientCountPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalPatientCountPanel.setLayout(new java.awt.BorderLayout());
+
+        totalPatientCountLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalPatientCountLabel.setText("Patient");
+        totalPatientCountPanel.add(totalPatientCountLabel, java.awt.BorderLayout.PAGE_START);
+
+        totalPatientCount.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalPatientCount.setText("0");
+        totalPatientCountPanel.add(totalPatientCount, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel.add(totalPatientCountPanel);
+
+        userStatisticPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        userStatisticPanel1.setOpaque(false);
+        userStatisticPanel1.setPreferredSize(new java.awt.Dimension(0, 120));
+        userStatisticPanel1.setLayout(new java.awt.GridLayout(1, 5, 15, 0));
+
+        totalUserCountPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalUserCountPanel1.setLayout(new java.awt.BorderLayout());
+
+        totalUserCountLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalUserCountLabel1.setText("Total User");
+        totalUserCountPanel1.add(totalUserCountLabel1, java.awt.BorderLayout.PAGE_START);
+
+        totalUserCount1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalUserCount1.setText("0");
+        totalUserCountPanel1.add(totalUserCount1, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel1.add(totalUserCountPanel1);
+
+        totalAdminCountPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalAdminCountPanel1.setLayout(new java.awt.BorderLayout());
+
+        totalAdminCountLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalAdminCountLabel1.setText("Admin");
+        totalAdminCountPanel1.add(totalAdminCountLabel1, java.awt.BorderLayout.PAGE_START);
+
+        totalAdminCount1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalAdminCount1.setText("0");
+        totalAdminCountPanel1.add(totalAdminCount1, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel1.add(totalAdminCountPanel1);
+
+        totalMedicalManagerCountPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalMedicalManagerCountPanel1.setLayout(new java.awt.BorderLayout());
+
+        totalMedicalManagerCountLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalMedicalManagerCountLabel1.setText("Medical Manager");
+        totalMedicalManagerCountPanel1.add(totalMedicalManagerCountLabel1, java.awt.BorderLayout.PAGE_START);
+
+        totalMedicalManagerCount1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalMedicalManagerCount1.setText("0");
+        totalMedicalManagerCountPanel1.add(totalMedicalManagerCount1, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel1.add(totalMedicalManagerCountPanel1);
+
+        totalDoctorCountPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalDoctorCountPanel1.setLayout(new java.awt.BorderLayout());
+
+        totalDoctorCountLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalDoctorCountLabel1.setText("Doctor");
+        totalDoctorCountPanel1.add(totalDoctorCountLabel1, java.awt.BorderLayout.PAGE_START);
+
+        totalDoctorCount1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalDoctorCount1.setText("0");
+        totalDoctorCountPanel1.add(totalDoctorCount1, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel1.add(totalDoctorCountPanel1);
+
+        totalPatientCountPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalPatientCountPanel1.setLayout(new java.awt.BorderLayout());
+
+        totalPatientCountLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalPatientCountLabel1.setText("Patient");
+        totalPatientCountPanel1.add(totalPatientCountLabel1, java.awt.BorderLayout.PAGE_START);
+
+        totalPatientCount1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalPatientCount1.setText("0");
+        totalPatientCountPanel1.add(totalPatientCount1, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel1.add(totalPatientCountPanel1);
+
+        userStatisticPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        userStatisticPanel2.setOpaque(false);
+        userStatisticPanel2.setPreferredSize(new java.awt.Dimension(0, 120));
+        userStatisticPanel2.setLayout(new java.awt.GridLayout(1, 5, 15, 0));
+
+        totalUserCountPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalUserCountPanel2.setLayout(new java.awt.BorderLayout());
+
+        totalUserCountLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalUserCountLabel2.setText("Total User");
+        totalUserCountPanel2.add(totalUserCountLabel2, java.awt.BorderLayout.PAGE_START);
+
+        totalUserCount2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalUserCount2.setText("0");
+        totalUserCountPanel2.add(totalUserCount2, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel2.add(totalUserCountPanel2);
+
+        totalAdminCountPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalAdminCountPanel2.setLayout(new java.awt.BorderLayout());
+
+        totalAdminCountLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalAdminCountLabel2.setText("Admin");
+        totalAdminCountPanel2.add(totalAdminCountLabel2, java.awt.BorderLayout.PAGE_START);
+
+        totalAdminCount2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalAdminCount2.setText("0");
+        totalAdminCountPanel2.add(totalAdminCount2, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel2.add(totalAdminCountPanel2);
+
+        totalMedicalManagerCountPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalMedicalManagerCountPanel2.setLayout(new java.awt.BorderLayout());
+
+        totalMedicalManagerCountLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalMedicalManagerCountLabel2.setText("Medical Manager");
+        totalMedicalManagerCountPanel2.add(totalMedicalManagerCountLabel2, java.awt.BorderLayout.PAGE_START);
+
+        totalMedicalManagerCount2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalMedicalManagerCount2.setText("0");
+        totalMedicalManagerCountPanel2.add(totalMedicalManagerCount2, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel2.add(totalMedicalManagerCountPanel2);
+
+        totalDoctorCountPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalDoctorCountPanel2.setLayout(new java.awt.BorderLayout());
+
+        totalDoctorCountLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalDoctorCountLabel2.setText("Doctor");
+        totalDoctorCountPanel2.add(totalDoctorCountLabel2, java.awt.BorderLayout.PAGE_START);
+
+        totalDoctorCount2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalDoctorCount2.setText("0");
+        totalDoctorCountPanel2.add(totalDoctorCount2, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel2.add(totalDoctorCountPanel2);
+
+        totalPatientCountPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 0, 0, 0));
+        totalPatientCountPanel2.setLayout(new java.awt.BorderLayout());
+
+        totalPatientCountLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalPatientCountLabel2.setText("Patient");
+        totalPatientCountPanel2.add(totalPatientCountLabel2, java.awt.BorderLayout.PAGE_START);
+
+        totalPatientCount2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        totalPatientCount2.setText("0");
+        totalPatientCountPanel2.add(totalPatientCount2, java.awt.BorderLayout.CENTER);
+
+        userStatisticPanel2.add(totalPatientCountPanel2);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(23, 23, 23)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(navDisplayPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addContainerGap())
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGap(0, 74, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(jButton1)
-                                .addGap(157, 157, 157))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                .addComponent(jButton2)
-                                .addGap(136, 136, 136))))))
+                    .addComponent(userStatisticPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(userStatisticPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1004, Short.MAX_VALUE)
+                    .addComponent(userStatisticPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, 1004, Short.MAX_VALUE))
+                .addGap(30, 30, 30))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(navDisplayPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 153, Short.MAX_VALUE)
-                .addComponent(jButton1)
-                .addGap(44, 44, 44)
-                .addComponent(jButton2)
-                .addGap(43, 43, 43))
+                .addGap(25, 25, 25)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(29, 29, 29)
+                .addComponent(userStatisticPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(38, 38, 38)
+                .addComponent(userStatisticPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(38, 38, 38)
+                .addComponent(userStatisticPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(67, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JPanel navDisplayPanel;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel totalAdminCount;
+    private javax.swing.JLabel totalAdminCount1;
+    private javax.swing.JLabel totalAdminCount2;
+    private javax.swing.JLabel totalAdminCountLabel;
+    private javax.swing.JLabel totalAdminCountLabel1;
+    private javax.swing.JLabel totalAdminCountLabel2;
+    private javax.swing.JPanel totalAdminCountPanel;
+    private javax.swing.JPanel totalAdminCountPanel1;
+    private javax.swing.JPanel totalAdminCountPanel2;
+    private javax.swing.JLabel totalDoctorCount;
+    private javax.swing.JLabel totalDoctorCount1;
+    private javax.swing.JLabel totalDoctorCount2;
+    private javax.swing.JLabel totalDoctorCountLabel;
+    private javax.swing.JLabel totalDoctorCountLabel1;
+    private javax.swing.JLabel totalDoctorCountLabel2;
+    private javax.swing.JPanel totalDoctorCountPanel;
+    private javax.swing.JPanel totalDoctorCountPanel1;
+    private javax.swing.JPanel totalDoctorCountPanel2;
+    private javax.swing.JLabel totalMedicalManagerCount;
+    private javax.swing.JLabel totalMedicalManagerCount1;
+    private javax.swing.JLabel totalMedicalManagerCount2;
+    private javax.swing.JLabel totalMedicalManagerCountLabel;
+    private javax.swing.JLabel totalMedicalManagerCountLabel1;
+    private javax.swing.JLabel totalMedicalManagerCountLabel2;
+    private javax.swing.JPanel totalMedicalManagerCountPanel;
+    private javax.swing.JPanel totalMedicalManagerCountPanel1;
+    private javax.swing.JPanel totalMedicalManagerCountPanel2;
+    private javax.swing.JLabel totalPatientCount;
+    private javax.swing.JLabel totalPatientCount1;
+    private javax.swing.JLabel totalPatientCount2;
+    private javax.swing.JLabel totalPatientCountLabel;
+    private javax.swing.JLabel totalPatientCountLabel1;
+    private javax.swing.JLabel totalPatientCountLabel2;
+    private javax.swing.JPanel totalPatientCountPanel;
+    private javax.swing.JPanel totalPatientCountPanel1;
+    private javax.swing.JPanel totalPatientCountPanel2;
+    private javax.swing.JLabel totalUserCount;
+    private javax.swing.JLabel totalUserCount1;
+    private javax.swing.JLabel totalUserCount2;
+    private javax.swing.JLabel totalUserCountLabel;
+    private javax.swing.JLabel totalUserCountLabel1;
+    private javax.swing.JLabel totalUserCountLabel2;
+    private javax.swing.JPanel totalUserCountPanel;
+    private javax.swing.JPanel totalUserCountPanel1;
+    private javax.swing.JPanel totalUserCountPanel2;
+    private javax.swing.JPanel userStatisticPanel;
+    private javax.swing.JPanel userStatisticPanel1;
+    private javax.swing.JPanel userStatisticPanel2;
     // End of variables declaration//GEN-END:variables
 }

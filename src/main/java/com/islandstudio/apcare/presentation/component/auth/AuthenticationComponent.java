@@ -121,11 +121,13 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
         greetingLabel2.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
         greetingLabel2.setForeground(ColorPalette.FOREST_GRAPHITE);
 
-        authKeyField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f));
-        passwordField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f));
+        authKeyField.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
+        authKeyField.setForeground(ColorPalette.POWDER_SKY);
+        passwordField.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
+        passwordField.setForeground(ColorPalette.POWDER_SKY);
 
-        registerLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(12.5f));
-        authOptionLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(12.5f));
+        registerLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
+        authOptionLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
     }
 
     private void switchAuthOption(MouseEvent e) {

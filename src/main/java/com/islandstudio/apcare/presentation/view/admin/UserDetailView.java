@@ -85,6 +85,7 @@ public class UserDetailView extends javax.swing.JPanel implements ComponentConfi
         generalInfoLabel.setForeground(ColorPalette.POWDER_SKY);
         newPasswordLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
         newPasswordLabel.setForeground(ColorPalette.POWDER_SKY);
+        removeUserBtn.setBackground(ColorPalette.BLOOD);
         profileIconLabel.setIcon(new FlatSVGIcon("resources/icons/user-square3-outline.svg", 90, 90));
 
         addComponentListener(new ComponentAdapter() {
@@ -191,6 +192,50 @@ public class UserDetailView extends javax.swing.JPanel implements ComponentConfi
                 case UserResult.UpdateUserResult.Error(_) -> JOptionPane.showMessageDialog(mainPanel, "An error occurred while updating the user's password.", "Password Update Failed", JOptionPane.ERROR_MESSAGE);
             }
         });
+
+        removeUserBtn.onInsertUpdateInformation(
+                new ValidatableFieldComponent[] {},
+                () -> {},
+                () -> {
+                    int confirmation = JOptionPane.showConfirmDialog(mainPanel, "Are you sure you want to remove this user?", "User Removal", JOptionPane.YES_NO_OPTION);
+
+                    if (confirmation != JOptionPane.YES_OPTION) return;
+
+                    User selectedUser = userManagementView.getSelectedUser();
+
+                    if (selectedUser == null) return;
+
+                    if (selectedUser.getUserId().equals(UserContext.getInstance().getCurrentActiveUser().getUserId())) {
+                        JOptionPane.showMessageDialog(mainPanel, "You cannot remove your own account.", "User Removal Failed", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
+                    UserResult.DeleteUserResult result = AppContext.getContext().getUserPersistenceHandler().deleteUser(selectedUser.getUserId());
+
+                    switch (result) {
+                        case UserResult.DeleteUserResult.Success success -> {
+                            switch (success.role()) {
+                                case ADMIN -> {}
+                                case MEDICAL_MANAGER -> AppContext.getContext().getMedicalManagerPersistenceHandler().deleteMedicalManagerByUserId(success.userId());
+                                case DOCTOR -> AppContext.getContext().getDoctorPersistenceHandler().deleteDoctorByUserId(success.userId());
+                                case PATIENT -> AppContext.getContext().getPatientPersistenceHandler().deletePatientByUserId(success.userId());
+                            }
+
+                            JOptionPane.showMessageDialog(mainPanel, "User removed successfully!", "User Removal Success", JOptionPane.INFORMATION_MESSAGE);
+
+                            mainPanel.getContentDisplayComponent().switchContentView(PanelView.USER_MANAGEMENT_VIEW);
+                        }
+
+                        case UserResult.DeleteUserResult.UserNotFound(_) -> {
+                            JOptionPane.showMessageDialog(mainPanel, "User not found. It may have already been removed.", "User Not Found", JOptionPane.ERROR_MESSAGE);
+                        }
+
+                        case UserResult.DeleteUserResult.Error(_) -> {
+                            JOptionPane.showMessageDialog(mainPanel, "An error occurred while removing the user.", "User Removal Failed", JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                }
+        );
     }
 
     private void configureUserDetailDisplay() {
@@ -239,6 +284,7 @@ public class UserDetailView extends javax.swing.JPanel implements ComponentConfi
         generalInfoLabel = new javax.swing.JLabel();
         isActiveCheckbox = new javax.swing.JCheckBox();
         updateGeneralInfoButton = new com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton(mainPanel, ActionCommand.UPDATE_GENERAL_USER_INFO);
+        removeUserBtn = new com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton(mainPanel, ActionCommand.REMOVE_USER);
         newPasswordPanel = new javax.swing.JPanel();
         newPasswordLabel = new javax.swing.JLabel();
         passwordFieldComponent = new com.islandstudio.apcare.presentation.component.shared.PasswordFieldComponent(400, 40);
@@ -317,12 +363,14 @@ public class UserDetailView extends javax.swing.JPanel implements ComponentConfi
 
         updateGeneralInfoButton.setText("Update General Info");
 
+        removeUserBtn.setText("Remove");
+
         javax.swing.GroupLayout userDetailPanelLayout = new javax.swing.GroupLayout(userDetailPanel);
         userDetailPanel.setLayout(userDetailPanelLayout);
         userDetailPanelLayout.setHorizontalGroup(
             userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(userDetailPanelLayout.createSequentialGroup()
-                .addGap(25, 25, 25)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, userDetailPanelLayout.createSequentialGroup()
+                .addContainerGap(26, Short.MAX_VALUE)
                 .addGroup(userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addGroup(userDetailPanelLayout.createSequentialGroup()
@@ -339,14 +387,15 @@ public class UserDetailView extends javax.swing.JPanel implements ComponentConfi
                                 .addGroup(userDetailPanelLayout.createSequentialGroup()
                                     .addComponent(isActiveCheckbox)
                                     .addGap(21, 21, 21))
-                                .addComponent(updateGeneralInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(updateGeneralInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(removeUserBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addComponent(generalInfoLabel))
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addGap(23, 23, 23))
         );
         userDetailPanelLayout.setVerticalGroup(
             userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, userDetailPanelLayout.createSequentialGroup()
-                .addContainerGap(25, Short.MAX_VALUE)
+            .addGroup(userDetailPanelLayout.createSequentialGroup()
+                .addGap(25, 25, 25)
                 .addComponent(generalInfoLabel)
                 .addGap(18, 18, 18)
                 .addGroup(userDetailPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -364,7 +413,9 @@ public class UserDetailView extends javax.swing.JPanel implements ComponentConfi
                         .addComponent(isActiveCheckbox)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(updateGeneralInfoButton, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(removeUserBtn, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         newPasswordLabel.setText("New Password");
@@ -426,9 +477,9 @@ public class UserDetailView extends javax.swing.JPanel implements ComponentConfi
                 .addGroup(userDetailContainerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userIdentifyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(userDetailPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(28, 28, 28)
+                .addGap(18, 18, 18)
                 .addComponent(newPasswordPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(44, Short.MAX_VALUE))
+                .addContainerGap(69, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -470,6 +521,7 @@ public class UserDetailView extends javax.swing.JPanel implements ComponentConfi
     private javax.swing.JPanel newPasswordPanel;
     private com.islandstudio.apcare.presentation.component.shared.PasswordFieldComponent passwordFieldComponent;
     private javax.swing.JLabel profileIconLabel;
+    private com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton removeUserBtn;
     private javax.swing.JLabel roleLabel;
     private com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton updateGeneralInfoButton;
     private com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton updatePasswordButton;

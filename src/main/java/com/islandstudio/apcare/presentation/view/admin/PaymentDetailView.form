@@ -527,7 +527,7 @@
                 <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new com.islandstudio.apcare.presentation.component.admin.CurrencyFieldComponent(150, 40)"/>
               </AuxValues>
             </Component>
-            <Component class="com.islandstudio.apcare.presentation.component.shared.PaymentStatusComboBoxFieldComponent" name="paymentStatusComboBoxFieldComponent">
+            <Component class="com.islandstudio.apcare.presentation.component.admin.PaymentStatusComboBoxFieldComponent" name="paymentStatusComboBoxFieldComponent">
             </Component>
             <Component class="com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton" name="updatePaymentBtn">
               <Properties>

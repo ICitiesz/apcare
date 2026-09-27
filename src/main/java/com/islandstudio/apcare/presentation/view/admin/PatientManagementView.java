@@ -73,7 +73,9 @@ public class PatientManagementView extends javax.swing.JPanel implements Compone
         navSectionDisplayPanel.add(navigationSectionComponent);
 
         patientSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Patient");
-        patientSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
+        patientSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
+        patientSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        patientSearchField.setForeground(ColorPalette.POWDER_SKY);
         patientTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
         patientTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
         patientTabHeading.setForeground(ColorPalette.POWDER_SKY);
@@ -130,14 +132,18 @@ public class PatientManagementView extends javax.swing.JPanel implements Compone
         tableHeaderPrefSize.height = 35;
 
         patientListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        patientListTable.setForeground(ColorPalette.POWDER_SKY);
         patientListTable.getTableHeader().setPreferredSize(tableHeaderPrefSize);
         patientListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        patientListTable.getTableHeader().setForeground(ColorPalette.POWDER_SKY);
         patientListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         patientListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
         patientListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updatePatientListTable(String searchQuery) {
+        patientListScrollPane.getVerticalScrollBar().setValue(0);
+
         if (patientListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
             defaultTableModel.setRowCount(0);
 

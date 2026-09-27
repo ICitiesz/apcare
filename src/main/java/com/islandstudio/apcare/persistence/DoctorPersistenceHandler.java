@@ -42,6 +42,25 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
         return doctor;
     }
 
+    public synchronized DoctorResult.DeleteDoctorResult deleteDoctorByUserId(String userId) {
+        Doctor doctor = getDoctorByUserId(userId);
+
+        if (doctor == null) {
+            return new DoctorResult.DeleteDoctorResult.DoctorNotFound("Doctor not found with the given user id!");
+        }
+
+        doctor.setDeleted(true);
+
+        try {
+            save(doctor, false);
+        }
+        catch (Exception e) {
+            return new DoctorResult.DeleteDoctorResult.Error("Error occurred while deleting the doctor: " + e.getMessage());
+        }
+
+        return new DoctorResult.DeleteDoctorResult.Success(doctor.getDoctorId());
+    }
+
     public synchronized Doctor updateDoctorForDepartment(Doctor doctor,
             String departmentId) {
         Doctor d = new Doctor(

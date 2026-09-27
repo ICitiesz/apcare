@@ -56,6 +56,21 @@ public final class PaymentPersistenceHandler extends BasePersistenceHandler<Paym
         }
     }
 
+    public synchronized Payment updatePayment(Payment payment) {
+        boolean isPaymentExist = getAll().stream()
+                .anyMatch(existingPayment -> existingPayment.getPaymentId().equals(payment.getPaymentId()) && !existingPayment.isDeleted());
+
+        if (!isPaymentExist) return null;
+
+        try {
+            save(payment, true);
+            return payment;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
     public synchronized Payment getPaymentByAppointmentId(String appointmentId) {
         return getAll().stream()
                 .filter(payment -> !payment.isDeleted() && payment.getAppointmentId().equals(appointmentId))

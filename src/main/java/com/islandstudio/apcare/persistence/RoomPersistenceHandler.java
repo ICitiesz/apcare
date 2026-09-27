@@ -3,6 +3,7 @@ package com.islandstudio.apcare.persistence;
 import com.islandstudio.apcare.constant.RoomStatus;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.entity.domain.Room;
+import com.islandstudio.apcare.result.RoomResult;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
@@ -15,7 +16,14 @@ public final class RoomPersistenceHandler extends BasePersistenceHandler<Room> {
         super(persistenceFile);
     }
 
-    public synchronized Room createRoom(String roomType, RoomStatus roomStatus, ArrayList<String> equipments) {
+    public synchronized RoomResult.CreateRoomResult createRoom(String roomType, RoomStatus roomStatus, ArrayList<String> equipments) {
+        boolean isRoomExist = getAll().stream()
+                .anyMatch(room -> room.getRoomType().equalsIgnoreCase(roomType) && !room.isDeleted());
+
+        if (isRoomExist) {
+            return new RoomResult.CreateRoomResult.RoomAlreadyExists();
+        }
+
         String roomId = AppContext.getContext().getIdCounterManager().getNextSequenceRoomId();
 
         Room room = new Room(
@@ -26,9 +34,33 @@ public final class RoomPersistenceHandler extends BasePersistenceHandler<Room> {
                 false
         );
 
-        save(room, false);
+        try {
+            save(room, false);
+        } catch (Exception e) {
+            return new RoomResult.CreateRoomResult.Error("Failed to create room: " + e.getMessage());
+        }
 
-        return room;
+        return new RoomResult.CreateRoomResult.Success(room);
+    }
+
+    public synchronized RoomResult.UpdateRoomResult updateRoom(Room room) {
+        Room existingRoom = getById(room.getRoomId());
+
+        if (existingRoom == null || existingRoom.isDeleted()) {
+            return new RoomResult.UpdateRoomResult.RoomNotFound(room.getRoomId());
+        }
+
+        existingRoom.setRoomType(room.getRoomType());
+        existingRoom.setRoomStatus(room.getRoomStatus());
+        existingRoom.setEquipments(room.getEquipments());
+
+        try {
+            save(existingRoom, true);
+        } catch (Exception e) {
+            return new RoomResult.UpdateRoomResult.Error("Failed to update room: " + e.getMessage());
+        }
+
+        return new RoomResult.UpdateRoomResult.Success(existingRoom);
     }
 
     @Override

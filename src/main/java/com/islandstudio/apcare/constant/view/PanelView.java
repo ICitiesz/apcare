@@ -20,13 +20,14 @@ public final class PanelView {
     public static final String PATIENT_DETAIL_VIEW = "PATIENT_DETAIL_VIEW";
     public static final String INSURANCE_COMPANY_MANAGEMENT_VIEW = "INSURANCE_COMPANY_MANAGEMENT_VIEW";
     public static final String ROOM_MANAGEMENT_VIEW = "ROOM_MANAGEMENT_VIEW";
-    public static final String INSURANCE_COMPANY_DETAIL_VIEW = "INSURANCE_COMPANY_DETAIL_VIEW";
+    public static final String ROOM_CREATION_VIEW = "ROOM_CREATION_VIEW";
     public static final String ROOM_DETAIL_VIEW = "ROOM_DETAIL_VIEW";
     public static final String INSURANCE_COMPANY_CREATION_VIEW = "INSURANCE_COMPANY_CREATION_VIEW";
     public static final String PAYMENT_MANAGEMENT_VIEW = "PAYMENT_MANAGEMENT_VIEW";
     public static final String PAYMENT_CREATION_VIEW = "PAYMENT_CREATION_VIEW";
     public static final String PAYMENT_DETAIL_VIEW = "PAYMENT_DETAIL_VIEW";
     public static final String MEDICAL_MANAGER_ASSIGNMENT_VIEW = "MEDICAL_MANAGER_ASSIGNMENT_VIEW";
+    public static final String LAB_REQUEST_APPROVAL_VIEW = "LAB_REQUEST_APPROVAL_VIEW";
 
     /* Doctor */
     public static final String DOCTOR_EDIT_PROFILE_VIEW = "DOCTOR_EDIT_PROFILE_VIEW";

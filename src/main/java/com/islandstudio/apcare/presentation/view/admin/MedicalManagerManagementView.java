@@ -65,7 +65,9 @@ public class MedicalManagerManagementView extends javax.swing.JPanel implements 
         navSectionDisplayPanel.add(navigationSectionComponent);
 
         medicalManagerSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Medical Manager");
-        medicalManagerSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
+        medicalManagerSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
+        medicalManagerSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        medicalManagerSearchField.setForeground(ColorPalette.POWDER_SKY);
         medicalManagerTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
         medicalManagerTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
         medicalManagerTabHeading.setForeground(ColorPalette.POWDER_SKY);
@@ -87,19 +89,23 @@ public class MedicalManagerManagementView extends javax.swing.JPanel implements 
     }
 
     private void configureMedicalManagerListTable() {
-        Dimension medicalManagerListTableHeaderPrefSize = medicalManagerListTable.getTableHeader().getPreferredSize();
+        Dimension tableHeaderPrefSize = medicalManagerListTable.getTableHeader().getPreferredSize();
 
-        medicalManagerListTableHeaderPrefSize.height = 35;
+        tableHeaderPrefSize.height = 35;
 
         medicalManagerListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
-        medicalManagerListTable.getTableHeader().setPreferredSize(medicalManagerListTableHeaderPrefSize);
+        medicalManagerListTable.setForeground(ColorPalette.POWDER_SKY);
+        medicalManagerListTable.getTableHeader().setPreferredSize(tableHeaderPrefSize);
         medicalManagerListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        medicalManagerListTable.getTableHeader().setForeground(ColorPalette.POWDER_SKY);
         medicalManagerListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         medicalManagerListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
         medicalManagerListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updateMedicalManagerListTable(String searchQuery) {
+        medicalManagerListScrollPane.getVerticalScrollBar().setValue(0);
+
         if (medicalManagerListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
             defaultTableModel.setRowCount(0);
 

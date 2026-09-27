@@ -1,5 +1,6 @@
 package com.islandstudio.apcare.result;
 
+import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.entity.domain.User;
 
 public interface UserResult {
@@ -17,7 +18,7 @@ public interface UserResult {
     }
 
     sealed interface DeleteUserResult {
-        record Success(String userId) implements DeleteUserResult {}
+        record Success(String userId, Role role) implements DeleteUserResult {}
         record UserNotFound(String message) implements DeleteUserResult {}
         record Error(String errorMessage) implements DeleteUserResult {}
     }

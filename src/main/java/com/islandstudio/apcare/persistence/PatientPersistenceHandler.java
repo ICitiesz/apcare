@@ -54,6 +54,24 @@ public final class PatientPersistenceHandler extends BasePersistenceHandler<Pati
         return new PatientResult.UpdatePatientResult.Success(patient);
     }
 
+    public synchronized PatientResult.DeletePatientResult deletePatientByUserId(String userId) {
+        Patient patient = getPatientByUserId(userId);
+
+        if (patient == null) {
+            return new PatientResult.DeletePatientResult.PatientNotFound(userId);
+        }
+
+        patient.setDeleted(true);
+
+        try {
+            save(patient, true);
+        } catch (Exception e) {
+            return new PatientResult.DeletePatientResult.Error("Error occurred while deleting the patient: " + e.getMessage());
+        }
+
+        return new PatientResult.DeletePatientResult.Success(patient.getPatientId());
+    }
+
     public synchronized Patient getPatientByUserId(String userId) {
         return getAll().stream()
                 .filter(patient -> patient.getUserId().equals(userId) && !patient.isDeleted())

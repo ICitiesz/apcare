@@ -5,7 +5,6 @@
 package com.islandstudio.apcare.presentation.view.admin;
 
 import com.formdev.flatlaf.FlatClientProperties;
-import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
@@ -60,8 +59,6 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
 
     @Override
     public void configureCustomComponent() {
-        FlatSVGIcon userAddBtnIcon = new FlatSVGIcon("resources/icons/user-add4-outline.svg", 20, 20);
-
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentShown(ComponentEvent e) {
@@ -76,11 +73,12 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
         navSectionDisplayPanel.add(navigationSectionComponent);
 
         roomSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Room");
-        roomSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
-        roomAddBtn.setIcon(userAddBtnIcon);
+        roomSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
+        roomSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        roomSearchField.setForeground(ColorPalette.POWDER_SKY);
         roomAddBtn.setForeground(ColorPalette.POWDER_SKY);
         roomAddBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
-        roomAddBtn.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
+        roomAddBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
         roomTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
         roomTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
         roomTabHeading.setForeground(ColorPalette.POWDER_SKY);
@@ -92,10 +90,10 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
 
         configureRoomListTable();
 
-//        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserDetailView(mainPanel, this, navSectionComponentHandler), PanelView.USER_DETAIL_VIEW);
-//        mainPanel.getContentDisplayComponent().registerNestedContentView(new UserCreationView(mainPanel, navSectionComponentHandler), PanelView.USER_CREATION_VIEW);
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new RoomDetailView(mainPanel, this, navSectionComponentHandler), PanelView.ROOM_DETAIL_VIEW);
+        mainPanel.getContentDisplayComponent().registerNestedContentView(new RoomCreationView(mainPanel, navSectionComponentHandler), PanelView.ROOM_CREATION_VIEW);
 
-        roomAddBtn.addActionListener(_ -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.INSURANCE_COMPANY_CREATION_VIEW));
+        roomAddBtn.addActionListener(_ -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.ROOM_CREATION_VIEW));
 
         roomListTable.addMouseListener(new MouseAdapter() {
             @Override
@@ -117,7 +115,7 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
                     return;
                 }
 
-                mainPanel.getContentDisplayComponent().switchContentView(PanelView.INSURANCE_COMPANY_DETAIL_VIEW);
+                mainPanel.getContentDisplayComponent().switchContentView(PanelView.ROOM_DETAIL_VIEW);
             }
         });
 
@@ -139,10 +137,13 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
         tableHeaderPrefSize.height = 35;
 
         roomListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        roomListTable.setForeground(ColorPalette.POWDER_SKY);
         roomListTable.getTableHeader().setPreferredSize(tableHeaderPrefSize);
         roomListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        roomListTable.getTableHeader().setForeground(ColorPalette.POWDER_SKY);
         roomListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         roomListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
+        roomListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updateRoomListTable(String searchQuery) {
@@ -207,7 +208,7 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
         roomTabHeading.setText("Rooms");
 
         roomTabDesc.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        roomTabDesc.setText("Manage room");
+        roomTabDesc.setText("Manage rooms");
 
         javax.swing.GroupLayout roomTabTitlePanelLayout = new javax.swing.GroupLayout(roomTabTitlePanel);
         roomTabTitlePanel.setLayout(roomTabTitlePanelLayout);
@@ -242,7 +243,9 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
 
         roomAddBtn.setText("Add Room");
         roomAddBtn.setIconTextGap(8);
-        roomAddBtn.setMinimumSize(new java.awt.Dimension(80, 20));
+        roomAddBtn.setMaximumSize(new java.awt.Dimension(150, 35));
+        roomAddBtn.setMinimumSize(new java.awt.Dimension(150, 35));
+        roomAddBtn.setPreferredSize(new java.awt.Dimension(150, 35));
 
         javax.swing.GroupLayout searchRoomPanelLayout = new javax.swing.GroupLayout(searchRoomPanel);
         searchRoomPanel.setLayout(searchRoomPanelLayout);
@@ -270,14 +273,14 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
 
             },
             new String [] {
-                "ID", "Room Type", "Room Status", "Room Equipment"
+                "ID", "Room Type", "Room Status"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
+                java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -312,7 +315,7 @@ public class RoomManagementView extends javax.swing.JPanel implements ComponentC
                 .addContainerGap()
                 .addComponent(searchRoomPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(roomListScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 522, Short.MAX_VALUE)
+                .addComponent(roomListScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 520, Short.MAX_VALUE)
                 .addGap(15, 15, 15))
         );
 

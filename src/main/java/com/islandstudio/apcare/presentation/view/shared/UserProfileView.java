@@ -81,6 +81,8 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
         newPasswordLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
         profileIconLabel.setIcon(new FlatSVGIcon("resources/icons/user-square3-outline.svg", 90, 90));
 
+        userDetailScrolPane.getVerticalScrollBar().setUnitIncrement(16);
+
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentShown(ComponentEvent e) {
@@ -316,6 +318,7 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
         fullNameLabel.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
         userIdentitySubPanel.add(fullNameLabel, gridBagConstraints);
 
         roleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -449,8 +452,8 @@ public class UserProfileView extends javax.swing.JPanel implements ComponentConf
             userDetailContainerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(userDetailContainerPanelLayout.createSequentialGroup()
                 .addGap(30, 30, 30)
-                .addComponent(userIdentifyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 282, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(40, 40, 40)
+                .addComponent(userIdentifyPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 306, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(28, 28, 28)
                 .addComponent(userDetailScrolPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
