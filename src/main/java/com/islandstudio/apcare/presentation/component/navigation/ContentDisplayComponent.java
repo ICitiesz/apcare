@@ -55,7 +55,7 @@ public class ContentDisplayComponent {
     public void registerContentView(Role role) {
         switch (role) {
             case ADMIN -> {
-                mainContentPanel.add(new AdminHomeView(), PanelView.ADMIN_HOME_VIEW);
+                mainContentPanel.add(new AdminHomeView(mainPanel), PanelView.ADMIN_HOME_VIEW);
                 mainContentPanel.add(new UserManagementView(mainPanel), PanelView.USER_MANAGEMENT_VIEW);
                 mainContentPanel.add(new MedicalManagerManagementView(mainPanel), PanelView.MEDICAL_MANAGER_MANAGEMENT_VIEW);
                 mainContentPanel.add(new DoctorManagementView(mainPanel), PanelView.DOCTOR_MANAGEMENT_VIEW);

@@ -84,7 +84,6 @@ public class MedicalManagerAssignmentView extends javax.swing.JPanel implements 
         medicalManagerTabDesc.setForeground(ColorPalette.POWDER_SKY);
         setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
 
-        medicalManagerTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
         medicalManagerListContentPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         medicalManagerListContentPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 

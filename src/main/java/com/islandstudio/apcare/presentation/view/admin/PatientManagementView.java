@@ -82,7 +82,6 @@ public class PatientManagementView extends javax.swing.JPanel implements Compone
         patientTabDesc.setForeground(ColorPalette.POWDER_SKY);
         setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
 
-        patientTabTitlePanel.setBackground(ColorPalette.DARK_NAVY_BLUE);
         patientListContentPanel.setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         patientListContentPanel.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 

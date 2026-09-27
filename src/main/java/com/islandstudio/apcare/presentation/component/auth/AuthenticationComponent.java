@@ -6,7 +6,6 @@ package com.islandstudio.apcare.presentation.component.auth;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.ui.FlatTextBorder;
-import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.*;
 import com.islandstudio.apcare.presentation.MainFrame;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
@@ -45,31 +44,6 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
 
         initComponents();
         configureCustomComponent();
-        debugQuickLogin(Role.ADMIN);
-    }
-
-    public void debugQuickLogin(Role role) {
-        switch (role) {
-            case ADMIN -> {
-                authKeyField.setText("admin@hospital.com");
-                passwordField.setText("P@ssw0rd");
-            }
-
-            case PATIENT -> {
-                authKeyField.setText("950505145006");
-                passwordField.setText("P@ssw0rd");
-            }
-
-            case DOCTOR -> {
-                authKeyField.setText("john@hospital.com");
-                passwordField.setText("P@ssw0rd");
-            }
-
-            case MEDICAL_MANAGER -> {
-                authKeyField.setText("robert@hospital.com");
-                passwordField.setText("P@ssw0rd");
-            }
-        }
     }
 
     @Override
