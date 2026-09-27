@@ -6,6 +6,7 @@ public final class PanelView {
     public static final String REGISTRATION_VIEW = "REGISTRATION_VIEW";
     public static final String LANDING_VIEW = "LANDING_VIEW";
     public static final String MAIN_PANEL = "MAIN_PANEL";
+    public static final String LOADING_VIEW = "LOADING_VIEW";
     public static final String USER_PROFILE_VIEW = "USER_PROFILE_VIEW";
 
     /* Admin */

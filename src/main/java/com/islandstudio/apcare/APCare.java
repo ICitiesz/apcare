@@ -26,7 +26,7 @@ public class APCare {
         EventQueue.invokeLater(() -> {
             mainFrame = new MainFrame();
             mainFrame.setVisible(true);
-            mainFrame.switchView(PanelView.LANDING_VIEW);
+            mainFrame.switchView(PanelView.LOADING_VIEW);
         });
     }
 

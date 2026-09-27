@@ -75,7 +75,7 @@ public class ContentDisplayComponent {
                 mainContentPanel.add(new PatientMedicalRecord(), PanelView.PATIENT_MEDICAL_RECORD_VIEW);
                 mainContentPanel.add(new UserProfileView(mainPanel), PanelView.USER_PROFILE_VIEW);
 
-                switchContentView(PanelView.DIGITAL_PRESCRIPTION_VIEW); // Switch to your default view
+                switchContentView(PanelView.LOG_VITAL_SIGNS_VIEW); // Switch to your default view
             }
 
             case PATIENT -> {
