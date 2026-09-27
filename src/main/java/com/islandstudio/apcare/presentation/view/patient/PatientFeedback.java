@@ -4,6 +4,7 @@
  */
 package com.islandstudio.apcare.presentation.view.patient;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.PaymentStatus;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
@@ -84,6 +85,8 @@ public class PatientFeedback extends javax.swing.JPanel implements ComponentConf
 
         lblSelectedPaymentId.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
         lblSelectedPaymentId.setForeground(ColorPalette.POWDER_SKY);
+        
+        jScrollPane1.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
 
         addComponentListener(new ComponentAdapter () {
             @Override
