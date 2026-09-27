@@ -130,7 +130,6 @@ public class RoomDetailView extends javax.swing.JPanel implements ComponentConfi
                     switch (result) {
                         case RoomResult.UpdateRoomResult.Success(_) -> {
                             JOptionPane.showMessageDialog(mainPanel, "Room detail updated successfully.", "Update Room Detail", JOptionPane.INFORMATION_MESSAGE);
-                            mainPanel.getContentDisplayComponent().switchContentView(PanelView.ROOM_MANAGEMENT_VIEW);
                         }
 
                         case RoomResult.UpdateRoomResult.RoomNotFound(_) -> {
