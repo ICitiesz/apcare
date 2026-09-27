@@ -227,6 +227,11 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
             }
 
             case DOCTOR -> {
+                navDrawerButtons.add(new NavigationDrawerButton("Log Vital Signs", "resources/icons/pulse-outline.svg")
+                        .onNavContentButtonPressed(ActionCommand.RENDER_LOG_VITAL_SIGNS_VIEW, (_)
+                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.LOG_VITAL_SIGNS_VIEW))
+                );
+
                 navDrawerButtons.add(new NavigationDrawerButton("Digital Prescription", "resources/icons/pills2-outline.svg")
                         .onNavContentButtonPressed(ActionCommand.RENDER_DIGITAL_PRESCRIPTION_VIEW, (_)
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.DIGITAL_PRESCRIPTION_VIEW))
@@ -235,11 +240,6 @@ public class NavigationDrawerComponent extends javax.swing.JPanel implements Com
                 navDrawerButtons.add(new NavigationDrawerButton("Lab Request", "resources/icons/test-tube-outline.svg")
                         .onNavContentButtonPressed(ActionCommand.RENDER_LAB_REQUEST_VIEW, (_)
                                 -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.LAB_REQUEST_VIEW))
-                );
-
-                navDrawerButtons.add(new NavigationDrawerButton("Log Vital Signs", "resources/icons/pulse-outline.svg")
-                        .onNavContentButtonPressed(ActionCommand.RENDER_LOG_VITAL_SIGNS_VIEW, (_)
-                                -> mainPanel.getContentDisplayComponent().switchContentView(PanelView.LOG_VITAL_SIGNS_VIEW))
                 );
 
                 navDrawerButtons.add(new NavigationDrawerButton("Patient Medical Record", "resources/icons/clipboard-text-outline.svg")
