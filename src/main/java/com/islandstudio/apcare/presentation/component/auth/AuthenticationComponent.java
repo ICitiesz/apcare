@@ -59,6 +59,9 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
                 AuthenticationComponent.this.landingView.getAuthDisplayPanel().setPreferredSize(AuthenticationComponent.this.getPreferredSize());
                 revalidate();
                 repaint();
+
+                authKeyField.setText("");
+                passwordField.setText("");
             }
         });
 
@@ -67,10 +70,8 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
         sectionSeprator.setForeground(new Color(100, 100, 100, 128));
         authKeyField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "National ID (IC)"); // Default
         passwordField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Password");
-        passwordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true");
-
+        passwordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true; arc: 15;");
         authKeyField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
-        passwordField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
 
         registerLabel.addMouseListener(new MouseAdapter() {
             @Override
