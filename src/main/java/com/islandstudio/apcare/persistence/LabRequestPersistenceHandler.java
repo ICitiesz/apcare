@@ -4,8 +4,10 @@
  */
 package com.islandstudio.apcare.persistence;
 
-import com.islandstudio.apcare.entity.domain.LabRequest;
+import com.islandstudio.apcare.entity.LabRequest;
+import com.islandstudio.apcare.result.LabRequestResult;
 import com.islandstudio.apcare.utils.DataUtil;
+
 import java.io.File;
 import java.time.LocalDate;
 
@@ -17,6 +19,34 @@ public final class LabRequestPersistenceHandler extends BasePersistenceHandler<L
     public LabRequestPersistenceHandler(File persistenceFile)
     {
         super(persistenceFile);
+    }
+
+    public synchronized LabRequest getByRoomIdAndStatus(String roomId, String requestStatus)
+    {
+        return getAll().stream()
+                .filter(request -> request.getRoomId() != null && request.getRoomId().equals(roomId) && request.getRequestStatus().equalsIgnoreCase(requestStatus))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public synchronized LabRequestResult.UpdateLabRequestResult updateLabRequest(LabRequest labRequest)
+    {
+        boolean isExist = getAll().stream()
+                .anyMatch(request -> request.getRequestId().equals(labRequest.getRequestId()));
+
+        if (!isExist) {
+            return new LabRequestResult.UpdateLabRequestResult.LabRequestNotFound(labRequest.getRequestId());
+        }
+
+        try
+        {
+            save(labRequest, true);
+            return new LabRequestResult.UpdateLabRequestResult.Success(labRequest);
+        }
+        catch (Exception e)
+        {
+            return new LabRequestResult.UpdateLabRequestResult.Error("Failed to update lab request: " + e.getMessage());
+        }
     }
 
     @Override

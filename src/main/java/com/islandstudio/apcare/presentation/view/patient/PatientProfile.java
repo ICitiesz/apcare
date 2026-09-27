@@ -5,8 +5,8 @@
 package com.islandstudio.apcare.presentation.view.patient;
 
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Patient;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.Patient;
+import com.islandstudio.apcare.entity.User;
 
 /**
  *

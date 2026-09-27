@@ -4,7 +4,7 @@ import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
-import com.islandstudio.apcare.entity.domain.*;
+import com.islandstudio.apcare.entity.*;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.*;
@@ -161,7 +161,7 @@ public class LabRequest extends javax.swing.JPanel implements ComponentConfigura
             return;
         }
 
-        List<com.islandstudio.apcare.entity.domain.LabRequest> requests = AppContext
+        List<com.islandstudio.apcare.entity.LabRequest> requests = AppContext
                 .getContext().getLabRequestPersistenceHandler().getAll();
         AppContext.getContext().getMedicalRecordPersistenceHandler().getAll().stream()
                 .filter(record -> !record.isDeleted())
@@ -203,7 +203,7 @@ public class LabRequest extends javax.swing.JPanel implements ComponentConfigura
                 ? availableTestTypes.get(index) : null;
     }
 
-    private com.islandstudio.apcare.entity.domain.LabRequest getPendingRequest(String recordId)
+    private com.islandstudio.apcare.entity.LabRequest getPendingRequest(String recordId)
     {
         return AppContext.getContext().getLabRequestPersistenceHandler().getAll().stream()
                 .filter(request -> !request.isDeleted())
@@ -237,7 +237,7 @@ public class LabRequest extends javax.swing.JPanel implements ComponentConfigura
         patientNameTextField.setText(getPatientName(selectedPatientId));
         recordIdTextField.setText(selectedRecordId);
         diagnosisTextField.setText(record.getDiagnosis());
-        com.islandstudio.apcare.entity.domain.LabRequest pendingRequest =
+        com.islandstudio.apcare.entity.LabRequest pendingRequest =
                 getPendingRequest(selectedRecordId);
         if (pendingRequest == null)
         {
@@ -271,7 +271,7 @@ public class LabRequest extends javax.swing.JPanel implements ComponentConfigura
     private String getNextRequestId()
     {
         int maximum = AppContext.getContext().getLabRequestPersistenceHandler().getAll()
-                .stream().map(com.islandstudio.apcare.entity.domain.LabRequest::getRequestId)
+                .stream().map(com.islandstudio.apcare.entity.LabRequest::getRequestId)
                 .filter(id -> id != null && id.matches("REQ\\d{5}"))
                 .mapToInt(id -> Integer.parseInt(id.substring(3)))
                 .max().orElse(0);
@@ -336,7 +336,7 @@ public class LabRequest extends javax.swing.JPanel implements ComponentConfigura
             return;
         }
 
-        com.islandstudio.apcare.entity.domain.LabRequest previousRequest =
+        com.islandstudio.apcare.entity.LabRequest previousRequest =
                 editingRequestId == null ? null : AppContext.getContext()
                         .getLabRequestPersistenceHandler().getById(editingRequestId);
         if (editingRequestId != null && (previousRequest == null
@@ -364,8 +364,8 @@ public class LabRequest extends javax.swing.JPanel implements ComponentConfigura
 
         LocalDate requestDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         boolean isUpdate = previousRequest != null;
-        com.islandstudio.apcare.entity.domain.LabRequest request =
-                new com.islandstudio.apcare.entity.domain.LabRequest(
+        com.islandstudio.apcare.entity.LabRequest request =
+                new com.islandstudio.apcare.entity.LabRequest(
                         isUpdate ? previousRequest.getRequestId() : getNextRequestId(),
                         requestDate,
                         (String) priorityComboBox.getSelectedItem(),

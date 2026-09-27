@@ -3,8 +3,8 @@ package com.islandstudio.apcare.presentation.view.doctor;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.entity.domain.Patient;
+import com.islandstudio.apcare.entity.MedicalRecord;
+import com.islandstudio.apcare.entity.Patient;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.*;

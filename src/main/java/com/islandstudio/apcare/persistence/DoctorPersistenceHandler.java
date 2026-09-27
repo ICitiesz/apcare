@@ -2,8 +2,8 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.constant.Specialization;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.Doctor;
+import com.islandstudio.apcare.entity.User;
 import com.islandstudio.apcare.result.DoctorResult;
 import com.islandstudio.apcare.utils.DataUtil;
 
@@ -40,6 +40,25 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
         save(doctor, false);
 
         return doctor;
+    }
+
+    public synchronized DoctorResult.DeleteDoctorResult deleteDoctorByUserId(String userId) {
+        Doctor doctor = getDoctorByUserId(userId);
+
+        if (doctor == null) {
+            return new DoctorResult.DeleteDoctorResult.DoctorNotFound("Doctor not found with the given user id!");
+        }
+
+        doctor.setDeleted(true);
+
+        try {
+            save(doctor, false);
+        }
+        catch (Exception e) {
+            return new DoctorResult.DeleteDoctorResult.Error("Error occurred while deleting the doctor: " + e.getMessage());
+        }
+
+        return new DoctorResult.DeleteDoctorResult.Success(doctor.getDoctorId());
     }
 
     public synchronized Doctor updateDoctorForDepartment(Doctor doctor,

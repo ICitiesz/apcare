@@ -21,9 +21,15 @@ public final class ActionCommand {
     public static final String RENDER_ROOM_MANAGEMENT_VIEW = "render-room-management-view";
     public static final String RENDER_PAYMENT_MANAGEMENT_VIEW = "render-payment-management-view";
     public static final String RENDER_ASSIGN_MEDICAL_MANAGER_VIEW = "render-assign-medical-manager-view";
+    public static final String RENDER_LAB_REQUEST_APPROVAL_VIEW = "render-lab-request-approval-view";
     public static final String ADD_USER = "add-user";
+    public static final String REMOVE_USER = "remove-user";
     public static final String ADD_INSURANCE_COMPANY = "add-insurance-company";
     public static final String CREATE_PAYMENT = "create-payment";
+    public static final String ADD_ROOM = "add-room";
+    public static final String UPDATE_ROOM = "update-room";
+    public static final String MARK_LAB_REQUEST_AS_COMPLETED = "mark-lab-request-as-completed";
+    public static final String UNASSIGN_LAB_REQUEST = "unassign-lab-request";
 
     /* Medical Manager */
     public static final String RENDER_MEDICAL_MANAGER_DEPARTMENT_VIEW = "render-medical-manager-department-view";

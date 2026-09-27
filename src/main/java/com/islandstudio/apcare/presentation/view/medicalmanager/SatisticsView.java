@@ -6,8 +6,8 @@ package com.islandstudio.apcare.presentation.view.medicalmanager;
 
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
-import com.islandstudio.apcare.entity.domain.Feedback;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
+import com.islandstudio.apcare.entity.Feedback;
+import com.islandstudio.apcare.entity.MedicalManager;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.table.DefaultTableModel;

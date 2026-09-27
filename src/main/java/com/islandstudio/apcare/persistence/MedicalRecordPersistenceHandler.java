@@ -4,7 +4,7 @@
  */
 package com.islandstudio.apcare.persistence;
 
-import com.islandstudio.apcare.entity.domain.MedicalRecord;
+import com.islandstudio.apcare.entity.MedicalRecord;
 import java.io.File;
 import java.time.LocalDate;
 

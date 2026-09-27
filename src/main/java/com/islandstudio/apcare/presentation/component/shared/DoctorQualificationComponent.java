@@ -11,6 +11,7 @@ import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import javax.swing.*;
+import java.awt.*;
 import java.util.Arrays;
 import java.util.regex.Pattern;
 
@@ -37,7 +38,7 @@ public class DoctorQualificationComponent extends javax.swing.JPanel implements 
 
     @Override
     public void configureCustomComponent() {
-        setBackground(ColorPalette.LIGHTER_COSMIC_NAVY);
+        setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
 
         qualificationTitleLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(15f));
@@ -53,7 +54,12 @@ public class DoctorQualificationComponent extends javax.swing.JPanel implements 
 
         qualificationField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Qualification");
         qualificationField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
+        qualificationField.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
+        qualificationField.setForeground(ColorPalette.POWDER_SKY);
         qualificationListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
+        qualificationList.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
+        qualificationList.setForeground(ColorPalette.POWDER_SKY);
+        removeQualificationBtn.setBackground(ColorPalette.BLOOD);
 
         qualificationList.addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {

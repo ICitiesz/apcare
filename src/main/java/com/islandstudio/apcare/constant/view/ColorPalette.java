@@ -23,6 +23,7 @@ public final class ColorPalette {
     public static final Color PASTEL_VIOLET = Color.decode("#D4ADFC");
     public static final Color VIVID_AZURE = Color.decode("#1B4EF5");
     public static final Color DARKER_VIVID_AZURE = Color.decode("#13349b");
+    public static final Color BLOOD = Color.decode("#9b1313");
     public static final Color CLOUD_VIOLET = Color.decode("#F7DCFF");
     public static final Color POWDER_SKY = Color.decode("#D6E3FF");
     public static final Color ICE_GLASS = Color.decode("#DFF7FF");

@@ -5,10 +5,10 @@ import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
-import com.islandstudio.apcare.entity.domain.Appointment;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalRecord;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.Appointment;
+import com.islandstudio.apcare.entity.Doctor;
+import com.islandstudio.apcare.entity.MedicalRecord;
+import com.islandstudio.apcare.entity.User;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.*;

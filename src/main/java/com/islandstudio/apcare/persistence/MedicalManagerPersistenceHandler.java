@@ -5,8 +5,9 @@
 package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.MedicalManager;
+import com.islandstudio.apcare.entity.User;
+import com.islandstudio.apcare.result.MedicalManagerResult;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
@@ -54,6 +55,24 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
                 .filter(medicalManager -> medicalManager.getUserId().equals(userId) && !medicalManager.isDeleted())
                 .findFirst()
                 .orElse(null);
+    }
+
+    public synchronized MedicalManagerResult.DeleteMedicalManagerResult deleteMedicalManagerByUserId(String userId) {
+        MedicalManager medicalManager = getMedicalManagerByUserId(userId);
+
+        if (medicalManager == null) {
+            return new MedicalManagerResult.DeleteMedicalManagerResult.MedicalManagerNotFound("Medical Manager not found with the given user id!");
+        }
+
+        medicalManager.setDeleted(true);
+
+        try {
+            save(medicalManager, false);
+        } catch (Exception e) {
+            return new MedicalManagerResult.DeleteMedicalManagerResult.Error("Error occurred while deleting the medical manager!");
+        }
+
+        return new MedicalManagerResult.DeleteMedicalManagerResult.Success(medicalManager.getMedicalManagerId());
     }
 
     @Override

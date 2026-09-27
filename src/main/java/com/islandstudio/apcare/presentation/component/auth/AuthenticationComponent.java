@@ -6,7 +6,6 @@ package com.islandstudio.apcare.presentation.component.auth;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.ui.FlatTextBorder;
-import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.*;
 import com.islandstudio.apcare.presentation.MainFrame;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
@@ -45,31 +44,6 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
 
         initComponents();
         configureCustomComponent();
-        debugQuickLogin(Role.ADMIN);
-    }
-
-    public void debugQuickLogin(Role role) {
-        switch (role) {
-            case ADMIN -> {
-                authKeyField.setText("admin@hospital.com");
-                passwordField.setText("P@ssw0rd");
-            }
-
-            case PATIENT -> {
-                authKeyField.setText("950505145006");
-                passwordField.setText("P@ssw0rd");
-            }
-
-            case DOCTOR -> {
-                authKeyField.setText("john@hospital.com");
-                passwordField.setText("P@ssw0rd");
-            }
-
-            case MEDICAL_MANAGER -> {
-                authKeyField.setText("robert@hospital.com");
-                passwordField.setText("P@ssw0rd");
-            }
-        }
     }
 
     @Override
@@ -121,11 +95,13 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
         greetingLabel2.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
         greetingLabel2.setForeground(ColorPalette.FOREST_GRAPHITE);
 
-        authKeyField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f));
-        passwordField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f));
+        authKeyField.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
+        authKeyField.setForeground(ColorPalette.POWDER_SKY);
+        passwordField.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
+        passwordField.setForeground(ColorPalette.POWDER_SKY);
 
-        registerLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(12.5f));
-        authOptionLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(12.5f));
+        registerLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
+        authOptionLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
     }
 
     private void switchAuthOption(MouseEvent e) {
