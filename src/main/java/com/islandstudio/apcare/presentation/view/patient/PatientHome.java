@@ -86,7 +86,10 @@ public class PatientHome extends javax.swing.JPanel implements ComponentConfigur
         pnlPayCard.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
         pnlMedicineCard.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
         pnlMetricsCard.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
-        
+
+        btnQuickPay.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        btnQuickPay.setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        btnQuickPay.setForeground(ColorPalette.POWDER_SKY);
     }
 
     public void loadDashBoard(){
