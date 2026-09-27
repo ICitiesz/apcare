@@ -2,9 +2,7 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.constant.Job;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.MedicalManager;
-import com.islandstudio.apcare.entity.domain.Roster;
+import com.islandstudio.apcare.entity.Roster;
 import com.islandstudio.apcare.utils.DataUtil;
 import java.time.*;
 

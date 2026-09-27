@@ -11,12 +11,13 @@ import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Appointment;
-import com.islandstudio.apcare.entity.domain.Doctor;
-import com.islandstudio.apcare.entity.domain.Patient;
-import com.islandstudio.apcare.entity.domain.Payment;
+import com.islandstudio.apcare.entity.Appointment;
+import com.islandstudio.apcare.entity.Doctor;
+import com.islandstudio.apcare.entity.Patient;
+import com.islandstudio.apcare.entity.Payment;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
+import com.islandstudio.apcare.presentation.component.admin.PaymentStatusComboBoxFieldComponent;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
 import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
 
@@ -155,6 +156,12 @@ public class PaymentDetailView extends javax.swing.JPanel implements ComponentCo
                 },
                 () -> JOptionPane.showMessageDialog(mainPanel, "Please review the payment information again!", "Incomplete Information", JOptionPane.ERROR_MESSAGE),
                 () -> {
+                    int confirmation = JOptionPane.showConfirmDialog(mainPanel, "Are you sure you want to update this payment?", "Update Payment Confirmation", JOptionPane.YES_NO_OPTION);
+
+                    if (confirmation != JOptionPane.YES_OPTION) {
+                        return;
+                    }
+
                     Payment payment = paymentManagementView.getSelectedPayment();
 
                     payment.setLabFee(labFeeFieldComponent.getFieldValue());
@@ -162,6 +169,8 @@ public class PaymentDetailView extends javax.swing.JPanel implements ComponentCo
                     payment.setDiscountAmount(discounrtAmountFieldComponent.getFieldValue());
                     payment.setPaymentStatus(PaymentStatus.fromString(paymentStatusComboBoxFieldComponent.getFieldValue()));
                     payment.setIsInsured(isIssueCheckbox.isSelected());
+
+                    payment = AppContext.getContext().getPaymentPersistenceHandler().updatePayment(payment);
 
                     if (payment != null) {
                         JOptionPane.showMessageDialog(mainPanel, "Payment updated successfully!", "Update Payment", JOptionPane.INFORMATION_MESSAGE);
@@ -248,7 +257,7 @@ public class PaymentDetailView extends javax.swing.JPanel implements ComponentCo
         discountAmountLabel = new javax.swing.JLabel();
         finalAmountLabel = new javax.swing.JLabel();
         baseConsultanRateComponent = new com.islandstudio.apcare.presentation.component.admin.CurrencyFieldComponent(150, 40);
-        paymentStatusComboBoxFieldComponent = new com.islandstudio.apcare.presentation.component.shared.PaymentStatusComboBoxFieldComponent();
+        paymentStatusComboBoxFieldComponent = new PaymentStatusComboBoxFieldComponent();
         updatePaymentBtn = new com.islandstudio.apcare.presentation.component.shared.InsertUpdateInfoButton(mainPanel, ActionCommand.CREATE_PAYMENT, 150, 40);
         labFeeFieldComponent = new com.islandstudio.apcare.presentation.component.admin.CurrencyFieldComponent(150, 40);
         medicalFeeFieldComponent = new com.islandstudio.apcare.presentation.component.admin.CurrencyFieldComponent(150, 40);
@@ -590,7 +599,7 @@ public class PaymentDetailView extends javax.swing.JPanel implements ComponentCo
     private javax.swing.JLabel paymentDateLabel;
     private javax.swing.JPanel paymentDetailPanel;
     private javax.swing.JPanel paymentInfoPanelContainer;
-    private com.islandstudio.apcare.presentation.component.shared.PaymentStatusComboBoxFieldComponent paymentStatusComboBoxFieldComponent;
+    private PaymentStatusComboBoxFieldComponent paymentStatusComboBoxFieldComponent;
     private javax.swing.JPanel selectedAppointmentInfoPanel;
     private javax.swing.JLabel selectedPaymentLabel;
     private com.islandstudio.apcare.presentation.component.admin.CurrencyFieldComponent totalAmountFieldComponent;

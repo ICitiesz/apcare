@@ -1,4 +1,4 @@
-package com.islandstudio.apcare.entity.domain;
+package com.islandstudio.apcare.entity;
 
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.PaymentStatus;

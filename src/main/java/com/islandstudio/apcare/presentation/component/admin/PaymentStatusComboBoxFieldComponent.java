@@ -1,8 +1,9 @@
-package com.islandstudio.apcare.presentation.component.shared;
+package com.islandstudio.apcare.presentation.component.admin;
 
 import com.islandstudio.apcare.constant.PaymentStatus;
 import com.islandstudio.apcare.constant.view.ValidationHintType;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
+import com.islandstudio.apcare.presentation.component.shared.ValidatableFieldComponent;
 
 import javax.swing.*;
 import java.awt.event.FocusAdapter;
@@ -64,7 +65,7 @@ public class PaymentStatusComboBoxFieldComponent extends ValidatableFieldCompone
 
     @Override
     public boolean isFieldValid() {
-        return !getFieldValue().isBlank() && isHintEmpty();
+        return !getFieldValue().equals("Select Payment Status") && isHintEmpty();
     }
 
     @Override

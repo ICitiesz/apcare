@@ -9,7 +9,7 @@ import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Doctor;
+import com.islandstudio.apcare.entity.Doctor;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
@@ -73,7 +73,9 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
         navSectionDisplayPanel.add(navigationSectionComponent);
 
         doctorSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search Doctor");
-        doctorSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 12;");
+        doctorSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
+        doctorSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        doctorSearchField.setForeground(ColorPalette.POWDER_SKY);
         doctorTabHeading.setFont(FontManager.getGoogleSansMedium().deriveFont(28f).deriveFont(Font.BOLD));
         doctorTabDesc.setFont(FontManager.getGoogleSansMedium().deriveFont(18f));
         doctorTabHeading.setForeground(ColorPalette.POWDER_SKY);
@@ -123,19 +125,23 @@ public class DoctorManagementView extends javax.swing.JPanel implements Componen
     }
 
     private void configureDoctorListTable() {
-        Dimension doctorListTableHeaderPrefSize = doctorListTable.getTableHeader().getPreferredSize();
+        Dimension tableHeaderPrefSize = doctorListTable.getTableHeader().getPreferredSize();
 
-        doctorListTableHeaderPrefSize.height = 35;
+        tableHeaderPrefSize.height = 35;
 
         doctorListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
-        doctorListTable.getTableHeader().setPreferredSize(doctorListTableHeaderPrefSize);
+        doctorListTable.setForeground(ColorPalette.POWDER_SKY);
+        doctorListTable.getTableHeader().setPreferredSize(tableHeaderPrefSize);
         doctorListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        doctorListTable.getTableHeader().setForeground(ColorPalette.POWDER_SKY);
         doctorListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         doctorListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
         doctorListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updateDoctorListTable(String searchQuery) {
+        doctorListScrollPane.getVerticalScrollBar().setValue(0);
+
         if (doctorListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
             defaultTableModel.setRowCount(0);
 

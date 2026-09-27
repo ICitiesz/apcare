@@ -4,7 +4,7 @@
  */
 package com.islandstudio.apcare.persistence;
 
-import com.islandstudio.apcare.entity.domain.Prescription;
+import com.islandstudio.apcare.entity.Prescription;
 import com.islandstudio.apcare.utils.DataUtil;
 import java.io.File;
 import java.time.LocalDate;

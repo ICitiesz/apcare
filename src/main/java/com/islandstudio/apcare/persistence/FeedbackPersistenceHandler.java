@@ -5,13 +5,10 @@
 package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Feedback;
-import com.islandstudio.apcare.entity.domain.Payment;
+import com.islandstudio.apcare.entity.Feedback;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;
-import java.util.List;
-import java.util.Objects;
 
 
 public final class FeedbackPersistenceHandler extends BasePersistenceHandler<Feedback> {

@@ -4,11 +4,12 @@
  */
 package com.islandstudio.apcare.presentation.view.patient;
 
+import com.formdev.flatlaf.FlatClientProperties;
 import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
-import com.islandstudio.apcare.entity.domain.*;
+import com.islandstudio.apcare.entity.*;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
 import javax.swing.*;
@@ -37,6 +38,7 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
     public PatientMedicineRecord() {
         initComponents();
         
+        tblMedicine.setModel(model);
         tblMedicine.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         
         configureCustomComponent();
@@ -65,6 +67,10 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
         lblDoctorNote.setForeground(ColorPalette.POWDER_SKY);
         lblPresMed.setForeground(ColorPalette.POWDER_SKY);
         jLabel1.setForeground(ColorPalette.POWDER_SKY);
+        
+        jPanel1.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
+        jPanel2.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
+        jScrollPane1.putClientProperty(FlatClientProperties.STYLE, "arc: 5;");
 
         addComponentListener(new ComponentAdapter(){
             @Override
@@ -81,13 +87,16 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
         if(currentUser == null)return;
         
         Patient patient = AppContext.getContext().getPatientPersistenceHandler()
-                .getById(currentUser.getUserId());
+                .getPatientByUserId(currentUser.getUserId());
         
-        String patientId = patient.getPatientId();
+        String patientId = (patient != null) ? patient.getPatientId() : null;
         String userId = currentUser.getUserId();
         
         List<Prescription> prescriptions = AppContext.getContext()
                 .getPrescriptionPersistenceHandler().getAll();
+        
+        List<PrescriptionDetail> prescriptionDetails = AppContext.getContext()
+                .getPrescriptionDetailPersistenceHandler().getAll();
         
         for (Prescription p : prescriptions){
             if (p != null && !p.isDeleted()){
@@ -95,9 +104,6 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
                         (p.getPatientId().equalsIgnoreCase(patientId) || p.getPatientId().equalsIgnoreCase(userId));
                 
                 if (ownPrescription){
-                    List<PrescriptionDetail> prescriptionDetails = AppContext.getContext()
-                            .getPrescriptionDetailPersistenceHandler().getAll();
-                    
                     String date = p.getIssueDate().toString();
                     
                     for (PrescriptionDetail d : prescriptionDetails){
@@ -156,8 +162,12 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
                     .getMedicalRecordPersistenceHandler().getById(prescription.getRecordId());
             
             if (record !=null){
-                lblDiagnosis.setText("Diagnosis: "+record.getDiagnosis());
+                lblDiagnosis.setText("Diagnosis: " + (record.getDiagnosis() != null ? record.getDiagnosis() : "--"));
+                String notes = record.getConsultationNotes();
                 lblDoctorNote.setText("Doctor Note: "+record.getConsultationNotes() != null ? record.getConsultationNotes() : "N/A");
+            } else{
+                lblDiagnosis.setText("Diagnosis: --");
+                lblDoctorNote.setText("Doctor Note: N/A");                
             }
         }
     }
@@ -183,9 +193,9 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
         lblPresMed = new javax.swing.JLabel();
 
         setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 15, 15, 15));
-        setLayout(new java.awt.BorderLayout());
+        setLayout(new java.awt.BorderLayout(5, 5));
 
-        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Prescription Details"));
+        jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Prescription Details", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Microsoft YaHei UI", 1, 18))); // NOI18N
         jPanel1.setLayout(new java.awt.GridLayout(2, 2, 10, 10));
 
         lblPrescriptionId.setText("Prescription ID: --");
@@ -217,7 +227,7 @@ public class PatientMedicineRecord extends javax.swing.JPanel implements Compone
 
         add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
-        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Detailed Consultation View"));
+        jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Detailed Consultation View", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Microsoft YaHei UI", 1, 18))); // NOI18N
         jPanel2.setLayout(new java.awt.GridLayout(3, 1, 5, 5));
 
         lblDoctorNote.setText("Doctor Note: --");

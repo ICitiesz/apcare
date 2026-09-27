@@ -3,7 +3,10 @@ package com.islandstudio.apcare.persistence;
 import com.islandstudio.apcare.constant.Gender;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.User;
+import com.islandstudio.apcare.result.DoctorResult;
+import com.islandstudio.apcare.result.MedicalManagerResult;
+import com.islandstudio.apcare.result.PatientResult;
 import com.islandstudio.apcare.result.UserResult;
 import com.islandstudio.apcare.utils.DataUtil;
 
@@ -86,6 +89,48 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
         save(user, true);
 
         return new UserResult.UpdateUserResult.Success(user);
+    }
+
+    public synchronized UserResult.DeleteUserResult deleteUser(String userId) {
+        User user = getById(userId);
+
+        if (user == null) {
+            return new UserResult.DeleteUserResult.UserNotFound("User not found with the given user id!");
+        }
+
+        try {
+            switch (user.getRole()) {
+                case ADMIN -> {}
+                case MEDICAL_MANAGER -> {
+                    MedicalManagerResult.DeleteMedicalManagerResult result = AppContext.getContext().getMedicalManagerPersistenceHandler().deleteMedicalManagerByUserId(userId);
+
+                    if (result instanceof MedicalManagerResult.DeleteMedicalManagerResult.Error) {
+                        return new UserResult.DeleteUserResult.Error("Error occurred while deleting the medical manager!");
+                    }
+                }
+
+                case DOCTOR -> {
+                    DoctorResult.DeleteDoctorResult result = AppContext.getContext().getDoctorPersistenceHandler().deleteDoctorByUserId(userId);
+
+                    if (result instanceof DoctorResult.DeleteDoctorResult.Error) {
+                        return new UserResult.DeleteUserResult.Error("Error occurred while deleting the doctor!");
+                    }
+                }
+
+                case PATIENT -> {
+                    PatientResult.DeletePatientResult result = AppContext.getContext().getPatientPersistenceHandler().deletePatientByUserId(userId);
+
+                    if (result instanceof PatientResult.DeletePatientResult.Error) {
+                        return new UserResult.DeleteUserResult.Error("Error occurred while deleting the patient!");
+                    }
+                }
+            }
+            softDeleteById(userId);
+        } catch (Exception e) {
+            return new UserResult.DeleteUserResult.Error("Error occurred while deleting the user!");
+        }
+
+        return new UserResult.DeleteUserResult.Success(user.getUserId(), user.getRole());
     }
 
     public synchronized User getUserByEmail(String email) {

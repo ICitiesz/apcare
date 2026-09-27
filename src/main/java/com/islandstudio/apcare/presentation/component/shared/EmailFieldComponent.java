@@ -21,6 +21,7 @@ public class EmailFieldComponent extends ValidatableFieldComponent<String> imple
 
     private final JTextField emailField;
     private RoleComboBoxFieldComponent roleComboBoxFieldComponent;
+    private boolean isEmailRequired;
 
     public EmailFieldComponent() {
         this(280, 40);
@@ -92,12 +93,16 @@ public class EmailFieldComponent extends ValidatableFieldComponent<String> imple
         });
     }
 
+    public void setEmailRequired(boolean isEmailRequired) {
+        this.isEmailRequired = isEmailRequired;
+    }
+
     public void setRoleComboBoxFieldComponent(RoleComboBoxFieldComponent roleComboBoxFieldComponent) {
         this.roleComboBoxFieldComponent = roleComboBoxFieldComponent;
     }
 
     private void validationNotEmpty() {
-        boolean isRequired = roleComboBoxFieldComponent != null && roleComboBoxFieldComponent.isEmailRequired();
+        boolean isRequired = isEmailRequired || (roleComboBoxFieldComponent != null && roleComboBoxFieldComponent.isEmailRequired());
 
         if (isRequired && getFieldValue().isBlank()) {
             addHint(ValidationHintType.EMPTY_VALUE, "Email required");
@@ -145,7 +150,11 @@ public class EmailFieldComponent extends ValidatableFieldComponent<String> imple
 
     @Override
     public boolean isFieldValid() {
-        return !getFieldValue().isBlank() && isHintEmpty();
+        boolean isRequired = isEmailRequired || (roleComboBoxFieldComponent != null && roleComboBoxFieldComponent.isEmailRequired());
+
+        if (isRequired && getFieldValue().isBlank()) {
+            return false;
+        } else return isHintEmpty();
     }
 
     @Override

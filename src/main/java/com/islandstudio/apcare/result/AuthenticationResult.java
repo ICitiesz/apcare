@@ -8,7 +8,7 @@ public sealed interface AuthenticationResult permits
         AuthenticationResult.Error
 
 {
-    record Success(Role role) implements AuthenticationResult {}
+    record Success(Role role, boolean isActive, boolean isDeleted) implements AuthenticationResult {}
     record InvalidCredentials() implements AuthenticationResult {}
     record Error(String errorMessage) implements AuthenticationResult {}
 }

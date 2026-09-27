@@ -6,7 +6,7 @@ package com.islandstudio.apcare.persistence;
 
 import com.islandstudio.apcare.constant.AppointmentStatus;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.Appointment;
+import com.islandstudio.apcare.entity.Appointment;
 import com.islandstudio.apcare.utils.DataUtil;
 
 import java.io.File;

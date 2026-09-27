@@ -10,7 +10,7 @@ import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.FontManager;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.User;
+import com.islandstudio.apcare.entity.User;
 import com.islandstudio.apcare.presentation.MainPanel;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationSectionComponent;
@@ -77,6 +77,7 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
         userSearchField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Search User");
         userSearchField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
         userSearchField.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
+        userSearchField.setForeground(ColorPalette.POWDER_SKY);
         userAddBtn.setForeground(ColorPalette.POWDER_SKY);
         userAddBtn.setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
         userAddBtn.setBackground(ColorPalette.DARKER_VIVID_AZURE);
@@ -183,19 +184,23 @@ public class UserManagementView extends javax.swing.JPanel implements ComponentC
     }
 
     private void configureUserListTable() {
-        Dimension userListTableHeaderPrefSize = userListTable.getTableHeader().getPreferredSize();
+        Dimension tableHeaderPrefSize = userListTable.getTableHeader().getPreferredSize();
 
-        userListTableHeaderPrefSize.height = 35;
+        tableHeaderPrefSize.height = 35;
 
         userListTable.setFont(FontManager.getGoogleSansMedium().deriveFont(14f));
-        userListTable.getTableHeader().setPreferredSize(userListTableHeaderPrefSize);
+        userListTable.setForeground(ColorPalette.POWDER_SKY);
+        userListTable.getTableHeader().setPreferredSize(tableHeaderPrefSize);
         userListTable.getTableHeader().setFont(FontManager.getGoogleSansSemiBold().deriveFont(16f));
+        userListTable.getTableHeader().setForeground(ColorPalette.POWDER_SKY);
         userListTable.putClientProperty(FlatClientProperties.STYLE, "selectionArc: 20;");
         userListTable.putClientProperty(FlatClientProperties.STYLE, "selectionBackground: #1B2565;");
         userListScrollPane.putClientProperty(FlatClientProperties.STYLE, "arc: 20;");
     }
 
     private void updateUserListTable(String searchCriteria) {
+        userListScrollPane.getVerticalScrollBar().setValue(0);
+
         if (userListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
             defaultTableModel.setRowCount(0);
 

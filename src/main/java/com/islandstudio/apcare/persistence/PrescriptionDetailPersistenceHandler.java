@@ -1,6 +1,6 @@
 package com.islandstudio.apcare.persistence;
 
-import com.islandstudio.apcare.entity.domain.PrescriptionDetail;
+import com.islandstudio.apcare.entity.PrescriptionDetail;
 import com.islandstudio.apcare.utils.DataUtil;
 import java.io.File;
 

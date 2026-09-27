@@ -1,7 +1,7 @@
 package com.islandstudio.apcare.presentation.component.shared;
 
 import com.islandstudio.apcare.core.AppContext;
-import com.islandstudio.apcare.entity.domain.InsuranceCompany;
+import com.islandstudio.apcare.entity.InsuranceCompany;
 import com.islandstudio.apcare.presentation.component.ResettableComponent;
 
 import javax.swing.*;
