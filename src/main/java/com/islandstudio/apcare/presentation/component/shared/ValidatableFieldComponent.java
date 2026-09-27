@@ -65,8 +65,7 @@ public abstract class ValidatableFieldComponent<T> extends javax.swing.JPanel im
         Dimension size = new Dimension(width, height);
 
         textField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, placeHolderText);
-        textField.putClientProperty(FlatClientProperties.STYLE, "background: #0E0E52;");
-        textField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");;
+        textField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");
         textField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f).deriveFont(Font.BOLD));
         textField.setForeground(ColorPalette.POWDER_SKY);
         textField.setPreferredSize(size);
@@ -84,10 +83,8 @@ public abstract class ValidatableFieldComponent<T> extends javax.swing.JPanel im
         Dimension size = new Dimension(width, height);
 
         passwordField.setBorder(new FlatRoundBorder());
-        passwordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true");
+        passwordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true; arc: 15");
         passwordField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, placeHolderText);
-        passwordField.putClientProperty(FlatClientProperties.STYLE, "arc: 15");;
-        //passwordField.setBackground(new Color(14, 14, 82, 255));
         passwordField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f).deriveFont(Font.BOLD));
         passwordField.setForeground(ColorPalette.POWDER_SKY);
         passwordField.setPreferredSize(size);

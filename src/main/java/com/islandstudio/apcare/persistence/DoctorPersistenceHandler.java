@@ -52,7 +52,7 @@ public final class DoctorPersistenceHandler extends BasePersistenceHandler<Docto
         doctor.setDeleted(true);
 
         try {
-            save(doctor, false);
+            save(doctor, true);
         }
         catch (Exception e) {
             return new DoctorResult.DeleteDoctorResult.Error("Error occurred while deleting the doctor: " + e.getMessage());

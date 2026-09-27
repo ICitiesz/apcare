@@ -67,7 +67,7 @@ public class MedicalManagerPersistenceHandler extends BasePersistenceHandler<Med
         medicalManager.setDeleted(true);
 
         try {
-            save(medicalManager, false);
+            save(medicalManager, true);
         } catch (Exception e) {
             return new MedicalManagerResult.DeleteMedicalManagerResult.Error("Error occurred while deleting the medical manager!");
         }

@@ -25,6 +25,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Optional;
 import java.util.Vector;
 
 /**
@@ -394,9 +395,19 @@ public class LabRequestRoomApprovalView extends javax.swing.JPanel implements Co
         if (labRequestListTable.getModel() instanceof DefaultTableModel defaultTableModel) {
             defaultTableModel.setRowCount(0);
 
+            List<TestType> allTestTypes = AppContext.getContext().getTestTypePersistenceHandler().getAll();
+
             List<LabRequest> allLabRequests = AppContext.getContext().getLabRequestPersistenceHandler().getAll().stream()
                     .filter(labRequest -> (labRequest.getRequestStatus().equalsIgnoreCase(LabRequestStatus.PENDING.toString()) ||
-                            labRequest.getRequestStatus().equalsIgnoreCase(LabRequestStatus.REJECTED.toString())) && labRequest.getRoomId() == null)
+                            labRequest.getRequestStatus().equalsIgnoreCase(LabRequestStatus.REJECTED.toString())) && labRequest.getRoomId() == null
+                    )
+                    .filter(labRequest -> {
+                        Optional<TestType> testType = allTestTypes.stream()
+                                .filter(t -> t.getTestTypeId().equals(labRequest.getTestTypeId()))
+                                .findFirst();
+
+                        return testType.isPresent() && roomDetailView.getRoomManagementView().getSelectedRoom().getRoomType().equalsIgnoreCase(testType.get().getCategory());
+                    })
                     .toList();
 
             if (searchCriteria != null && !searchCriteria.isBlank()) {

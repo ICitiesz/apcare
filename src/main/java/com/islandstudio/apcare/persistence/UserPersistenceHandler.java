@@ -125,6 +125,7 @@ public final class UserPersistenceHandler extends BasePersistenceHandler<User> {
                     }
                 }
             }
+
             softDeleteById(userId);
         } catch (Exception e) {
             return new UserResult.DeleteUserResult.Error("Error occurred while deleting the user!");
