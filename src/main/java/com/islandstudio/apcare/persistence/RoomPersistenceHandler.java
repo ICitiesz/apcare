@@ -17,13 +17,6 @@ public final class RoomPersistenceHandler extends BasePersistenceHandler<Room> {
     }
 
     public synchronized RoomResult.CreateRoomResult createRoom(String roomType, RoomStatus roomStatus, ArrayList<String> equipments) {
-        boolean isRoomExist = getAll().stream()
-                .anyMatch(room -> room.getRoomType().equalsIgnoreCase(roomType) && !room.isDeleted());
-
-        if (isRoomExist) {
-            return new RoomResult.CreateRoomResult.RoomAlreadyExists();
-        }
-
         String roomId = AppContext.getContext().getIdCounterManager().getNextSequenceRoomId();
 
         Room room = new Room(
