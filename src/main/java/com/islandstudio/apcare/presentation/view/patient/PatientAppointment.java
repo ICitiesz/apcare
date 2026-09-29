@@ -12,6 +12,7 @@ import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.core.UserContext;
 import com.islandstudio.apcare.entity.Appointment;
 import com.islandstudio.apcare.entity.Doctor;
+import com.islandstudio.apcare.entity.Patient;
 import com.islandstudio.apcare.entity.User;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 
@@ -172,7 +173,7 @@ public class PatientAppointment extends javax.swing.JPanel implements ComponentC
             return;
         }
         
-        User currentUser = UserContext.getInstance().getCurrentActiveUser();
+        Patient currentUser = (Patient) UserContext.getInstance().getCurrentActiveUser();
         if (currentUser == null) return;
         
         String doctorId = (String) modelAvailable.getValueAt(selectedRow, 0);
@@ -207,7 +208,7 @@ public class PatientAppointment extends javax.swing.JPanel implements ComponentC
         
         boolean alreadyBooked = AppContext.getContext()
             .getAppointmentPersistenceHandler()
-            .hasPatientBookedDoctorOnDate(currentUser.getUserId(), doctorId, localDate);
+            .hasPatientBookedDoctorOnDate(currentUser.getPatientId(), doctorId, localDate);
         
         if (alreadyBooked) {
         JOptionPane.showMessageDialog(
