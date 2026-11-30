@@ -22,13 +22,13 @@ public class NavigationDrawerButton extends JButton implements PropertyChangeLis
 
         navTitleLabel = new JLabel(navTitle);
         navTitleLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(20f));
-        navTitleLabel.setForeground(ColorPalette.ACID_MINT);
+        navTitleLabel.setForeground(ColorPalette.POWDER_SKY);
         navTitleLabel.setBorder(BorderFactory.createEmptyBorder(0, 20, 0, 0));
 
         iconLabel.setHorizontalTextPosition(SwingConstants.LEFT);
-        iconLabel.setForeground(ColorPalette.ACID_MINT);
+        iconLabel.setForeground(ColorPalette.POWDER_SKY);
 
-        setBackground(ColorPalette.LIGHT_FOREST_GRAPHITE);
+        setBackground(ColorPalette.LIGHT_COSMIC_NAVY);
         setMinimumSize(maxDimension);
         setMaximumSize(maxDimension);
         setLayout(new BorderLayout());

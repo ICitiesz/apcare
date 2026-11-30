@@ -9,15 +9,18 @@ import com.formdev.flatlaf.themes.FlatMacDarkLaf;
 import com.islandstudio.apcare.APCare;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.view.shared.LandingView;
+import com.islandstudio.apcare.presentation.view.shared.LoadingView;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Objects;
 
 /**
  *
  * @author Aaron
  */
 public class MainFrame extends javax.swing.JFrame {
+    private LoadingView loadingView;
     private LandingView landingView;
     private MainPanel mainPanel;
 
@@ -33,9 +36,12 @@ public class MainFrame extends javax.swing.JFrame {
 
         this.landingView = new LandingView(this);
         this.mainPanel = new MainPanel(this);
+        this.loadingView = new LoadingView(this);
 
+        getContentPane().add(PanelView.LOADING_VIEW, loadingView);
         getContentPane().add(PanelView.LANDING_VIEW, landingView);
         getContentPane().add(PanelView.MAIN_PANEL, mainPanel);
+        setIconImage(new ImageIcon(Objects.requireNonNull(this.getClass().getClassLoader().getResource("resources/icons/brand_logo.png"))).getImage());
     }
 
     public CardLayout getMainFrameLayout() {

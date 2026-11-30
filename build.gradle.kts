@@ -16,10 +16,10 @@ repositories {
 }
 
 dependencies {
-    implementation(libs.log4j.api)
-    implementation(libs.log4j.core)
     implementation(libs.flatlaf)
     implementation(libs.flatlaf.extras)
+    implementation(libs.jfreechart)
+    implementation(libs.jcalandar)
 }
 
 java {
@@ -52,10 +52,5 @@ tasks.jar {
 tasks.processResources {
     from("src/main/resources") {
         into("resources/")
-
-        exclude("resources/log4j2.xml")
     }
-
-    from("src/main/resources/log4j2.xml")
 }
-

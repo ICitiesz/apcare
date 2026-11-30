@@ -5,13 +5,13 @@
 package com.islandstudio.apcare.presentation;
 
 import com.formdev.flatlaf.themes.FlatMacDarkLaf;
+import com.islandstudio.apcare.constant.view.ColorPalette;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.component.navigation.ContentDisplayComponent;
 import com.islandstudio.apcare.presentation.component.navigation.NavigationDrawerComponent;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 
@@ -40,7 +40,7 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
 
     @Override
     public void configureCustomComponent() {
-        setBackground(new Color(255, 159, 4));
+        setBackground(ColorPalette.DARK_NAVY_PURPLE_BLUE);
         setName(PanelView.MAIN_PANEL);
 
         addComponentListener(new ComponentAdapter() {
@@ -110,7 +110,11 @@ public class MainPanel extends javax.swing.JPanel implements ComponentConfigurat
         return mainContentPanel;
     }
 
-    public NavigationDrawerComponent getNavigationDrawerNewComponent() {
+    public NavigationDrawerComponent getNavigationDrawerComponent() {
         return navigationDrawerComponent;
+    }
+
+    public MainFrame getMainFrame() {
+        return mainFrame;
     }
 }

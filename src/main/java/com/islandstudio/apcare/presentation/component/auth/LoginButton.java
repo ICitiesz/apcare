@@ -1,6 +1,7 @@
 package com.islandstudio.apcare.presentation.component.auth;
 
-import com.islandstudio.apcare.common.AppContext;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.core.AppContext;
 import com.islandstudio.apcare.constant.AuthIdentifier;
 import com.islandstudio.apcare.constant.view.ActionCommand;
 import com.islandstudio.apcare.constant.view.FontManager;
@@ -33,10 +34,11 @@ public class LoginButton extends JButton {
         this.authenticationComponent = authenticationComponent;
 
         setText(PATIENT_LOGIN_TEXT);
+        setBackground(ColorPalette.DARKER_VIVID_AZURE);
+        setForeground(ColorPalette.POWDER_SKY);
         setActionCommand(ActionCommand.LOGIN_AS_PATIENT); // Default
         addActionListener(this::executeLogin);
-
-        EventQueue.invokeLater(() -> setFont(FontManager.getGoogleSansMedium().deriveFont(15f)));
+        setFont(FontManager.getGoogleSansMedium().deriveFont(15f));
     }
 
     public void updateAction() {
@@ -63,8 +65,18 @@ public class LoginButton extends JButton {
         }
 
         if (ActionCommand.validateAction(e.getActionCommand(), ActionCommand.LOGIN_AS_STAFF)) {
-            switch (AppContext.getContext().getAuthenticationService().authenticate(AuthIdentifier.STAFF, authKey, password)) {
+            switch (AppContext.getContext().getAuthenticationHandler().authenticate(AuthIdentifier.STAFF, authKey, password)) {
                 case AuthenticationResult.Success result -> {
+                    if (!result.isActive()) {
+                        JOptionPane.showMessageDialog(mainFrame, "Your account is inactive. Please contact administrator for assistance.", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
+                    if (result.isDeleted()) {
+                        JOptionPane.showMessageDialog(mainFrame, "Your account has been deleted. Please contact administrator for assistance.", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
                     List<Component> components = Arrays.stream(mainFrame.getContentPane().getComponents()).toList();
 
                     Optional<MainPanel> mainPanel = components.stream()
@@ -87,8 +99,18 @@ public class LoginButton extends JButton {
 
 
         if (ActionCommand.validateAction(e.getActionCommand(), ActionCommand.LOGIN_AS_PATIENT)) {
-            switch (AppContext.getContext().getAuthenticationService().authenticate(AuthIdentifier.PATIENT, authKey, password)) {
+            switch (AppContext.getContext().getAuthenticationHandler().authenticate(AuthIdentifier.PATIENT, authKey, password)) {
                 case AuthenticationResult.Success result -> {
+                    if (!result.isActive()) {
+                        JOptionPane.showMessageDialog(mainFrame, "Your account is inactive. Please contact administrator for assistance.", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
+                    if (result.isDeleted()) {
+                        JOptionPane.showMessageDialog(mainFrame, "Your account has been deleted. Please contact administrator for assistance.", "Authentication Failed", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
                     List<Component> components = Arrays.stream(mainFrame.getContentPane().getComponents()).toList();
 
                     Optional<MainPanel> mainPanel = components.stream()

@@ -5,18 +5,21 @@
 package com.islandstudio.apcare.presentation.component.auth;
 
 import com.formdev.flatlaf.FlatClientProperties;
-import com.formdev.flatlaf.ui.FlatTextBorder;
-import com.islandstudio.apcare.constant.Role;
-import com.islandstudio.apcare.constant.view.*;
+import com.islandstudio.apcare.constant.view.ActionCommand;
+import com.islandstudio.apcare.constant.view.ColorPalette;
+import com.islandstudio.apcare.constant.view.FontManager;
+import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.MainFrame;
 import com.islandstudio.apcare.presentation.component.ComponentConfiguration;
 import com.islandstudio.apcare.presentation.view.shared.LandingView;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Objects;
 
 /**
  *
@@ -43,52 +46,32 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
 
         initComponents();
         configureCustomComponent();
-        debugQuickLogin(Role.ADMIN);
-    }
-
-    public void debugQuickLogin(Role role) {
-        switch (role) {
-            case ADMIN -> {
-                authKeyField.setText("admin@mail.com");
-                passwordField.setText("P@ssw0rd");
-            }
-
-            case PATIENT -> {
-
-            }
-
-            case DOCTOR -> {
-
-            }
-        }
     }
 
     @Override
     public void configureCustomComponent() {
         configureFont();
-        setBackground(new Color(231, 231, 231, 128));
+        setBackground(ColorPalette.ICE_GLASS);
         putClientProperty(FlatClientProperties.STYLE, "arc: 20");
-
         addComponentListener(new ComponentAdapter() {
             @Override
             public void componentShown(ComponentEvent e) {
                 AuthenticationComponent.this.landingView.getAuthDisplayPanel().setPreferredSize(AuthenticationComponent.this.getPreferredSize());
                 revalidate();
                 repaint();
+
+                authKeyField.setText("");
+                passwordField.setText("");
             }
         });
 
+        appBrandingLabel.setIcon(new ImageIcon(Objects.requireNonNull(this.getClass().getClassLoader().getResource("resources/icons/brand_logo@41.png"))));
+        appBrandingLabel.setIconTextGap(10);
         sectionSeprator.setForeground(new Color(100, 100, 100, 128));
         authKeyField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "National ID (IC)"); // Default
         passwordField.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Password");
-
-        if (authKeyField.getBorder() instanceof FlatTextBorder flatTextBorder) {
-            flatTextBorder.applyStyleProperty(ArcPalette.ARC_PROPERTY_TEXT, ArcPalette.ARC_12);
-        }
-
-        if (passwordField.getBorder() instanceof FlatTextBorder flatTextBorder) {
-            flatTextBorder.applyStyleProperty(ArcPalette.ARC_PROPERTY_TEXT, ArcPalette.ARC_12);
-        }
+        passwordField.putClientProperty(FlatClientProperties.STYLE, "showRevealButton: true; arc: 15;");
+        authKeyField.putClientProperty(FlatClientProperties.STYLE, "arc: 15;");
 
         registerLabel.addMouseListener(new MouseAdapter() {
             @Override
@@ -105,16 +88,18 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
     }
 
     private void configureFont() {
-        appBrandingLabel.setFont(FontManager.getGoogleSansSemiBold().deriveFont(25f));
+        appBrandingLabel.setFont(FontManager.getGendyRegular().deriveFont(36f));
         greetingLabel.setFont(FontManager.getGoogleSansMedium().deriveFont(22f));
         greetingLabel2.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
         greetingLabel2.setForeground(ColorPalette.FOREST_GRAPHITE);
 
-        authKeyField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f));
-        passwordField.setFont(FontManager.getGoogleSansRegular().deriveFont(13f));
+        authKeyField.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
+        authKeyField.setForeground(ColorPalette.POWDER_SKY);
+        passwordField.setFont(FontManager.getGoogleSansRegular().deriveFont(14f).deriveFont(Font.BOLD));
+        passwordField.setForeground(ColorPalette.POWDER_SKY);
 
-        registerLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(12.5f));
-        authOptionLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(12.5f));
+        registerLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
+        authOptionLabel.setFont(FontManager.getGoogleSansRegular().deriveFont(14f));
     }
 
     private void switchAuthOption(MouseEvent e) {
@@ -158,7 +143,7 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
 
         greetingPanel = new javax.swing.JPanel();
         appBrandingLabel = new javax.swing.JLabel();
-        greetingGap1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 25), new java.awt.Dimension(0, 25), new java.awt.Dimension(0, 25));
+        greetingGap1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 12), new java.awt.Dimension(0, 12), new java.awt.Dimension(0, 12));
         greetingLabel = new javax.swing.JLabel();
         greetingLabel2 = new javax.swing.JLabel();
         credentialPanel = new javax.swing.JPanel();
@@ -186,6 +171,7 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
         greetingPanel.setPreferredSize(new java.awt.Dimension(220, 120));
         greetingPanel.setLayout(new javax.swing.BoxLayout(greetingPanel, javax.swing.BoxLayout.PAGE_AXIS));
 
+        appBrandingLabel.setBackground(new java.awt.Color(204, 204, 204));
         appBrandingLabel.setFont(new java.awt.Font("Segoe UI", 0, 25)); // NOI18N
         appBrandingLabel.setForeground(new java.awt.Color(0, 0, 0));
         appBrandingLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -276,7 +262,7 @@ public class AuthenticationComponent extends javax.swing.JPanel implements Compo
     private javax.swing.JLabel greetingLabel;
     private javax.swing.JLabel greetingLabel2;
     private javax.swing.JPanel greetingPanel;
-    private LoginButton loginBtn;
+    private com.islandstudio.apcare.presentation.component.auth.LoginButton loginBtn;
     private javax.swing.JPasswordField passwordField;
     private javax.swing.JLabel registerLabel;
     private javax.swing.JSeparator sectionSeprator;

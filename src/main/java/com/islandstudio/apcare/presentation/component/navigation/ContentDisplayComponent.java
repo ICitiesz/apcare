@@ -3,24 +3,32 @@ package com.islandstudio.apcare.presentation.component.navigation;
 import com.islandstudio.apcare.constant.Role;
 import com.islandstudio.apcare.constant.view.PanelView;
 import com.islandstudio.apcare.presentation.MainPanel;
-import com.islandstudio.apcare.presentation.view.admin.AdminHomeView;
-import com.islandstudio.apcare.presentation.view.admin.UserManagementView;
+import com.islandstudio.apcare.presentation.view.admin.*;
+import com.islandstudio.apcare.presentation.view.doctor.DigitalPrescription;
+import com.islandstudio.apcare.presentation.view.doctor.LabRequest;
+import com.islandstudio.apcare.presentation.view.doctor.LogVitalSigns;
+import com.islandstudio.apcare.presentation.view.doctor.PatientMedicalRecord;
+import com.islandstudio.apcare.presentation.view.medicalmanager.DepartmentView;
+import com.islandstudio.apcare.presentation.view.medicalmanager.SatisticsView;
+import com.islandstudio.apcare.presentation.view.medicalmanager.ShiftRosterView;
+import com.islandstudio.apcare.presentation.view.patient.*;
+import com.islandstudio.apcare.presentation.view.shared.UserProfileView;
 
 import javax.swing.*;
 import java.awt.*;
 
 public class ContentDisplayComponent {
-    private final MainPanel mainPanelView;
+    private final MainPanel mainPanel;
 
     private final JPanel mainContentPanel;
     private final JLayeredPane mainLayeredPane;
     private final NavigationDrawerComponent navigationDrawerComponent;
 
     public ContentDisplayComponent(MainPanel mainPanel) {
-        this.mainPanelView = mainPanel;
+        this.mainPanel = mainPanel;
         this.mainContentPanel = mainPanel.getMainContentPanel();
         this.mainLayeredPane = mainPanel.getMainLayeredPane();
-        this.navigationDrawerComponent = mainPanel.getNavigationDrawerNewComponent();
+        this.navigationDrawerComponent = mainPanel.getNavigationDrawerComponent();
     }
 
     public void switchContentView(String contentViewName) {
@@ -34,8 +42,8 @@ public class ContentDisplayComponent {
      *
      */
     public void updateBoundary() {
-        int mainLayeredPaneWidth =  mainPanelView.getMainLayeredPane().getWidth();
-        int mainLayeredPaneHeight = mainPanelView.getMainLayeredPane().getHeight();
+        int mainLayeredPaneWidth =  mainPanel.getMainLayeredPane().getWidth();
+        int mainLayeredPaneHeight = mainPanel.getMainLayeredPane().getHeight();
 
         mainContentPanel.setBounds(NavigationDrawerComponent.COLLAPSED_WIDTH, 0, mainLayeredPaneWidth - NavigationDrawerComponent.COLLAPSED_WIDTH, mainLayeredPaneHeight);
         navigationDrawerComponent.setBounds(0,0, mainLayeredPaneWidth, mainLayeredPaneHeight);
@@ -47,27 +55,55 @@ public class ContentDisplayComponent {
     public void registerContentView(Role role) {
         switch (role) {
             case ADMIN -> {
-                mainContentPanel.add(new UserManagementView(), PanelView.USER_MANAGEMENT_VIEW);
-                mainContentPanel.add(new AdminHomeView(), PanelView.ADMIN_HOME_VIEW);
+                mainContentPanel.add(new AdminHomeView(mainPanel), PanelView.ADMIN_HOME_VIEW);
+                mainContentPanel.add(new UserManagementView(mainPanel), PanelView.USER_MANAGEMENT_VIEW);
+                mainContentPanel.add(new MedicalManagerManagementView(mainPanel), PanelView.MEDICAL_MANAGER_MANAGEMENT_VIEW);
+                mainContentPanel.add(new DoctorManagementView(mainPanel), PanelView.DOCTOR_MANAGEMENT_VIEW);
+                mainContentPanel.add(new PatientManagementView(mainPanel), PanelView.PATIENT_MANAGEMENT_VIEW);
+                mainContentPanel.add(new InsuranceCompanyManagementView(mainPanel), PanelView.INSURANCE_COMPANY_MANAGEMENT_VIEW);
+                mainContentPanel.add(new RoomManagementView(mainPanel), PanelView.ROOM_MANAGEMENT_VIEW);
+                mainContentPanel.add(new PaymentManagementView(mainPanel), PanelView.PAYMENT_MANAGEMENT_VIEW);
+                mainContentPanel.add(new UserProfileView(mainPanel), PanelView.USER_PROFILE_VIEW);
 
                 switchContentView(PanelView.ADMIN_HOME_VIEW); // Switch to your default view
-                break;
             }
 
             case DOCTOR -> {
-                // TODO: Define your panel here
+                mainContentPanel.add(new DigitalPrescription(), PanelView.DIGITAL_PRESCRIPTION_VIEW);
+                mainContentPanel.add(new LabRequest(), PanelView.LAB_REQUEST_VIEW);
+                mainContentPanel.add(new LogVitalSigns(), PanelView.LOG_VITAL_SIGNS_VIEW);
+                mainContentPanel.add(new PatientMedicalRecord(), PanelView.PATIENT_MEDICAL_RECORD_VIEW);
+                mainContentPanel.add(new UserProfileView(mainPanel), PanelView.USER_PROFILE_VIEW);
+
+                switchContentView(PanelView.LOG_VITAL_SIGNS_VIEW); // Switch to your default view
             }
 
             case PATIENT -> {
-                // TODO: Define your panel here
+                mainContentPanel.add(new PatientAppointment(), PanelView.PATIENT_APPOINTMENT_VIEW);
+                mainContentPanel.add(new PatientFeedback(), PanelView.PATIENT_FEEDBACK_VIEW);
+                mainContentPanel.add(new PatientPayment(), PanelView.PATIENT_PAYMENT_VIEW);
+                mainContentPanel.add(new PatientHome(), PanelView.PATIENT_HOME_VIEW);
+                mainContentPanel.add(new PatientMedicineRecord(), PanelView.PATIENT_MEDICINE_RECORD_VIEW);
+                mainContentPanel.add(new UserProfileView(mainPanel), PanelView.USER_PROFILE_VIEW);
+
+                switchContentView(PanelView.PATIENT_HOME_VIEW); // Switch to your default view
             }
 
             case MEDICAL_MANAGER -> {
-                // TODO: Define your panel here
+                mainContentPanel.add(new SatisticsView(), PanelView.STATISTICS_VIEW);
+                mainContentPanel.add(new DepartmentView(), PanelView.MEDICAL_MANAGER_DEPARTMENT_VIEW);
+                mainContentPanel.add(new ShiftRosterView(), PanelView.SHIFT_ROSTER_VIEW);
+                mainContentPanel.add(new UserProfileView(mainPanel), PanelView.USER_PROFILE_VIEW);
+
+                switchContentView(PanelView.STATISTICS_VIEW); // Switch to your default view
             }
         }
 
         navigationDrawerComponent.registerNavigation(role);
-        navigationDrawerComponent.updateProfileSectionName();
+        navigationDrawerComponent.updateProfileSectionDetail();
+    }
+
+    public <T extends JPanel> void registerNestedContentView(T view, String panelView) {
+        mainContentPanel.add(view, panelView);
     }
 }
